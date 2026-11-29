@@ -36,9 +36,13 @@ export interface NormalizedInput {
   includeTags: boolean;
   /** Only deviations published at or after this time (ms since epoch). */
   since: number | null;
+  /** How the input was adjusted (logged as warnings). */
+  warnings: string[];
 }
 
 export const DEFAULT_MAX_ITEMS = 20;
+/** The input form's prefill, used when the input names nothing to scrape. */
+export const EXAMPLE_QUERY = "dragon";
 export const MAX_ITEMS_CAP = 5000;
 
 export class InputError extends Error {}
@@ -81,7 +85,7 @@ export function normalizeInput(
   now = Date.now(),
 ): NormalizedInput {
   const r: RawInput = raw ?? {};
-  const mode = (r.mode || "search") as Mode;
+  let mode = (r.mode || "search") as Mode;
   if (!MODES.includes(mode))
     throw new InputError(`mode must be one of: ${MODES.join(", ")}.`);
 
@@ -94,7 +98,7 @@ export function normalizeInput(
     }
   };
 
-  const query =
+  let query =
     typeof r.query === "string" && r.query.trim() ? r.query.trim() : undefined;
   const usernames = [
     ...new Set(wrap(() => strings(r.usernames).map(parseUsername))),
@@ -106,8 +110,20 @@ export function normalizeInput(
     (d) => !seen.has(d.url.toLowerCase()) && seen.add(d.url.toLowerCase()),
   );
 
-  if (mode === "search" && !query)
-    throw new InputError('mode "search" needs a `query`.');
+  // API and agent calls get the schema default mode "search" even when they
+  // only pass usernames or deviation URLs, and {} gets no prefill. Infer the
+  // mode from what was given, or run the example search, instead of failing.
+  const warnings: string[] = [];
+  if (mode === "search" && !query) {
+    if (deviations.length) mode = "deviationUrls";
+    else if (usernames.length) mode = "userGallery";
+    else query = EXAMPLE_QUERY;
+    warnings.push(
+      query
+        ? `No query given; using the example search "${query}".`
+        : `No query given; scraping the ${mode === "deviationUrls" ? "deviation URLs" : "usernames' galleries"} instead (mode ${mode}).`,
+    );
+  }
   if ((mode === "userGallery" || mode === "userProfile") && !usernames.length)
     throw new InputError(`mode "${mode}" needs at least one of \`usernames\`.`);
   if (mode === "deviationUrls" && !deviations.length)
@@ -132,5 +148,6 @@ export function normalizeInput(
     includeMature: r.includeMature === true,
     includeTags: r.includeTags === true,
     since: parseSince(r.sinceDate, now),
+    warnings,
   };
 }

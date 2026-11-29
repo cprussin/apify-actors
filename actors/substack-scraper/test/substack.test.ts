@@ -126,6 +126,20 @@ describe("normalizeInput", () => {
     });
   });
 
+  it("skips bad entries when others are valid", () => {
+    const n = normalizeInput(
+      { publications: ["https://substack.com/@x", "lenny", "not a url!"] },
+      NOW,
+    );
+    expect(n.targets).toEqual([
+      { kind: "publication", origin: "https://lenny.substack.com" },
+    ]);
+    expect(n.warnings).toHaveLength(2);
+    expect(normalizeInput({ publications: ["lenny"] }, NOW).warnings).toEqual(
+      [],
+    );
+  });
+
   it.each([
     [{}],
     [{ publications: [] }],

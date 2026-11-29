@@ -19,6 +19,7 @@ try {
     throw e;
   }
 
+  for (const w of input.warnings) log.warning(w);
   log.info(
     `Mode ${input.mode}: ` +
       (input.mode === "search"

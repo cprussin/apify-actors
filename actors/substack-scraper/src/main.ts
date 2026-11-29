@@ -24,6 +24,7 @@ try {
     throw e;
   }
   const event = eventFor(input);
+  for (const w of input.warnings) log.warning(w);
 
   log.info(
     `${input.targets.length} publication(s)/post(s), up to ${input.maxPostsPerPublication} posts each` +
@@ -97,7 +98,10 @@ try {
     .join(", ");
   await Actor.setStatusMessage(
     `Scraped ${stats.emitted} posts (${perTarget})` +
-      (stats.stopReason === "budget" ? " (stopped at max charge)" : ""),
+      (stats.stopReason === "budget" ? " (stopped at max charge)" : "") +
+      (input.warnings.length
+        ? `; skipped ${input.warnings.length} invalid publication entr${input.warnings.length === 1 ? "y" : "ies"} (see log)`
+        : ""),
     { isStatusMessageTerminal: true },
   );
   await Actor.exit();

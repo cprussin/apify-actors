@@ -21,7 +21,7 @@
     "query": {
       "title": "Search query",
       "type": "string",
-      "description": "Keyword(s) for mode search, e.g. dragon or cyberpunk city.",
+      "description": "Keyword(s) for mode search, e.g. dragon or cyberpunk city. If search has no query, the actor uses deviationUrls or usernames when given, or else the example search dragon.",
       "editor": "textfield",
       "prefill": "dragon"
     },

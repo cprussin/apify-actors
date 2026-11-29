@@ -6,7 +6,7 @@
     "publications": {
       "title": "Publications or posts",
       "type": "array",
-      "description": "Substack publications or single posts. Accepts a subdomain (lenny or lenny.substack.com), a custom domain (www.lennysnewsletter.com), any publication URL, or a post URL (https://name.substack.com/p/post-slug).",
+      "description": "Substack publications or single posts. Accepts a subdomain (lenny or lenny.substack.com), a custom domain (www.lennysnewsletter.com), any publication URL, or a post URL (https://name.substack.com/p/post-slug). Entries that aren't a publication or post (e.g. a substack.com/@profile page) are skipped with a warning.",
       "editor": "stringList",
       "prefill": [
         "https://www.lennysnewsletter.com",

@@ -20,6 +20,8 @@ export interface NormalizedInput {
   search?: string;
   /** Skip posts returned by earlier runs with the same input (monitoring). */
   onlyNew: boolean;
+  /** Skipped publication entries (logged as warnings). */
+  warnings: string[];
 }
 
 export const DEFAULT_MAX_POSTS = 50;
@@ -66,6 +68,7 @@ export function normalizeInput(
     );
   }
   const targets = new Map<string, Target>();
+  const warnings: string[] = [];
   for (const item of r.publications) {
     const s = typeof item === "string" ? item : item?.url;
     if (typeof s !== "string" || !s.trim()) continue;
@@ -73,12 +76,18 @@ export function normalizeInput(
       const t = parseTarget(s);
       targets.set(targetKey(t), t);
     } catch (e) {
-      if (e instanceof TargetError) throw new InputError(e.message);
-      throw e;
+      if (!(e instanceof TargetError)) throw e;
+      warnings.push(`Skipped: ${e.message}`);
     }
   }
+  // One bad entry shouldn't fail a run whose other entries are fine; fail
+  // only when nothing usable is left.
   if (!targets.size)
-    throw new InputError("publications contains no valid entries.");
+    throw new InputError(
+      warnings.length
+        ? warnings.map((w) => w.replace(/^Skipped: /, "")).join(" ")
+        : "publications contains no valid entries.",
+    );
 
   let max = DEFAULT_MAX_POSTS;
   if (
@@ -103,5 +112,6 @@ export function normalizeInput(
     since: parseSince(r.sinceDate, now),
     search,
     onlyNew: r.onlyNew === true,
+    warnings,
   };
 }

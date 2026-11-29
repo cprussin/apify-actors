@@ -306,7 +306,6 @@ describe("normalizeInput", () => {
     });
   });
   it.each([
-    [{ mode: "search" }],
     [{ mode: "userGallery" }],
     [{ mode: "userProfile", usernames: [] }],
     [{ mode: "deviationUrls" }],
@@ -317,6 +316,20 @@ describe("normalizeInput", () => {
   ])("rejects %j", (raw) =>
     expect(() => normalizeInput(raw)).toThrow(InputError),
   );
+  it("infers the mode, or runs the example search, when search has no query", () => {
+    for (const raw of [null, {}, { mode: "search", maxItems: 5 }]) {
+      const n = normalizeInput(raw);
+      expect(n).toMatchObject({ mode: "search", query: "dragon" });
+      expect(n.warnings).toHaveLength(1);
+    }
+    expect(
+      normalizeInput({ mode: "search", usernames: ["wlop"] }),
+    ).toMatchObject({ mode: "userGallery", usernames: ["wlop"] });
+    expect(
+      normalizeInput({ usernames: ["wlop"], deviationUrls: [NERA] }),
+    ).toMatchObject({ mode: "deviationUrls" });
+    expect(normalizeInput({ query: "dragon" }).warnings).toEqual([]);
+  });
   it("dedupes users and URLs and caps maxItems", () => {
     const n = normalizeInput({
       mode: "userGallery",
