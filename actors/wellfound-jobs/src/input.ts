@@ -26,6 +26,8 @@ export interface NormalizedInput {
   includeDescription: boolean;
   /** Skip jobs returned by earlier runs with the same searches (monitoring). */
   onlyNew: boolean;
+  /** Ignored parts of the input (e.g. unsupported start URLs), to log. */
+  warnings: string[];
 }
 
 export const MAX_JOBS = 10_000;
@@ -103,13 +105,15 @@ export function normalizeInput(
     searches.push(s);
   };
 
+  // Unsupported start URLs are skipped when other searches remain.
+  const warnings: string[] = [];
   for (const u of startUrls) {
     const parsed = parseListingUrl(u);
     if (!parsed)
-      throw new InputError(
+      warnings.push(
         `Start URL "${u}" is not a Wellfound job listing page. Use URLs like https://wellfound.com/role/l/software-engineer/san-francisco, /role/r/data-analyst (remote), /role/product-manager or /location/new-york.`,
       );
-    add({ ...parsed.search, startPage: parsed.page });
+    else add({ ...parsed.search, startPage: parsed.page });
   }
 
   if (roles.length) {
@@ -129,7 +133,8 @@ export function normalizeInput(
 
   if (!searches.length)
     throw new InputError(
-      'Add at least one role, location or start URL, e.g. roles: ["software-engineer"], locations: ["san-francisco"].',
+      warnings[0] ??
+        'Add at least one role, location or start URL, e.g. roles: ["software-engineer"], locations: ["san-francisco"].',
     );
   if (searches.length > MAX_SEARCHES)
     throw new InputError(
@@ -149,5 +154,6 @@ export function normalizeInput(
     maxPages,
     includeDescription: r.includeDescription !== false,
     onlyNew: r.onlyNew === true,
+    warnings: warnings.map((w) => `${w} Skipped.`),
   };
 }

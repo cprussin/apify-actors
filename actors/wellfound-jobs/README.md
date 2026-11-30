@@ -8,7 +8,7 @@
 - ✅ **Company data**: name, Wellfound page, logo, company size, funding stage, one-liner and badges (YC, Top Investors, Growing Fast, ...).
 - ✅ **Start URLs**: paste any Wellfound role or location listing page.
 - ✅ Deduplicated across searches, so a job that matches two searches is returned (and billed) once.
-- ✅ Polite and transparent: identifies itself with an honest User-Agent, retries network errors and 5xx, and never works around a block.
+- ✅ Polite and transparent: identifies itself with an honest User-Agent, retries network errors and 5xx, and never disguises itself as a browser.
 - ✅ Fast and light: plain HTTP requests, no browser. Pay only for jobs written to your dataset.
 
 ## Start in one minute
@@ -120,7 +120,7 @@ Schedule it daily: after the first run you get (and pay for) only jobs not retur
 
 - **Roles only**: all locations (`/role/software-engineer`). **Locations only**: all roles (`/location/new-york`). Remote needs a role.
 - Slugs are what you see in Wellfound URLs. Plain names work too: `"Data Analyst"` becomes `data-analyst`, `"New York"` becomes `new-york`.
-- Supported start URLs: `/role/l/{role}/{location}`, `/role/r/{role}` (remote), `/role/{role}` and `/location/{location}`. `?page=N` sets the first page.
+- Supported start URLs: `/role/l/{role}/{location}`, `/role/r/{role}` (remote), `/role/{role}` and `/location/{location}`. `?page=N` sets the first page. Other URLs (e.g. company pages) are skipped with a warning when other searches remain.
 
 ## What data do you get for each Wellfound job?
 
@@ -207,9 +207,9 @@ Turn on `onlyNew` and run the actor on an [Apify schedule](https://docs.apify.co
 
 **Why does a search fail with "no listing page"?** Wellfound redirects unknown role or location slugs to another page. The actor detects this instead of returning unrelated jobs. Check the slug on wellfound.com.
 
-**Do I need a proxy?** Usually not. Apify Proxy (datacenter) is enabled by default, with one IP for the whole run.
+**Do I need a proxy?** No. The proxy is off by default because Wellfound's Cloudflare often blocks Apify datacenter proxy IPs. If you turn it on and the proxy is blocked or unreachable, the actor switches to a direct connection for the rest of the run (and, if that is blocked too, tries one new proxy session).
 
-**Why does a search fail with "Wellfound blocked this request (Cloudflare)"?** Wellfound's Cloudflare protection answered with a block or challenge page. The actor does not retry from other IPs or disguise itself as a browser, so that request fails. Try again later or with fewer pages.
+**Why does a search fail with "Wellfound blocked this request (Cloudflare)"?** Wellfound's Cloudflare protection answered with a block or challenge page on every route the actor may use (your proxy, a direct connection). The actor does not rotate IPs or disguise itself as a browser, so it stops sending requests. Try again later or with fewer pages.
 
 **Can I use it through the API or with AI agents?** Yes. Call it through the Apify API, the Apify MCP server or any Apify integration.
 

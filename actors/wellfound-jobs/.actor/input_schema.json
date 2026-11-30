@@ -61,7 +61,7 @@
     "proxyConfiguration": {
       "title": "Proxy",
       "type": "object",
-      "description": "Off by default: Wellfound's Cloudflare blocks Apify datacenter proxy IPs (HTTP 403). If you turn a proxy on, the actor uses one IP for the whole run, and a blocked request fails instead of retrying from another IP.",
+      "description": "Off by default: Wellfound's Cloudflare often blocks Apify datacenter proxy IPs (HTTP 403). If you turn a proxy on, the actor uses one IP for the whole run; if that IP is blocked or unreachable, it switches to a direct connection (and, if that is blocked too, one new proxy session).",
       "editor": "proxy",
       "default": {
         "useApifyProxy": false

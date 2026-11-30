@@ -285,6 +285,7 @@ describe("input", () => {
       maxPages: 5,
       includeDescription: true,
       onlyNew: false,
+      warnings: [],
     });
   });
 
@@ -317,6 +318,19 @@ describe("input", () => {
     ]);
     expect(normalizeInput({ locations: ["austin"] }).searches).toEqual([
       { role: null, location: "austin", startPage: 1 },
+    ]);
+  });
+
+  it("skips unsupported start URLs when other searches remain", () => {
+    const input = normalizeInput({
+      roles: ["designer"],
+      startUrls: ["https://wellfound.com/company/acme/jobs"],
+    });
+    expect(input.searches).toEqual([
+      { role: "designer", location: null, startPage: 1 },
+    ]);
+    expect(input.warnings).toEqual([
+      expect.stringMatching(/^Start URL ".*acme\/jobs" is not .* Skipped\.$/),
     ]);
   });
 
@@ -511,6 +525,91 @@ describe("http client", () => {
     expect(USER_AGENT).toBe(
       "Mozilla/5.0 (compatible; wellfound-jobs/0.1; +https://apify.com/cprussin/wellfound-jobs)",
     );
+  });
+
+  describe("routes", () => {
+    const route = (name: string, ...responses: (() => unknown)[]) => ({
+      name,
+      fetch: vi.fn(async () => {
+        const next = responses.length > 1 ? responses.shift()! : responses[0]!;
+        return next();
+      }) as unknown as FetchLike & ReturnType<typeof vi.fn>,
+    });
+    const blocked = () => status(403, "<title>Just a moment...</title>");
+    const fine = () => ok("fine");
+    const make = (...routes: ReturnType<typeof route>[]) => {
+      const logs: string[] = [];
+      const client = new WellfoundClient({
+        routes,
+        sleep: async () => {},
+        log: (m) => logs.push(m),
+      });
+      return { client, logs };
+    };
+
+    it("falls back to the next route on a block and keeps using it", async () => {
+      const proxy = route("proxy", blocked);
+      const direct = route("direct", fine);
+      const fresh = route("fresh", fine);
+      const { client, logs } = make(proxy, direct, fresh);
+      expect((await client.get("https://wellfound.com/a")).html).toBe("fine");
+      expect((await client.get("https://wellfound.com/b")).html).toBe("fine");
+      expect(proxy.fetch).toHaveBeenCalledTimes(1);
+      expect(direct.fetch).toHaveBeenCalledTimes(2);
+      expect(fresh.fetch).not.toHaveBeenCalled();
+      expect(client.routeName).toBe("direct");
+      expect(client.blocks).toBe(1);
+      expect(client.blockedRequests).toBe(0);
+      expect(logs.join("\n")).toMatch(/Blocked via proxy.*trying direct/);
+    });
+
+    it("falls back when the proxy cannot connect", async () => {
+      const proxy = route("proxy", () => {
+        throw new Error("Proxy responded with 590");
+      });
+      const direct = route("direct", fine);
+      const client = new WellfoundClient({
+        routes: [proxy, direct],
+        sleep: async () => {},
+        maxRetries: 1,
+      });
+      expect((await client.get("https://wellfound.com/a")).html).toBe("fine");
+      // Retried once on the proxy, then direct.
+      expect(proxy.fetch).toHaveBeenCalledTimes(2);
+      expect(client.routeName).toBe("direct");
+    });
+
+    it("tries every route once, then fails fast", async () => {
+      const routes = [
+        route("proxy", blocked),
+        route("direct", blocked),
+        route("fresh", blocked),
+      ];
+      const { client } = make(...routes);
+      const err = await client.get("https://wellfound.com/a").catch((e) => e);
+      expect(err).toBeInstanceOf(BlockedError);
+      expect(err.message).toMatch(
+        /^Wellfound blocked this request \(Cloudflare\): HTTP 403 .* \(tried proxy, direct, fresh\)$/,
+      );
+      for (const r of routes) expect(r.fetch).toHaveBeenCalledTimes(1);
+      await expect(client.get("https://wellfound.com/b")).rejects.toThrow(
+        BlockedError,
+      );
+      for (const r of routes) expect(r.fetch).toHaveBeenCalledTimes(1);
+      expect(client.blocks).toBe(3);
+      expect(client.blockedRequests).toBe(2);
+    });
+
+    it("does not switch routes on Wellfound's own errors", async () => {
+      const proxy = route("proxy", () => status(404));
+      const direct = route("direct", fine);
+      const { client } = make(proxy, direct);
+      await expect(client.get("https://wellfound.com/a")).rejects.toThrow(
+        /HTTP 404/,
+      );
+      expect(direct.fetch).not.toHaveBeenCalled();
+      expect(client.routeName).toBe("proxy");
+    });
   });
 
   it("does not retry 404", async () => {

@@ -39,9 +39,21 @@ export class BlockedError extends HttpError {
   }
 }
 
+/** One way to reach wellfound.com (a proxy session, or a direct connection). */
+export interface Route {
+  name: string;
+  fetch: FetchLike;
+}
+
 export interface ClientOptions {
-  /** Transport (e.g. through a proxy). Default: global fetch. */
+  /** Transport when `routes` is not given. Default: global fetch. */
   fetch?: FetchLike;
+  /**
+   * Routes to try in order. When a request through the current route is
+   * blocked or cannot connect, the same request is tried through the next
+   * route, which then serves the rest of the run. Routes are never revisited.
+   */
+  routes?: Route[];
   maxRetries?: number;
   baseDelayMs?: number;
   maxDelayMs?: number;
@@ -86,11 +98,14 @@ export interface Page {
  * HTTP client for wellfound.com. Identifies itself with an honest
  * User-Agent, retries transient errors (timeouts, network errors, 5xx) with
  * backoff, and caps total retry time. A block (403/429 or a Cloudflare
- * challenge page) fails the request at once with a BlockedError: no retry,
- * no new IP.
+ * challenge page) is never retried on the same route; the request moves to
+ * the next route, if any (e.g. proxy -> direct). Once every route is blocked,
+ * all further requests fail at once without being sent.
  */
 export class WellfoundClient {
-  private readonly fetch: FetchLike;
+  private readonly routes: Route[];
+  private route = 0;
+  private exhausted: HttpError | null = null;
   private readonly maxRetries: number;
   private readonly baseDelayMs: number;
   private readonly maxDelayMs: number;
@@ -102,11 +117,21 @@ export class WellfoundClient {
   private readonly log: (msg: string) => void;
   private lastSuccess: number;
   requests = 0;
+  /** Blocked attempts (on any route). */
   blocks = 0;
+  /** Requests that failed because every route was blocked. */
+  blockedRequests = 0;
   errors = 0;
 
   constructor(opts: ClientOptions = {}) {
-    this.fetch = opts.fetch ?? (globalThis.fetch as unknown as FetchLike);
+    this.routes = opts.routes?.length
+      ? opts.routes
+      : [
+          {
+            name: "direct",
+            fetch: opts.fetch ?? (globalThis.fetch as unknown as FetchLike),
+          },
+        ];
     this.maxRetries = opts.maxRetries ?? 5;
     this.baseDelayMs = opts.baseDelayMs ?? 1500;
     this.maxDelayMs = opts.maxDelayMs ?? 20_000;
@@ -120,9 +145,18 @@ export class WellfoundClient {
     this.lastSuccess = this.now();
   }
 
-  private async send(url: string, timeoutMs: number): Promise<Page> {
+  /** Name of the route currently in use. */
+  get routeName(): string {
+    return this.routes[this.route]!.name;
+  }
+
+  private async send(
+    fetch: FetchLike,
+    url: string,
+    timeoutMs: number,
+  ): Promise<Page> {
     this.requests += 1;
-    const res = await this.fetch(url, {
+    const res = await fetch(url, {
       method: "GET",
       headers: {
         "user-agent": USER_AGENT,
@@ -144,6 +178,57 @@ export class WellfoundClient {
 
   /** Returns the final URL and body of a 2xx response; throws HttpError otherwise. */
   async get(url: string): Promise<Page> {
+    if (this.exhausted) {
+      this.blockedRequests += 1;
+      throw this.blockedEverywhere(this.exhausted.status, url);
+    }
+    for (let i = this.route; ; i++) {
+      const route = this.routes[i]!;
+      try {
+        const page = await this.getVia(route.fetch, url);
+        this.useRoute(i);
+        return page;
+      } catch (e) {
+        const blocked = classify(e) === "blocked";
+        // Other HTTP errors (404, 5xx) come from Wellfound itself: the route
+        // works and another one would get the same answer.
+        if (e instanceof HttpError && !blocked) {
+          this.useRoute(i);
+          throw e;
+        }
+        const next = this.routes[i + 1];
+        if (next) {
+          this.log(
+            `${blocked ? "Blocked" : "Request failed"} via ${route.name} (${(e as Error).message.slice(0, 120)}); trying ${next.name}.`,
+          );
+          continue;
+        }
+        if (blocked) {
+          this.blockedRequests += 1;
+          this.exhausted = e as HttpError;
+          this.log("Every route is blocked; no further requests will be sent.");
+          throw this.blockedEverywhere(this.exhausted.status, url);
+        }
+        throw e;
+      }
+    }
+  }
+
+  private blockedEverywhere(status: number, url: string): BlockedError {
+    const err = new BlockedError(status, "", url);
+    if (this.routes.length > 1)
+      err.message += ` (tried ${this.routes.map((r) => r.name).join(", ")})`;
+    return err;
+  }
+
+  private useRoute(i: number) {
+    if (i === this.route) return;
+    this.route = i;
+    this.log(`Using ${this.routeName} for the rest of the run.`);
+  }
+
+  /** One request through one route, with retries for transient errors. */
+  private async getVia(fetch: FetchLike, url: string): Promise<Page> {
     const deadline = this.now() + this.maxRequestMs;
     let attempt = 0;
     for (;;) {
@@ -153,7 +238,7 @@ export class WellfoundClient {
           1000,
           Math.min(this.timeoutMs, deadline - this.now()),
         );
-        const page = await this.send(url, timeoutMs);
+        const page = await this.send(fetch, url, timeoutMs);
         this.lastSuccess = this.now();
         return page;
       } catch (e) {
