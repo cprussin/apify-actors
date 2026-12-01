@@ -5,6 +5,7 @@ export interface RawInput {
   mode?: string;
   searchTerms?: (string | null)[];
   geo?: string;
+  geos?: (string | null)[];
   timeframe?: string;
   startDate?: string;
   endDate?: string;
@@ -25,6 +26,8 @@ export type Mode = "explore" | "trendingNow";
 export interface ExploreInput {
   mode: "explore";
   terms: string[];
+  /** Locations to fetch, in order; `query.geo` is the first one. */
+  geos: string[];
   query: Query;
   datasets: Dataset[];
   resolution: Resolution | null;
@@ -33,7 +36,8 @@ export interface ExploreInput {
 
 export interface TrendingInput {
   mode: "trendingNow";
-  geo: string;
+  /** Country codes; one pass per country. */
+  geos: string[];
   hours: number;
   hl: string;
   maxResults: number;
@@ -133,6 +137,18 @@ export function normalizeGeo(v: unknown): string {
   return g;
 }
 
+/**
+ * `geos` (when it has any entry) replaces `geo`. Entries are normalized and
+ * deduped; "" (or "worldwide") is worldwide.
+ */
+export function normalizeGeos(raw: RawInput, fallback: string): string[] {
+  const list = Array.isArray(raw.geos)
+    ? raw.geos.filter((g) => g !== null && g !== undefined)
+    : [];
+  if (!list.length) return [normalizeGeo(raw.geo ?? fallback)];
+  return [...new Set(list.map(normalizeGeo))];
+}
+
 const toInt = (v: unknown, name: string, def: number): number => {
   if (v === undefined || v === null || v === "") return def;
   const n = Number(v);
@@ -151,10 +167,10 @@ export function normalizeInput(
 
   const mode = String(r.mode || "explore") as Mode;
   if (mode === "trendingNow") {
-    const geo = normalizeGeo(r.geo || "US");
-    if (!/^[A-Z]{2}$/.test(geo))
+    const geos = normalizeGeos({ ...r, geo: r.geo || "US" }, "US");
+    if (geos.some((g) => !/^[A-Z]{2}$/.test(g)))
       throw new InputError(
-        "Trending now needs a country code in geo, e.g. US, GB or DE.",
+        "Trending now needs country codes in geo/geos, e.g. US, GB or DE.",
       );
     const hours = toInt(r.trendingHours, "trendingHours", 24);
     if (!TRENDING_HOURS.includes(hours))
@@ -164,7 +180,7 @@ export function normalizeInput(
     const maxResults = toInt(r.maxTrendingSearches, "maxTrendingSearches", 50);
     if (maxResults < 1)
       throw new InputError("maxTrendingSearches must be >= 1.");
-    return { mode, geo, hours, hl, maxResults, onlyNew: r.onlyNew === true };
+    return { mode, geos, hours, hl, maxResults, onlyNew: r.onlyNew === true };
   }
   if (mode !== "explore")
     throw new InputError('mode must be "explore" or "trendingNow".');
@@ -188,7 +204,7 @@ export function normalizeInput(
   if (terms.length > MAX_TERMS)
     throw new InputError(`At most ${MAX_TERMS} search terms per run.`);
 
-  const geo = normalizeGeo(r.geo);
+  const geos = normalizeGeos(r, "");
   const time = parseTimeframe(r.timeframe, r.startDate, r.endDate, now);
   const category = toInt(r.category, "category", 0);
   if (category < 0) throw new InputError("category must be >= 0.");
@@ -220,24 +236,27 @@ export function normalizeInput(
         `regionResolution must be auto, ${RESOLUTIONS.join(", ")}.`,
       );
     resolution = res as Resolution;
-    if (resolution === "COUNTRY" && geo)
-      throw new InputError(
-        "regionResolution COUNTRY only works with geo empty (worldwide).",
-      );
-    if (resolution !== "COUNTRY" && !geo && resolution !== "CITY")
-      throw new InputError(
-        `regionResolution ${resolution} needs a country in geo.`,
-      );
-    if (resolution === "DMA" && !geo.startsWith("US"))
-      throw new InputError(
-        "regionResolution DMA (metro areas) is only available for the US.",
-      );
+    for (const geo of geos) {
+      if (resolution === "COUNTRY" && geo)
+        throw new InputError(
+          "regionResolution COUNTRY only works with geo empty (worldwide).",
+        );
+      if (resolution !== "COUNTRY" && !geo && resolution !== "CITY")
+        throw new InputError(
+          `regionResolution ${resolution} needs a country in geo.`,
+        );
+      if (resolution === "DMA" && !geo.startsWith("US"))
+        throw new InputError(
+          "regionResolution DMA (metro areas) is only available for the US.",
+        );
+    }
   }
 
   return {
     mode,
     terms,
-    query: { geo, time, category, property, hl, tz: 0 },
+    geos,
+    query: { geo: geos[0]!, time, category, property, hl, tz: 0 },
     datasets: DATASETS.filter((d) => datasets.includes(d)),
     resolution,
     includeLowVolumeRegions: r.includeLowVolumeRegions === true,

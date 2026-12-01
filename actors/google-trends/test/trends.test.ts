@@ -272,6 +272,7 @@ describe("input", () => {
     expect(i).toEqual({
       mode: "explore",
       terms: ["coffee", "tea"],
+      geos: ["US"],
       query: Q,
       datasets: ["interestOverTime", "interestByRegion", "relatedQueries"],
       resolution: null,
@@ -341,7 +342,7 @@ describe("input", () => {
       normalizeInput({ mode: "trendingNow", geo: "de", trendingHours: "4" }),
     ).toEqual({
       mode: "trendingNow",
-      geo: "DE",
+      geos: ["DE"],
       hours: 4,
       hl: "en-US",
       maxResults: 50,
@@ -353,6 +354,27 @@ describe("input", () => {
     expect(() =>
       normalizeInput({ mode: "trendingNow", trendingHours: 12 }),
     ).toThrow(/trendingHours/);
+    expect(
+      normalizeInput({ mode: "trendingNow", geo: "FR", geos: ["us", "uk"] }),
+    ).toMatchObject({ geos: ["US", "GB"] });
+    expect(() =>
+      normalizeInput({ mode: "trendingNow", geos: ["US", ""] }),
+    ).toThrow(/country/);
+  });
+  it("normalizes geos (replaces geo when set)", () => {
+    const geos = (raw: Parameters<typeof normalizeInput>[0]) =>
+      (normalizeInput(raw, NOW) as ExploreInput).geos;
+    expect(geos({ geo: "DE" })).toEqual(["DE"]);
+    expect(geos({ geo: "DE", geos: [] })).toEqual(["DE"]);
+    expect(
+      geos({ geo: "DE", geos: ["us", null, "", "worldwide", "US"] }),
+    ).toEqual(["US", ""]);
+    const i = normalizeInput({ geos: ["gb", "fr"] }, NOW) as ExploreInput;
+    expect(i.query.geo).toBe("GB");
+    expect(() => normalizeInput({ geos: ["US", "USA"] })).toThrow(/USA/);
+    expect(() =>
+      normalizeInput({ geos: ["US", "GB"], regionResolution: "DMA" }),
+    ).toThrow(/US/);
   });
 });
 
@@ -876,6 +898,42 @@ describe("runTrends (explore)", () => {
     expect(r.comparedWith).toEqual([]);
   });
 
+  it("fetches every geo in geos, each on its own scale", async () => {
+    const g = fakeGoogle({});
+    const geos: string[] = [];
+    const base = g.handler;
+    g.handler = (url, init) => {
+      if (new URL(url).pathname === "/trends/api/explore")
+        geos.push(
+          (reqOf(url) as { comparisonItem: { geo: string }[] })
+            .comparisonItem[0]!.geo,
+        );
+      return base(url, init);
+    };
+    const { items, stats } = await collect(
+      {
+        searchTerms: ["coffee"],
+        geos: ["US", "GB", ""],
+        datasets: ["interestOverTime", "relatedQueries"],
+      },
+      g,
+    );
+    expect(geos).toEqual(["US", "GB", ""]);
+    expect(
+      items.map(({ item }) => `${item.geo || "world"}:${item.dataset}`),
+    ).toEqual([
+      "US:interestOverTime",
+      "US:relatedQueries",
+      "GB:interestOverTime",
+      "GB:relatedQueries",
+      "world:interestOverTime",
+      "world:relatedQueries",
+    ]);
+    expect((items[2]!.item as TrendResult).exploreUrl).toContain("geo=GB");
+    expect((items[4]!.item as TrendResult).exploreUrl).not.toContain("geo=");
+    expect(stats.charged).toBe(6);
+  });
+
   it("stops at the budget", async () => {
     const { items, stats } = await collect({}, fakeGoogle({}), 3);
     expect(items.length).toBe(3);
@@ -910,6 +968,65 @@ describe("runTrends (trending now)", () => {
     expect(post[1]?.method).toBe("POST");
   });
 
+  it("runs one pass per country in geos, with per-country onlyNew state", async () => {
+    const { trends, fetch } = client((url) =>
+      url.includes("batchexecute")
+        ? { body: fixture("trending.txt") }
+        : { status: 404, body: "" },
+    );
+    const out: ResultItem[] = [];
+    const seen = { US: new Seen(), GB: new Seen() };
+    const stats = await runTrends(
+      normalizeInput({
+        mode: "trendingNow",
+        geos: ["US", "GB"],
+        maxTrendingSearches: 2,
+        onlyNew: true,
+      }),
+      {
+        trends,
+        seen: (geo) => seen[geo as "US" | "GB"],
+        emit: async (i) => (out.push(i), true),
+      },
+    );
+    expect(stats.charged).toBe(4);
+    expect(out.map((i) => i.exploreUrl.match(/geo=(\w+)/)![1])).toEqual([
+      "US",
+      "US",
+      "GB",
+      "GB",
+    ]);
+    expect(seen.US.size).toBe(2);
+    expect(seen.GB.size).toBe(2);
+    const bodies = fetch.mock.calls
+      .filter(([u]) => u.includes("batchexecute"))
+      .map(([, init]) => decodeURIComponent(String(init?.body)));
+    expect(bodies[0]).toContain('\\"US\\"');
+    expect(bodies[1]).toContain('\\"GB\\"');
+  });
+
+  it("keeps other countries when one fails, fails when all fail", async () => {
+    const go = (failGb: boolean, geos: string[]) => {
+      const { trends } = client((url, init) =>
+        url.includes("batchexecute") &&
+        !(failGb && String(init?.body).includes("GB"))
+          ? { body: fixture("trending.txt") }
+          : { status: 400, body: "bad" },
+      );
+      const out: ResultItem[] = [];
+      return runTrends(
+        normalizeInput({ mode: "trendingNow", geos, maxTrendingSearches: 1 }),
+        { trends, emit: async (i) => (out.push(i), true) },
+      ).then((stats) => ({ stats, out }));
+    };
+    const r = await go(true, ["GB", "US"]);
+    expect(r.out.length).toBe(1);
+    expect(r.stats.failed).toMatchObject([
+      { geo: "GB", dataset: "trendingNow" },
+    ]);
+    await expect(go(true, ["GB"])).rejects.toThrow();
+  });
+
   it("onlyNew: skips (and doesn't charge) searches returned before", async () => {
     const go = async (state: unknown) => {
       const { trends } = client((url) =>
@@ -927,7 +1044,7 @@ describe("runTrends (trending now)", () => {
         }),
         {
           trends,
-          seen,
+          seen: () => seen,
           emit: async (i) => (out.push(i.term), true),
         },
       );

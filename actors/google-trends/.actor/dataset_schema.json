@@ -18,7 +18,7 @@
       "geo": {
         "type": ["string", "null"],
         "title": "Geo",
-        "description": "Location code; empty for worldwide.",
+        "description": "Location code the result was fetched for (one of geos in multi-location runs); empty for worldwide.",
         "example": "US"
       },
       "timeframe": {

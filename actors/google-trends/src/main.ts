@@ -26,24 +26,32 @@ try {
 
   log.info(
     input.mode === "trendingNow"
-      ? `Trending now in ${input.geo}, past ${input.hours} hours, up to ${input.maxResults} searches${input.onlyNew ? ", only new" : ""}.`
-      : `${input.terms.length} term(s), geo ${input.query.geo || "worldwide"}, timeframe ${input.query.time}, datasets ${input.datasets.join(", ")}.`,
+      ? `Trending now in ${input.geos.join(", ")}, past ${input.hours} hours, up to ${input.maxResults} searches${input.onlyNew ? ", only new" : ""}.`
+      : `${input.terms.length} term(s), geo ${input.geos.map((g) => g || "worldwide").join(", ")}, timeframe ${input.query.time}, datasets ${input.datasets.join(", ")}.`,
   );
 
   // onlyNew (trending now only): state is keyed by country, so each
-  // scheduled task tracks its own "already returned" searches.
-  let seen: Seen | undefined;
+  // scheduled task (and each country of a multi-country run) tracks its own
+  // "already returned" searches.
+  const seen = new Map<string, Seen>();
   let saveState: (() => Promise<void>) | undefined;
   if (input.mode === "trendingNow" && input.onlyNew) {
     const store = await Actor.openKeyValueStore(STATE_STORE);
-    const key = stateKey({ mode: input.mode, geo: input.geo });
-    const s = new Seen(await store.getValue(key));
-    seen = s;
-    saveState = () => store.setValue(key, s.toJSON());
+    const keys = new Map<string, string>();
+    for (const geo of input.geos) {
+      const key = stateKey({ mode: input.mode, geo });
+      const s = new Seen(await store.getValue(key));
+      seen.set(geo, s);
+      keys.set(geo, key);
+      log.info(
+        `Only new trending searches: state "${key}" (${geo}) in store "${STATE_STORE}" (${s.size} known).`,
+      );
+    }
+    saveState = async () => {
+      for (const [geo, s] of seen)
+        await store.setValue(keys.get(geo)!, s.toJSON());
+    };
     Actor.on("persistState", saveState);
-    log.info(
-      `Only new trending searches: state "${key}" in store "${STATE_STORE}" (${s.size} known).`,
-    );
   } else if (raw?.onlyNew) {
     log.info("onlyNew applies to Trending now only; ignored in Explore mode.");
   }
@@ -58,8 +66,8 @@ try {
     }
     const wanted =
       input.mode === "trendingNow"
-        ? input.maxResults
-        : input.terms.length * input.datasets.length;
+        ? input.maxResults * input.geos.length
+        : input.terms.length * input.datasets.length * input.geos.length;
     if (affordable < wanted) log.info(`Budget allows ${affordable} results.`);
   }
 
@@ -99,7 +107,7 @@ try {
   const stats = await runTrends(input, {
     trends: new GoogleTrends(client),
     log: (m) => log.warning(m),
-    seen,
+    seen: (geo) => seen.get(geo),
     emit: async (item, charge) => {
       if (!charge) {
         await Actor.pushData(item);

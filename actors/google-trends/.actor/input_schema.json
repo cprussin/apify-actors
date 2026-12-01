@@ -53,6 +53,12 @@
       "prefill": "US",
       "sectionCaption": "Filters"
     },
+    "geos": {
+      "title": "Several locations (geos)",
+      "type": "array",
+      "description": "Optional. Fetch the same search terms and datasets for each location in one run, e.g. US, GB, DE (\"worldwide\" = worldwide). When set, it replaces Location (geo). Each term x dataset x location is one result, and every result has its geo. Each location is fetched and scaled 0-100 on its own, like separate Google Trends charts. Trending now: one pass per country (maxTrendingSearches applies per country).",
+      "editor": "stringList"
+    },
     "timeframe": {
       "title": "Timeframe",
       "type": "string",

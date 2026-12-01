@@ -11,6 +11,7 @@ import {
   planBatches,
   uiExploreUrl,
   type Dataset,
+  type Query,
   type RegionRow,
   type RelatedQueryRow,
   type RelatedTopicRow,
@@ -67,8 +68,11 @@ export interface RunDeps {
   /** Push one item, charging for it if `charge`. Return `false` to stop (budget). */
   emit: (item: ResultItem, charge: boolean) => Promise<boolean>;
   log?: (msg: string) => void;
-  /** onlyNew (trending now): skip searches returned before, record new ones. */
-  seen?: Seen;
+  /**
+   * onlyNew (trending now): per-country state; skip searches returned before
+   * in that country, record new ones.
+   */
+  seen?: (geo: string) => Seen | undefined;
 }
 
 /** onlyNew identity of a trending search. */
@@ -80,7 +84,7 @@ export interface RunStats {
   empty: number;
   /** onlyNew: trending searches already returned by an earlier run (not charged). */
   skippedSeen: number;
-  failed: { term: string; dataset: string; error: string }[];
+  failed: { term: string; geo: string; dataset: string; error: string }[];
   stopReason: "done" | "budget";
 }
 
@@ -102,10 +106,10 @@ export async function runTrends(
     failed: [],
     stopReason: "done",
   };
-  const emit = async (item: ResultItem) => {
+  const emit = async (item: ResultItem, seen?: Seen) => {
     const charge = item.dataset === "trendingNow" || item.hasData;
     const more = await deps.emit(item, charge);
-    if (item.dataset === "trendingNow") deps.seen?.add(trendingKey(item.term));
+    seen?.add(trendingKey(item.term));
     stats.emitted += 1;
     if (charge) stats.charged += 1;
     else stats.empty += 1;
@@ -122,15 +126,45 @@ export async function runTrends(
   return stats;
 }
 
+type Emit = (i: ResultItem, seen?: Seen) => Promise<void>;
+
 async function runTrending(
   input: TrendingInput,
   deps: RunDeps,
-  emit: (i: ResultItem) => Promise<void>,
+  emit: Emit,
   stats: RunStats,
 ) {
-  const list = await deps.trends.trending(input.geo, input.hours, input.hl);
-  if (!list.length) deps.log?.("Google returned no trending searches.");
-  const seen = deps.seen;
+  // One failing country doesn't lose the others; fail only if all fail.
+  let lastError: unknown;
+  for (const geo of input.geos) {
+    try {
+      await runTrendingGeo(input, geo, deps, emit, stats);
+    } catch (e) {
+      if (e instanceof BudgetReached) throw e;
+      lastError = e;
+      stats.failed.push({
+        term: "",
+        geo,
+        dataset: "trendingNow",
+        error: errMsg(e),
+      });
+      deps.log?.(`Trending now in ${geo}: ${errMsg(e)}`);
+    }
+  }
+  if (stats.failed.length === input.geos.length) throw lastError;
+}
+
+async function runTrendingGeo(
+  input: TrendingInput,
+  geo: string,
+  deps: RunDeps,
+  emit: Emit,
+  stats: RunStats,
+) {
+  const list = await deps.trends.trending(geo, input.hours, input.hl);
+  if (!list.length)
+    deps.log?.(`Google returned no trending searches for ${geo}.`);
+  const seen = deps.seen?.(geo);
   const fresh = list.filter((t) => {
     if (!seen?.has(trendingKey(t.term))) return true;
     seen.add(trendingKey(t.term));
@@ -141,41 +175,63 @@ async function runTrending(
     const q = new URLSearchParams({
       q: t.term,
       date: input.hours <= 24 ? "now 1-d" : "now 7-d",
-      geo: input.geo,
+      geo,
       hl: input.hl,
     });
-    await emit({
-      dataset: "trendingNow",
-      term: t.term,
-      geo: t.geo || input.geo,
-      timeframe: `past ${input.hours} hours`,
-      searchVolume: t.searchVolume,
-      increasePercent: t.increasePercent,
-      startedAt: t.startedAt,
-      endedAt: t.endedAt,
-      isActive: t.isActive,
-      categories: t.categories,
-      relatedQueries: t.relatedQueries,
-      newsArticleCount: t.newsArticleCount,
-      exploreUrl: `https://trends.google.com/trends/explore?${q.toString()}`,
-    });
+    await emit(
+      {
+        dataset: "trendingNow",
+        term: t.term,
+        geo: t.geo || geo,
+        timeframe: `past ${input.hours} hours`,
+        searchVolume: t.searchVolume,
+        increasePercent: t.increasePercent,
+        startedAt: t.startedAt,
+        endedAt: t.endedAt,
+        isActive: t.isActive,
+        categories: t.categories,
+        relatedQueries: t.relatedQueries,
+        newsArticleCount: t.newsArticleCount,
+        exploreUrl: `https://trends.google.com/trends/explore?${q.toString()}`,
+      },
+      seen,
+    );
   }
 }
 
 async function runExplore(
   input: ExploreInput,
   deps: RunDeps,
-  emit: (i: ResultItem) => Promise<void>,
+  emit: Emit,
+  stats: RunStats,
+) {
+  // Each geo is a separate pass with its own requests and 0-100 scale.
+  for (const geo of input.geos)
+    await runExploreGeo(input, { ...input.query, geo }, deps, emit, stats);
+
+  // Partial results are fine, but never report success without any data.
+  if (stats.failed.length > 0 && stats.charged === 0) {
+    throw new Error(
+      `All requests failed: ${[...new Set(stats.failed.map((f) => f.error))].join("; ")}`,
+    );
+  }
+}
+
+async function runExploreGeo(
+  input: ExploreInput,
+  q: Query,
+  deps: RunDeps,
+  emit: Emit,
   stats: RunStats,
 ) {
   const log = deps.log ?? (() => {});
-  const q = input.query;
   const batches = planBatches(input.terms);
   const anchor = batches.length > 1 ? batches[0]![0]! : null;
+  const where = input.geos.length > 1 ? ` (${q.geo || "worldwide"})` : "";
   const fail = (term: string, dataset: string, e: unknown) => {
     const error = errMsg(e);
-    stats.failed.push({ term, dataset, error });
-    log(`${term} / ${dataset}: ${error}`);
+    stats.failed.push({ term, geo: q.geo, dataset, error });
+    log(`${term}${where} / ${dataset}: ${error}`);
   };
 
   const base = (
@@ -269,7 +325,7 @@ async function runExplore(
         : [1];
     if (factors.some((f) => f === null))
       log(
-        `Anchor term "${anchor}" has no interest in some batches; normalizedValue is null there. Use a more popular first term.`,
+        `Anchor term "${anchor}"${where} has no interest in some batches; normalizedValue is null there. Use a more popular first term.`,
       );
     let max = 0;
     series.forEach((s, i) => {
@@ -341,13 +397,6 @@ async function runExplore(
         await emit(base("relatedTopics", term, batch, rows));
       },
       false,
-    );
-  }
-
-  // Partial results are fine, but never report success without any data.
-  if (stats.failed.length > 0 && stats.charged === 0) {
-    throw new Error(
-      `All requests failed: ${[...new Set(stats.failed.map((f) => f.error))].join("; ")}`,
     );
   }
 }

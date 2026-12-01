@@ -7,6 +7,7 @@
 - ✅ **Related queries**, both **Top** and **Rising** (including "Breakout"). **Related topics** too, when Google returns them (see FAQ).
 - ✅ **Trending now**: the searches trending in a country over the past 4 hours to 7 days, with search volume, % increase, start/end time, category and related queries.
 - ✅ **Compare more than 5 keywords on one scale.** Google compares at most 5 terms per chart. The actor batches larger lists and repeats your first term in every batch as an anchor, then rescales all terms onto one 0–100 scale (`normalizedValue`).
+- ✅ **Several countries in one run** (`geos`): the same terms and datasets for each location, each result tagged with its `geo`.
 - ✅ Filter by **location**, **timeframe** (presets or custom dates), **category** and **search type**: Web, News, Images, YouTube or Google Shopping.
 - ✅ Handles Google's rate limits and flaky proxies: switches to a new proxy IP on every failed request (429, captcha, timeout, 5xx), falls back to direct requests when the proxy is down, and caps retry time.
 - ✅ Pay only for results that contain data. Empty results are free.
@@ -68,6 +69,19 @@ Top and rising related queries and topics in the UK over 3 months.
 }
 ```
 
+### Same term across countries
+
+Interest over time for one term in three countries in one run: one result per country, each with its `geo`. Each country has its own 0–100 scale, like separate Google Trends charts.
+
+```json
+{
+  "searchTerms": ["matcha"],
+  "geos": ["US", "GB", "DE"],
+  "timeframe": "today 5-y",
+  "datasets": ["interestOverTime"]
+}
+```
+
 ### Where a term is popular, by metro area
 
 Interest by US metro area (DMA).
@@ -108,7 +122,7 @@ Schedule it hourly: after the first run you get (and pay for) only trending sear
 
 1. Add search terms (Explore mode) or pick **Trending now**.
 2. Choose location, timeframe, category, search type and which datasets you want.
-3. The actor calls Google Trends' own web endpoints (explore → widget data), the same way the website does, and returns one dataset item per **search term × dataset**.
+3. The actor calls Google Trends' own web endpoints (explore → widget data), the same way the website does, and returns one dataset item per **search term × dataset** (× location, with `geos`).
 4. If a term has too little search volume for a dataset, you still get the item (with `hasData: false`, `rows: []`), and you're not charged for it.
 
 ## How do I choose Google Trends terms, regions and timeframes?
@@ -119,6 +133,7 @@ Schedule it hourly: after the first run you get (and pay for) only trending sear
 | `searchTerms`             | Keywords. Any number; more than 5 are batched automatically, anchored on the first term                          | `["coffee", "tea", "matcha"]` |
 | `datasets`                | Any of `interestOverTime`, `interestByRegion`, `relatedQueries`, `relatedTopics`                                 | `["interestOverTime"]`        |
 | `geo`                     | Empty = worldwide, or country `US`, region `US-CA`, metro `US-NY-501`                                            | `"GB"`                        |
+| `geos`                    | Several locations in one run (replaces `geo` when set; `"worldwide"` = worldwide). Trending now: one pass each   | `["US", "GB", "DE"]`          |
 | `timeframe`               | `now 1-H`, `now 4-H`, `now 1-d`, `now 7-d`, `today 1-m`, `today 3-m`, `today 12-m`, `today 5-y`, `all`, `custom` | `"today 5-y"`                 |
 | `startDate` / `endDate`   | Custom range, `YYYY-MM-DD` (or `YYYY-MM-DDTHH` for hourly data within 7 days)                                    | `"2024-01-01"`                |
 | `category`                | Google Trends category ID (0 = all; e.g. 7 Finance, 71 Food & Drink, 20 Sports)                                  | `71`                          |
