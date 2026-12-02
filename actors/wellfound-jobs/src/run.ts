@@ -1,5 +1,5 @@
 import type { Page } from "./http.js";
-import type { NormalizedInput, SearchPlan } from "./input.js";
+import type { Filters, NormalizedInput, SearchPlan } from "./input.js";
 import type { Seen } from "./state.js";
 import {
   badge,
@@ -68,6 +68,8 @@ export interface SearchStats {
   search: string;
   pages: number;
   jobs: number;
+  /** Jobs that did not match the filters (not charged). */
+  filtered: number;
   totalJobs: number | null;
   status: "done" | "failed" | "empty" | "stopped";
   error?: string;
@@ -79,6 +81,8 @@ export interface RunStats {
   duplicates: number;
   /** onlyNew: jobs already returned by an earlier run (not charged). */
   skippedSeen: number;
+  /** Jobs that did not match the filters (not charged). */
+  filtered: number;
   searches: SearchStats[];
   stopReason: "done" | "maxJobs" | "budget";
 }
@@ -144,6 +148,36 @@ export function toResult(
   return result;
 }
 
+const DAY_MS = 86_400_000;
+
+/**
+ * Does a job match the filters? `description` is the job's description,
+ * matched by `keywords` even when it is left out of the output.
+ */
+export function matchesFilters(
+  item: JobResult,
+  description: string | null | undefined,
+  f: Filters,
+  now: Date,
+): boolean {
+  if (f.remoteOnly && !item.remote) return false;
+  if (f.jobTypes.length && !f.jobTypes.includes(item.jobType ?? ""))
+    return false;
+  if (f.minSalary !== null) {
+    const top = item.salaryMax ?? item.salaryMin;
+    if (top === null || top < f.minSalary) return false;
+  }
+  if (f.postedWithinDays !== null) {
+    const posted = item.postedAt ? Date.parse(item.postedAt) : NaN;
+    if (!(posted >= now.getTime() - f.postedWithinDays * DAY_MS)) return false;
+  }
+  if (f.keywords.length) {
+    const text = `${item.title ?? ""}\n${description ?? ""}`.toLowerCase();
+    if (!f.keywords.some((k) => text.includes(k))) return false;
+  }
+  return true;
+}
+
 /** Did Wellfound answer the search we asked for (unknown slugs redirect)? */
 function matches(s: Search, page: ReturnType<typeof parseListingPage>) {
   if (!page) return false;
@@ -163,6 +197,7 @@ export async function runJobs(
     emitted: 0,
     duplicates: 0,
     skippedSeen: 0,
+    filtered: 0,
     searches: [],
     stopReason: "done",
   };
@@ -185,7 +220,8 @@ export async function runJobs(
           `Wellfound has no listing page for ${describeSearch(s)} (redirected to ${res.url}). Check the role/location slug.`,
         );
       st.totalJobs ??= page.totalJobCount;
-      const scrapedAt = now().toISOString();
+      const time = now();
+      const scrapedAt = time.toISOString();
       for (const { job, startup } of page.jobs) {
         if (seen.has(job.id)) {
           stats.duplicates += 1;
@@ -206,6 +242,12 @@ export async function runJobs(
           scrapedAt,
           input.includeDescription,
         );
+        // Filtered jobs are not charged or remembered for onlyNew.
+        if (!matchesFilters(item, job.description, input.filters, time)) {
+          stats.filtered += 1;
+          st.filtered += 1;
+          continue;
+        }
         const more = await deps.emit(item);
         deps.seen?.add(jobId);
         stats.emitted += 1;
@@ -229,6 +271,7 @@ export async function runJobs(
       search: describeSearch(s),
       pages: 0,
       jobs: 0,
+      filtered: 0,
       totalJobs: null,
       status: "done",
     };
@@ -251,7 +294,11 @@ export async function runJobs(
       stats.skippedSeen === skippedBefore
     ) {
       st.status = "empty";
-      log(`${st.search}: no jobs found.`);
+      log(
+        st.filtered
+          ? `${st.search}: no jobs matched the filters (${st.filtered} skipped).`
+          : `${st.search}: no jobs found.`,
+      );
     }
     if (stats.stopReason !== "done") break;
   }

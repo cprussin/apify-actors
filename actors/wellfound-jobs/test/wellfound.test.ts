@@ -285,8 +285,38 @@ describe("input", () => {
       maxPages: 5,
       includeDescription: true,
       onlyNew: false,
+      filters: {
+        remoteOnly: false,
+        jobTypes: [],
+        minSalary: null,
+        keywords: [],
+        postedWithinDays: null,
+      },
       warnings: [],
     });
+  });
+
+  it("normalizes filters", () => {
+    expect(
+      normalizeInput({
+        remoteOnly: true,
+        jobTypes: ["Full Time", "contract", "contract"],
+        minSalary: "150000",
+        keywords: ["Senior", " TypeScript ", ""],
+        postedWithinDays: 7,
+      }).filters,
+    ).toEqual({
+      remoteOnly: true,
+      jobTypes: ["full-time", "contract"],
+      minSalary: 150000,
+      keywords: ["senior", "typescript"],
+      postedWithinDays: 7,
+    });
+    expect(
+      normalizeInput({ minSalary: 0, postedWithinDays: null }).filters,
+    ).toMatchObject({ minSalary: null, postedWithinDays: null });
+    expect(() => normalizeInput({ minSalary: -1 })).toThrow(InputError);
+    expect(() => normalizeInput({ postedWithinDays: "x" })).toThrow(InputError);
   });
 
   it("crosses roles and locations, normalizes names and dedupes", () => {
@@ -402,6 +432,78 @@ describe("run", () => {
     const none = await go(1000, all.state);
     expect(none.out).toEqual([]);
     expect(none.stats.skippedSeen).toBeGreaterThan(0);
+  });
+
+  it("filters before charging; maxJobs counts matches across pages", async () => {
+    const out: JobResult[] = [];
+    const stats = await runJobs(
+      normalizeInput({
+        roles: ["software-engineer"],
+        locations: ["san-francisco"],
+        remoteOnly: true,
+        maxJobs: 20,
+      }),
+      { get, emit: async (r) => (out.push(r), true) },
+    );
+    // Page 1 has fewer than 20 remote jobs, so page 2 is read too.
+    expect(out.length).toBe(20);
+    expect(out.every((r) => r.remote)).toBe(true);
+    expect(stats).toMatchObject({
+      pages: 2,
+      emitted: 20,
+      stopReason: "maxJobs",
+    });
+    expect(stats.filtered).toBeGreaterThan(0);
+    expect(stats.searches[0]!.filtered).toBe(stats.filtered);
+  });
+
+  it("combines filters", async () => {
+    const now = new Date("2026-10-01T00:00:00Z");
+    const out: JobResult[] = [];
+    const stats = await runJobs(
+      normalizeInput({
+        roles: ["data-analyst"],
+        locations: ["remote"],
+        jobTypes: ["full-time"],
+        minSalary: 100000,
+        keywords: ["SENIOR"],
+        postedWithinDays: 365,
+        maxPages: 1,
+        maxJobs: 1000,
+      }),
+      { get, now: () => now, emit: async (r) => (out.push(r), true) },
+    );
+    expect(out.length).toBeGreaterThan(0);
+    for (const r of out) {
+      expect(r.jobType).toBe("full-time");
+      expect(r.salaryMax ?? r.salaryMin).toBeGreaterThanOrEqual(100000);
+      expect(`${r.title}\n${r.description}`.toLowerCase()).toContain("senior");
+      expect(Date.parse(r.postedAt!)).toBeGreaterThanOrEqual(
+        now.getTime() - 365 * 86_400_000,
+      );
+    }
+    expect(stats.emitted + stats.filtered).toBe(32);
+  });
+
+  it("logs searches where nothing matched, and doesn't remember filtered jobs", async () => {
+    const logs: string[] = [];
+    const seen = new Seen(undefined);
+    const stats = await runJobs(
+      normalizeInput({
+        roles: ["data-analyst"],
+        locations: ["remote"],
+        keywords: ["no-such-keyword-anywhere"],
+        onlyNew: true,
+        maxPages: 1,
+      }),
+      { get, seen, emit: async () => true, log: (m) => logs.push(m) },
+    );
+    expect(stats).toMatchObject({ emitted: 0, filtered: 32 });
+    expect(stats.searches[0]!.status).toBe("empty");
+    expect(logs).toEqual([
+      expect.stringMatching(/no jobs matched the filters/),
+    ]);
+    expect(seen.size).toBe(0);
   });
 
   it("stops when the charge limit is reached", async () => {

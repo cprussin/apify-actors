@@ -37,6 +37,18 @@ try {
   );
   for (const s of input.searches)
     log.info(`Search: ${listingUrl(s, s.startPage)}`);
+  const f = input.filters;
+  const filters = [
+    f.remoteOnly && "remote only",
+    f.jobTypes.length && `job types ${f.jobTypes.join(", ")}`,
+    f.minSalary !== null && `salary >= ${f.minSalary}`,
+    f.keywords.length && `keywords ${f.keywords.join(", ")}`,
+    f.postedWithinDays !== null && `posted within ${f.postedWithinDays} days`,
+  ].filter(Boolean);
+  if (filters.length)
+    log.info(
+      `Filters (non-matching jobs are not charged): ${filters.join("; ")}.`,
+    );
 
   // onlyNew: state is keyed by the searches, so each distinct input (e.g.
   // each scheduled task) tracks its own "already returned" jobs.
@@ -122,6 +134,9 @@ try {
       `${stats.emitted} jobs from ${stats.searches.length} search(es), ${stats.pages} page(s)` +
       (failed ? `, ${failed} failed` : "") +
       (stats.skippedSeen ? `, skipped ${stats.skippedSeen} seen before` : "") +
+      (stats.filtered
+        ? `, skipped ${stats.filtered} not matching filters`
+        : "") +
       (stats.stopReason === "budget" ? " (stopped at max charge)" : ""),
     { isStatusMessageTerminal: true },
   );

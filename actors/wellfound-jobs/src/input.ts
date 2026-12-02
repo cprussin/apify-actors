@@ -9,12 +9,31 @@ export interface RawInput {
   maxPages?: number | string;
   includeDescription?: boolean;
   onlyNew?: boolean;
+  remoteOnly?: boolean;
+  jobTypes?: (string | null)[] | string;
+  minSalary?: number | string | null;
+  keywords?: (string | null)[] | string;
+  postedWithinDays?: number | string | null;
   proxyConfiguration?: Record<string, unknown>;
 }
 
 export interface SearchPlan extends Search {
   /** First page to fetch (from a start URL's `?page=`). */
   startPage: number;
+}
+
+/** Result filters, applied before a job is pushed (and charged). */
+export interface Filters {
+  /** Only jobs with `remote: true`. */
+  remoteOnly: boolean;
+  /** Only these `jobType` values (slugs, e.g. "full-time"); empty = all. */
+  jobTypes: string[];
+  /** Only jobs whose salary (max, else min) is at least this; drops jobs without a salary. */
+  minSalary: number | null;
+  /** Only jobs whose title or description contains any of these (lowercase). */
+  keywords: string[];
+  /** Only jobs posted in the last N days; drops jobs without a posted date. */
+  postedWithinDays: number | null;
 }
 
 export interface NormalizedInput {
@@ -26,6 +45,7 @@ export interface NormalizedInput {
   includeDescription: boolean;
   /** Skip jobs returned by earlier runs with the same searches (monitoring). */
   onlyNew: boolean;
+  filters: Filters;
   /** Ignored parts of the input (e.g. unsupported start URLs), to log. */
   warnings: string[];
 }
@@ -49,6 +69,15 @@ const toInt = (v: unknown, name: string, def: number): number => {
   const n = Number(v);
   if (!Number.isFinite(n)) throw new InputError(`${name} must be a number.`);
   return Math.floor(n);
+};
+
+/** Optional non-negative number; empty or 0 means "off" (null). */
+const optNum = (v: unknown, name: string): number | null => {
+  if (v === undefined || v === null || v === "") return null;
+  const n = Number(v);
+  if (!Number.isFinite(n) || n < 0)
+    throw new InputError(`${name} must be a number of 0 or more.`);
+  return n || null;
 };
 
 const list = (v: unknown): string[] =>
@@ -154,6 +183,13 @@ export function normalizeInput(
     maxPages,
     includeDescription: r.includeDescription !== false,
     onlyNew: r.onlyNew === true,
+    filters: {
+      remoteOnly: r.remoteOnly === true,
+      jobTypes: [...new Set(list(r.jobTypes).map(slugify).filter(Boolean))],
+      minSalary: optNum(r.minSalary, "minSalary"),
+      keywords: [...new Set(list(r.keywords).map((k) => k.toLowerCase()))],
+      postedWithinDays: optNum(r.postedWithinDays, "postedWithinDays"),
+    },
     warnings: warnings.map((w) => `${w} Skipped.`),
   };
 }

@@ -7,6 +7,7 @@
 - ✅ **Job details**: title, role, job type, posted date, locations, remote flag and accepted remote regions, years of experience, full description.
 - ✅ **Company data**: name, Wellfound page, logo, company size, funding stage, one-liner and badges (YC, Top Investors, Growing Fast, ...).
 - ✅ **Start URLs**: paste any Wellfound role or location listing page.
+- ✅ **Filters**: remote only, job type, minimum salary, keywords and posted date. Non-matching jobs are skipped before they are saved, so you pay only for jobs you want.
 - ✅ Deduplicated across searches, so a job that matches two searches is returned (and billed) once.
 - ✅ Polite and transparent: identifies itself with an honest User-Agent, retries network errors and 5xx, and never disguises itself as a browser.
 - ✅ Fast and light: plain HTTP requests, no browser. Pay only for jobs written to your dataset.
@@ -50,6 +51,23 @@ Product manager jobs, remote or in New York.
   "locations": ["remote", "new-york"],
   "maxJobs": 40,
   "maxPages": 2
+}
+```
+
+### Remote senior roles paying $150k+
+
+Remote software engineer jobs with "senior" or "staff" in the title or description and a salary range reaching $150k, posted in the last 30 days. You pay only for the matching jobs.
+
+```json
+{
+  "roles": ["software-engineer"],
+  "locations": ["remote"],
+  "remoteOnly": true,
+  "minSalary": 150000,
+  "keywords": ["senior", "staff"],
+  "postedWithinDays": 30,
+  "maxJobs": 50,
+  "maxPages": 10
 }
 ```
 
@@ -115,11 +133,18 @@ Schedule it daily: after the first run you get (and pay for) only jobs not retur
 | `maxJobs`            | Max jobs in total, across all searches                                      | `500`                                           |
 | `maxPages`           | Max listing pages per search (20 companies, usually 30–50 jobs per page)    | `10`                                            |
 | `includeDescription` | Add the full job description (Markdown)                                     | `false`                                         |
+| `remoteOnly`         | Only jobs marked remote (`remote: true`)                                    | `true`                                          |
+| `jobTypes`           | Only these job types: `full-time`, `contract`, `internship`, `cofounder`    | `["full-time"]`                                 |
+| `minSalary`          | Only jobs whose salary range reaches this, in the job's own currency        | `150000`                                        |
+| `keywords`           | Only jobs with any of these in the title or description (case-insensitive)  | `["senior", "typescript"]`                      |
+| `postedWithinDays`   | Only jobs posted in the last N days                                         | `7`                                             |
 | `onlyNew`            | Monitoring: only jobs not returned by an earlier run with the same searches | `true`                                          |
 | `proxyConfiguration` | Apify Proxy (off by default; Cloudflare blocks datacenter proxy IPs)        | `{ "useApifyProxy": false }`                    |
 
 - **Roles only**: all locations (`/role/software-engineer`). **Locations only**: all roles (`/location/new-york`). Remote needs a role.
 - Slugs are what you see in Wellfound URLs. Plain names work too: `"Data Analyst"` becomes `data-analyst`, `"New York"` becomes `new-york`.
+- **Filters** are all off by default and combine with AND (`keywords` match if any one keyword is found). They run before a job is saved, so filtered-out jobs are never charged, and `maxJobs` counts only matching jobs: the actor keeps paging until it has `maxJobs` matches or reaches `maxPages`. Raise `maxPages` for narrow filters.
+- `minSalary` compares `salaryMax` (or `salaryMin` when only a minimum is listed) in the job's own `salaryCurrency`, so pair it with a location of one currency. Jobs that show no salary are dropped; `postedWithinDays` likewise drops jobs with no posted date. `keywords` searches the description even when `includeDescription` is off.
 - Supported start URLs: `/role/l/{role}/{location}`, `/role/r/{role}` (remote), `/role/{role}` and `/location/{location}`. `?page=N` sets the first page. Other URLs (e.g. company pages) are skipped with a warning when other searches remain.
 
 ## What data do you get for each Wellfound job?
@@ -195,7 +220,7 @@ That's **$2 per 1,000 jobs**. The default input (20 software engineer jobs in Sa
 Turn on `onlyNew` and run the actor on an [Apify schedule](https://docs.apify.com/platform/schedules) (e.g. daily; save the input as a task and schedule the task).
 
 - The first run is a baseline and returns jobs as usual. Later runs return, and charge for, only jobs (by `jobId`) not returned before. Skipped jobs are never charged.
-- `maxJobs` counts only new jobs; `maxPages` still limits how deep each search goes.
+- `maxJobs` counts only new jobs; `maxPages` still limits how deep each search goes. Jobs skipped by filters are not remembered, so they can still be returned if you loosen the filters later.
 - State lives in your account in the key-value store `wellfound-jobs-state`, one record per set of searches (roles × locations and start URLs). Changing them starts a new baseline. It remembers the latest 50,000 jobs.
 - Add a Slack, email or webhook integration to the task to get new-job alerts.
 

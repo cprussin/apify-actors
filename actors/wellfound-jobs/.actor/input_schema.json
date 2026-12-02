@@ -27,7 +27,7 @@
     "maxJobs": {
       "title": "Max jobs",
       "type": "integer",
-      "description": "Stop after this many jobs in total, across all searches. Each job is billed as one event.",
+      "description": "Stop after this many jobs in total, across all searches. With filters, only matching jobs count. Each job is billed as one event.",
       "editor": "number",
       "minimum": 1,
       "maximum": 10000,
@@ -50,6 +50,45 @@
       "description": "Add the full job description (Markdown) to each job. Turn off for smaller datasets.",
       "editor": "checkbox",
       "default": true
+    },
+    "remoteOnly": {
+      "title": "Remote jobs only",
+      "type": "boolean",
+      "description": "Keep only jobs marked remote (<code>remote: true</code>). Filters apply before a job is saved, so you pay only for matching jobs.",
+      "editor": "checkbox",
+      "default": false,
+      "sectionCaption": "Filters"
+    },
+    "jobTypes": {
+      "title": "Job types",
+      "type": "array",
+      "description": "Keep only these job types (<code>jobType</code>). Leave empty for all.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["full-time", "contract", "internship", "cofounder"],
+        "enumTitles": ["Full-time", "Contract", "Internship", "Cofounder"]
+      }
+    },
+    "minSalary": {
+      "title": "Minimum salary",
+      "type": "integer",
+      "description": "Keep only jobs whose yearly salary range reaches this amount (<code>salaryMax</code>, or <code>salaryMin</code> when there is no max), in the job's own currency (<code>salaryCurrency</code>), e.g. <code>150000</code>. Jobs that show no salary are dropped.",
+      "editor": "number",
+      "minimum": 0
+    },
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "Keep only jobs whose title or description contains at least one of these words or phrases (case-insensitive), e.g. <code>senior</code>, <code>typescript</code>. The description is searched even when it is not included in the output.",
+      "editor": "stringList"
+    },
+    "postedWithinDays": {
+      "title": "Posted within (days)",
+      "type": "integer",
+      "description": "Keep only jobs posted in the last N days (<code>postedAt</code>). Jobs with no posted date are dropped.",
+      "editor": "number",
+      "minimum": 1
     },
     "onlyNew": {
       "title": "Only new jobs (monitoring)",
