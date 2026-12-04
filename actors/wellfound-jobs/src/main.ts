@@ -128,18 +128,27 @@ try {
   log.info(
     `Done after ${client.requests} requests via ${client.routeName} (${client.blocks} blocked, ${client.errors} errors): ${JSON.stringify(stats)}`,
   );
-  const failed = stats.searches.filter((s) => s.status === "failed").length;
-  await Actor.setStatusMessage(
-    (client.blockedRequests ? `${BLOCKED_MESSAGE}. ` : "") +
-      `${stats.emitted} jobs from ${stats.searches.length} search(es), ${stats.pages} page(s)` +
-      (failed ? `, ${failed} failed` : "") +
-      (stats.skippedSeen ? `, skipped ${stats.skippedSeen} seen before` : "") +
-      (stats.filtered
-        ? `, skipped ${stats.filtered} not matching filters`
-        : "") +
-      (stats.stopReason === "budget" ? " (stopped at max charge)" : ""),
-    { isStatusMessageTerminal: true },
-  );
+  const failed = stats.searches.filter(
+    (s) => s.status === "failed" || s.status === "blocked",
+  ).length;
+  // A run that got nothing only because Wellfound refused this run's IP is
+  // not a crash: the input was fine. It ends with a clear message, and since
+  // no job was pushed, none was charged.
+  const message =
+    stats.stopReason === "blocked"
+      ? `${BLOCKED_MESSAGE} on every request (tried ${routes.map((r) => r.name).join(", then ")}, with retries). 0 jobs returned, nothing charged for jobs. Blocks depend on the IP a run gets, so running again often works.`
+      : (client.blockedRequests ? `${BLOCKED_MESSAGE}. ` : "") +
+        `${stats.emitted} jobs from ${stats.searches.length} search(es), ${stats.pages} page(s)` +
+        (failed ? `, ${failed} failed` : "") +
+        (stats.skippedSeen
+          ? `, skipped ${stats.skippedSeen} seen before`
+          : "") +
+        (stats.filtered
+          ? `, skipped ${stats.filtered} not matching filters`
+          : "") +
+        (stats.stopReason === "budget" ? " (stopped at max charge)" : "");
+  if (stats.stopReason === "blocked") log.warning(message);
+  await Actor.setStatusMessage(message, { isStatusMessageTerminal: true });
   await Actor.exit();
 } catch (e) {
   log.exception(e as Error, "Run failed");

@@ -1,4 +1,4 @@
-import type { Page } from "./http.js";
+import { BlockedError, type Page } from "./http.js";
 import type { Filters, NormalizedInput, SearchPlan } from "./input.js";
 import type { Seen } from "./state.js";
 import {
@@ -71,7 +71,8 @@ export interface SearchStats {
   /** Jobs that did not match the filters (not charged). */
   filtered: number;
   totalJobs: number | null;
-  status: "done" | "failed" | "empty" | "stopped";
+  /** blocked: no jobs because Wellfound blocked the requests (Cloudflare). */
+  status: "done" | "failed" | "blocked" | "empty" | "stopped";
   error?: string;
 }
 
@@ -84,7 +85,8 @@ export interface RunStats {
   /** Jobs that did not match the filters (not charged). */
   filtered: number;
   searches: SearchStats[];
-  stopReason: "done" | "maxJobs" | "budget";
+  /** blocked: every search was blocked and nothing was returned. */
+  stopReason: "done" | "maxJobs" | "budget" | "blocked";
 }
 
 const errMsg = (e: unknown) =>
@@ -212,7 +214,7 @@ export async function runJobs(
       st.pages += 1;
       const page = parseListingPage(res.html);
       if (!page) {
-        if (isBlockPage(res.html)) throw new Error("Blocked by Wellfound.");
+        if (isBlockPage(res.html)) throw new BlockedError(200, "", res.url);
         throw new Error(`Unexpected page (no job data) at ${res.url}`);
       }
       if (!matches(s, page))
@@ -283,7 +285,11 @@ export async function runJobs(
       const error = errMsg(e);
       // Jobs from earlier pages are kept; only a search with none fails.
       st.status =
-        st.jobs || stats.skippedSeen > skippedBefore ? "stopped" : "failed";
+        st.jobs || stats.skippedSeen > skippedBefore
+          ? "stopped"
+          : e instanceof BlockedError
+            ? "blocked"
+            : "failed";
       st.error = error;
       log(`${st.search}: ${error}`);
       continue;
@@ -302,12 +308,18 @@ export async function runJobs(
     }
     if (stats.stopReason !== "done") break;
   }
-  // Partial results are fine, but never report success when every search failed.
-  const failed = stats.searches.filter((s) => s.status === "failed");
-  if (failed.length > 0 && stats.emitted === 0 && stats.skippedSeen === 0) {
-    throw new Error(
-      `All searches failed: ${[...new Set(failed.map((f) => f.error))].join("; ")}`,
-    );
+  // Partial results are fine, but never report success when every search
+  // failed for a reason the user can fix (e.g. a wrong slug). A run that got
+  // nothing only because Wellfound blocked it ends with stopReason "blocked"
+  // (no jobs, nothing charged) and the caller says so in the status message.
+  if (stats.emitted === 0 && stats.skippedSeen === 0) {
+    const failed = stats.searches.filter((s) => s.status === "failed");
+    if (failed.length > 0)
+      throw new Error(
+        `All searches failed: ${[...new Set(failed.map((f) => f.error))].join("; ")}`,
+      );
+    if (stats.searches.some((s) => s.status === "blocked"))
+      stats.stopReason = "blocked";
   }
   return stats;
 }

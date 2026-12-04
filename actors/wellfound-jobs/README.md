@@ -234,7 +234,7 @@ Turn on `onlyNew` and run the actor on an [Apify schedule](https://docs.apify.co
 
 **Do I need a proxy?** No. The proxy is off by default because Wellfound's Cloudflare often blocks Apify datacenter proxy IPs. If you turn it on and the proxy is blocked or unreachable, the actor switches to a direct connection for the rest of the run (and, if that is blocked too, tries one new proxy session).
 
-**Why does a search fail with "Wellfound blocked this request (Cloudflare)"?** Wellfound's Cloudflare protection answered with a block or challenge page on every route the actor may use (your proxy, a direct connection). The actor does not rotate IPs or disguise itself as a browser, so it stops sending requests. Try again later or with fewer pages.
+**Why does a run end with "Wellfound blocked this request (Cloudflare)"?** Wellfound's Cloudflare protection answered with a block or challenge page on every route the actor may use (your proxy, a direct connection), including two retries after a pause of about 10 and 30 seconds (or as long as Wellfound's `Retry-After` asks). The actor does not rotate IPs or disguise itself as a browser, so it then stops sending requests. Jobs found before the block are kept. If the block came before any job, the run still finishes (it is not marked failed), returns no jobs and charges for none, and the status message says so. Blocks depend on the IP a run gets, so running again often works.
 
 **Can I use it through the API or with AI agents?** Yes. Call it through the Apify API, the Apify MCP server or any Apify integration.
 

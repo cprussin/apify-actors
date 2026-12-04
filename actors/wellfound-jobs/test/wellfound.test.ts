@@ -4,6 +4,7 @@ import {
   BlockedError,
   classify,
   HttpError,
+  parseRetryAfter,
   USER_AGENT,
   WellfoundClient,
   type FetchLike,
@@ -531,6 +532,62 @@ describe("run", () => {
     ).rejects.toThrow(/All searches failed: .*no listing page for nope @ x/);
   });
 
+  it("ends a run that was only blocked without failing it", async () => {
+    const logs: string[] = [];
+    const out: JobResult[] = [];
+    const blockedGet = async (url: string) => {
+      throw new BlockedError(403, "", url);
+    };
+    const stats = await runJobs(
+      normalizeInput({
+        startUrls: [
+          "https://wellfound.com/role/r/designer",
+          "https://wellfound.com/role/r/data-analyst",
+        ],
+      }),
+      {
+        get: blockedGet,
+        emit: async (r) => (out.push(r), true),
+        log: (m) => logs.push(m),
+      },
+    );
+    expect(out).toEqual([]);
+    expect(stats).toMatchObject({ emitted: 0, stopReason: "blocked" });
+    expect(stats.searches.map((s) => s.status)).toEqual(["blocked", "blocked"]);
+    expect(logs[0]).toMatch(/Wellfound blocked this request/);
+  });
+
+  it("treats a block page in a 200 response as a block", async () => {
+    const stats = await runJobs(
+      normalizeInput({ startUrls: ["https://wellfound.com/role/r/designer"] }),
+      {
+        get: async (url) => ({ url, html: "<title>Just a moment...</title>" }),
+        emit: async () => true,
+      },
+    );
+    expect(stats.stopReason).toBe("blocked");
+  });
+
+  it("still fails when a search fails for another reason and nothing was found", async () => {
+    let n = 0;
+    const mixed = async (url: string) => {
+      if (n++ === 0)
+        return { url: "https://wellfound.com/location/x", html: fixture(NY) };
+      throw new BlockedError(403, "", url);
+    };
+    await expect(
+      runJobs(
+        normalizeInput({
+          startUrls: [
+            "https://wellfound.com/role/l/nope/x",
+            "https://wellfound.com/role/r/data-analyst",
+          ],
+        }),
+        { get: mixed, emit: async () => true },
+      ),
+    ).rejects.toThrow(/All searches failed: .*no listing page/);
+  });
+
   it("keeps going when one search fails", async () => {
     const out: JobResult[] = [];
     const logs: string[] = [];
@@ -573,7 +630,66 @@ describe("http client", () => {
     expect(classify(new Error("ECONNRESET"))).toBe("transient");
   });
 
-  it("fails blocks and captchas at once, without retrying", async () => {
+  it("parses Retry-After", () => {
+    expect(parseRetryAfter(null)).toBeNull();
+    expect(parseRetryAfter("7")).toBe(7000);
+    expect(parseRetryAfter("Thu, 01 Jan 1970 00:00:10 GMT", 4000)).toBe(6000);
+    expect(parseRetryAfter("soon")).toBeNull();
+  });
+
+  it("retries blocks on the last route with backoff, then gives up", async () => {
+    const delays: number[] = [];
+    const fetch = vi.fn(async () => status(403)) as unknown as FetchLike;
+    const client = new WellfoundClient({
+      fetch,
+      sleep: async (ms) => void delays.push(ms),
+    });
+    await expect(client.get("https://wellfound.com/x")).rejects.toThrow(
+      BlockedError,
+    );
+    expect(fetch).toHaveBeenCalledTimes(3);
+    expect(delays).toHaveLength(2);
+    expect(delays[0]).toBeGreaterThanOrEqual(7500);
+    expect(delays[0]).toBeLessThanOrEqual(12_500);
+    expect(delays[1]).toBeGreaterThanOrEqual(22_500);
+    expect(delays[1]).toBeLessThanOrEqual(37_500);
+    expect(client.blocks).toBe(3);
+  });
+
+  it("gets through when a block clears, honouring Retry-After", async () => {
+    const delays: number[] = [];
+    const responses = [
+      () => ({
+        ...status(429),
+        headers: { get: (n: string) => (n === "retry-after" ? "3" : null) },
+      }),
+      () => ok("fine"),
+    ];
+    const fetch = vi.fn(async () =>
+      responses.shift()!(),
+    ) as unknown as FetchLike;
+    const client = new WellfoundClient({
+      fetch,
+      sleep: async (ms) => void delays.push(ms),
+    });
+    expect((await client.get("https://wellfound.com/x")).html).toBe("fine");
+    expect(delays).toEqual([3000]);
+  });
+
+  it("does not wait past the request deadline for a block", async () => {
+    const fetch = vi.fn(async () => status(403)) as unknown as FetchLike;
+    const client = new WellfoundClient({
+      fetch,
+      maxRequestMs: 5000,
+      sleep: async () => {},
+    });
+    await expect(client.get("https://wellfound.com/x")).rejects.toThrow(
+      BlockedError,
+    );
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("fails blocks and captchas without retrying when told to", async () => {
     for (const res of [
       status(403),
       status(429),
@@ -586,7 +702,11 @@ describe("http client", () => {
       },
     ]) {
       const fetch = vi.fn(async () => res) as unknown as FetchLike;
-      const client = new WellfoundClient({ fetch, sleep: async () => {} });
+      const client = new WellfoundClient({
+        fetch,
+        blockRetries: 0,
+        sleep: async () => {},
+      });
       const err = await client.get("https://wellfound.com/x").catch((e) => e);
       expect(err).toBeInstanceOf(BlockedError);
       expect(err.message).toMatch(
@@ -681,7 +801,7 @@ describe("http client", () => {
       expect(client.routeName).toBe("direct");
     });
 
-    it("tries every route once, then fails fast", async () => {
+    it("tries every route, retries the last, then fails fast", async () => {
       const routes = [
         route("proxy", blocked),
         route("direct", blocked),
@@ -693,12 +813,14 @@ describe("http client", () => {
       expect(err.message).toMatch(
         /^Wellfound blocked this request \(Cloudflare\): HTTP 403 .* \(tried proxy, direct, fresh\)$/,
       );
-      for (const r of routes) expect(r.fetch).toHaveBeenCalledTimes(1);
+      const calls = () => routes.map((r) => r.fetch.mock.calls.length);
+      // Only the last route, with nowhere left to go, is retried (2x).
+      expect(calls()).toEqual([1, 1, 3]);
       await expect(client.get("https://wellfound.com/b")).rejects.toThrow(
         BlockedError,
       );
-      for (const r of routes) expect(r.fetch).toHaveBeenCalledTimes(1);
-      expect(client.blocks).toBe(3);
+      expect(calls()).toEqual([1, 1, 3]);
+      expect(client.blocks).toBe(5);
       expect(client.blockedRequests).toBe(2);
     });
 

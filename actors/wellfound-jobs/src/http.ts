@@ -31,12 +31,33 @@ export const USER_AGENT =
 
 export const BLOCKED_MESSAGE = "Wellfound blocked this request (Cloudflare)";
 
-/** A 403/429 or Cloudflare challenge page. Never retried. */
+/**
+ * A 403/429 or Cloudflare challenge page. Not retried on a route that has
+ * a fallback; retried with backoff only on the last route.
+ */
 export class BlockedError extends HttpError {
-  constructor(status: number, body: string, url: string) {
+  constructor(
+    status: number,
+    body: string,
+    url: string,
+    /** From a Retry-After header, when the server sent one. */
+    readonly retryAfterMs: number | null = null,
+  ) {
     super(status, body, url);
     this.message = `${BLOCKED_MESSAGE}: HTTP ${status} from ${url.slice(0, 160)}`;
   }
+}
+
+/** Parses Retry-After (seconds or an HTTP date) into milliseconds. */
+export function parseRetryAfter(
+  value: string | null,
+  now = Date.now(),
+): number | null {
+  if (!value) return null;
+  const v = value.trim();
+  if (/^\d+$/.test(v)) return Number(v) * 1000;
+  const at = Date.parse(v);
+  return Number.isNaN(at) ? null : Math.max(0, at - now);
 }
 
 /** One way to reach wellfound.com (a proxy session, or a direct connection). */
@@ -55,6 +76,14 @@ export interface ClientOptions {
    */
   routes?: Route[];
   maxRetries?: number;
+  /**
+   * Retries of a blocked request on the last route (there is nowhere left
+   * to fall back to). Blocks are often brief (rate limits, a busy IP), so a
+   * pause can get through. Default 2.
+   */
+  blockRetries?: number;
+  /** Base delay before a block retry (x3 each time, with jitter). Default 10 s. */
+  blockDelayMs?: number;
   baseDelayMs?: number;
   maxDelayMs?: number;
   /** Per-attempt timeout. Default 30 s. */
@@ -98,15 +127,18 @@ export interface Page {
  * HTTP client for wellfound.com. Identifies itself with an honest
  * User-Agent, retries transient errors (timeouts, network errors, 5xx) with
  * backoff, and caps total retry time. A block (403/429 or a Cloudflare
- * challenge page) is never retried on the same route; the request moves to
- * the next route, if any (e.g. proxy -> direct). Once every route is blocked,
- * all further requests fail at once without being sent.
+ * challenge page) moves the request to the next route, if any (e.g. proxy ->
+ * direct); on the last route it is retried a few times with long, jittered
+ * backoff (or after Retry-After). Once every route is blocked, all further
+ * requests fail at once without being sent.
  */
 export class WellfoundClient {
   private readonly routes: Route[];
   private route = 0;
   private exhausted: HttpError | null = null;
   private readonly maxRetries: number;
+  private readonly blockRetries: number;
+  private readonly blockDelayMs: number;
   private readonly baseDelayMs: number;
   private readonly maxDelayMs: number;
   private readonly timeoutMs: number;
@@ -133,6 +165,8 @@ export class WellfoundClient {
           },
         ];
     this.maxRetries = opts.maxRetries ?? 5;
+    this.blockRetries = opts.blockRetries ?? 2;
+    this.blockDelayMs = opts.blockDelayMs ?? 10_000;
     this.baseDelayMs = opts.baseDelayMs ?? 1500;
     this.maxDelayMs = opts.maxDelayMs ?? 20_000;
     this.timeoutMs = opts.timeoutMs ?? 30_000;
@@ -171,7 +205,12 @@ export class WellfoundClient {
       res.headers.get("cf-mitigated") === "challenge" ||
       isBlockPage(html)
     )
-      throw new BlockedError(res.status, html, url);
+      throw new BlockedError(
+        res.status,
+        html,
+        url,
+        parseRetryAfter(res.headers.get("retry-after"), this.now()),
+      );
     if (!res.ok) throw new HttpError(res.status, html, url);
     return { url: res.url || url, html };
   }
@@ -184,8 +223,9 @@ export class WellfoundClient {
     }
     for (let i = this.route; ; i++) {
       const route = this.routes[i]!;
+      const last = i === this.routes.length - 1;
       try {
-        const page = await this.getVia(route.fetch, url);
+        const page = await this.getVia(route.fetch, url, last);
         this.useRoute(i);
         return page;
       } catch (e) {
@@ -227,10 +267,18 @@ export class WellfoundClient {
     this.log(`Using ${this.routeName} for the rest of the run.`);
   }
 
-  /** One request through one route, with retries for transient errors. */
-  private async getVia(fetch: FetchLike, url: string): Promise<Page> {
+  /**
+   * One request through one route, with retries for transient errors and,
+   * when `retryBlocks` (the last route), for blocks.
+   */
+  private async getVia(
+    fetch: FetchLike,
+    url: string,
+    retryBlocks: boolean,
+  ): Promise<Page> {
     const deadline = this.now() + this.maxRequestMs;
     let attempt = 0;
+    let blockAttempt = 0;
     for (;;) {
       let error: Error;
       try {
@@ -247,7 +295,19 @@ export class WellfoundClient {
       const kind = classify(error);
       if (kind === "blocked") {
         this.blocks += 1;
-        throw error;
+        if (!retryBlocks || blockAttempt >= this.blockRetries) throw error;
+        const retryAfter =
+          error instanceof BlockedError ? error.retryAfterMs : null;
+        const delay =
+          retryAfter ??
+          this.blockDelayMs * 3 ** blockAttempt * (0.75 + Math.random() * 0.5);
+        if (this.now() + delay >= deadline) throw error;
+        blockAttempt += 1;
+        this.log(
+          `Blocked (HTTP ${(error as BlockedError).status}); waiting ${Math.round(delay / 1000)}s before retry ${blockAttempt}/${this.blockRetries}.`,
+        );
+        await this.sleep(delay);
+        continue;
       }
       if (kind === "fatal") throw error;
       this.errors += 1;
