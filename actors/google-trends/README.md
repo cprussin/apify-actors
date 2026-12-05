@@ -1,11 +1,11 @@
-# Google Trends Scraper: Interest, Regions, Related & Trending
+# Google Trends Scraper & API: Interest, Related Queries, Trending Now
 
-**Google Trends Scraper** exports Google Trends data as clean JSON, CSV or Excel. There's no official Google Trends API for most people (the alpha has a waitlist), so this actor reads the same data the trends.google.com website shows:
+**Google Trends Scraper** exports Google Trends data as clean JSON, CSV or Excel. Use it as a **Google Trends API**: there's no official one for most people (the alpha has a waitlist), so this actor reads the same data the trends.google.com website shows:
 
 - ✅ **Interest over time** for any search term: minute, hourly, daily, weekly or monthly points from 2004 to now.
 - ✅ **Interest by region**: countries, states/provinces, **US metro areas (DMA)** or cities.
 - ✅ **Related queries**, both **Top** and **Rising** (including "Breakout"). **Related topics** too, when Google returns them (see FAQ).
-- ✅ **Trending now**: the searches trending in a country over the past 4 hours to 7 days, with search volume, % increase, start/end time, category and related queries.
+- ✅ **Trending Now (trending searches)**: the searches trending in a country over the past 4 hours to 7 days, with search volume, % increase, start/end time, category and related queries.
 - ✅ **Compare more than 5 keywords on one scale.** Google compares at most 5 terms per chart. The actor batches larger lists and repeats your first term in every batch as an anchor, then rescales all terms onto one 0–100 scale (`normalizedValue`).
 - ✅ **Several countries in one run** (`geos`): the same terms and datasets for each location, each result tagged with its `geo`.
 - ✅ Filter by **location**, **timeframe** (presets or custom dates), **category** and **search type**: Web, News, Images, YouTube or Google Shopping.
