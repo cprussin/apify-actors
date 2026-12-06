@@ -292,6 +292,8 @@ describe("input", () => {
         minSalary: null,
         keywords: [],
         postedWithinDays: null,
+        companyStages: [],
+        companyBadges: [],
       },
       warnings: [],
     });
@@ -312,7 +314,24 @@ describe("input", () => {
       minSalary: 150000,
       keywords: ["senior", "typescript"],
       postedWithinDays: 7,
+      companyStages: [],
+      companyBadges: [],
     });
+    expect(
+      normalizeInput({
+        companyStages: ["Early Stage", "growth", "early"],
+        companyBadges: ["YC Funded", "unicorn", "recently-funded"],
+      }).filters,
+    ).toMatchObject({
+      companyStages: ["early", "growth"],
+      companyBadges: ["yc", "valuation-1b", "recently-funded"],
+    });
+    expect(() => normalizeInput({ companyStages: ["seed"] })).toThrow(
+      InputError,
+    );
+    expect(() => normalizeInput({ companyBadges: ["unknown"] })).toThrow(
+      InputError,
+    );
     expect(
       normalizeInput({ minSalary: 0, postedWithinDays: null }).filters,
     ).toMatchObject({ minSalary: null, postedWithinDays: null });
@@ -484,6 +503,31 @@ describe("run", () => {
       );
     }
     expect(stats.emitted + stats.filtered).toBe(32);
+  });
+
+  it("filters by company stage and badges", async () => {
+    const out: JobResult[] = [];
+    const stats = await runJobs(
+      normalizeInput({
+        roles: ["software-engineer"],
+        locations: ["san-francisco"],
+        companyStages: ["early", "growth"],
+        companyBadges: ["yc", "valuation-500m"],
+        maxPages: 1,
+        maxJobs: 1000,
+      }),
+      { get, emit: async (r) => (out.push(r), true) },
+    );
+    expect(out.length).toBeGreaterThan(0);
+    expect(stats.filtered).toBeGreaterThan(0);
+    for (const r of out) {
+      expect(["Early Stage", "Growth Stage"]).toContain(r.companyStage);
+      expect(
+        r.companyBadges.some((b) =>
+          ["YC Funded", "Valuation $500M+", "Valuation $1B+"].includes(b),
+        ),
+      ).toBe(true);
+    }
   });
 
   it("logs searches where nothing matched, and doesn't remember filtered jobs", async () => {

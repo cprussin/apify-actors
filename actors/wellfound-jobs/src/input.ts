@@ -14,6 +14,8 @@ export interface RawInput {
   minSalary?: number | string | null;
   keywords?: (string | null)[] | string;
   postedWithinDays?: number | string | null;
+  companyStages?: (string | null)[] | string;
+  companyBadges?: (string | null)[] | string;
   proxyConfiguration?: Record<string, unknown>;
 }
 
@@ -34,6 +36,58 @@ export interface Filters {
   keywords: string[];
   /** Only jobs posted in the last N days; drops jobs without a posted date. */
   postedWithinDays: number | null;
+  /** Only companies at one of these stages (keys of COMPANY_STAGES); empty = all. */
+  companyStages: string[];
+  /** Only companies with at least one of these badges (keys of COMPANY_BADGES); empty = all. */
+  companyBadges: string[];
+}
+
+/** `companyStages` values -> Wellfound's stage badge label (`companyStage`). */
+export const COMPANY_STAGES: Record<string, string> = {
+  early: "Early Stage",
+  growth: "Growth Stage",
+  scale: "Scale Stage",
+  public: "Public Stage",
+};
+
+/** `companyBadges` values -> Wellfound badge labels (`companyBadges`) that match. */
+export const COMPANY_BADGES: Record<string, string[]> = {
+  yc: ["YC Funded"],
+  "top-investors": ["Top Investors"],
+  "recently-funded": ["Recently funded"],
+  "growing-fast": ["Growing fast"],
+  "valuation-1b": ["Valuation $1B+"],
+  "valuation-500m": ["Valuation $500M+", "Valuation $1B+"],
+  b2b: ["B2B"],
+  b2c: ["B2C"],
+};
+
+const ALIASES: Record<string, string> = {
+  "early-stage": "early",
+  "growth-stage": "growth",
+  "scale-stage": "scale",
+  "public-stage": "public",
+  "y-combinator": "yc",
+  "yc-funded": "yc",
+  unicorn: "valuation-1b",
+};
+
+/** Slugify a list of choices and check each is one of `allowed`. */
+function choices(
+  v: unknown,
+  name: string,
+  allowed: Record<string, unknown>,
+): string[] {
+  const out = list(v).map((x) => {
+    const slug = slugify(x);
+    const k = ALIASES[slug] ?? slug;
+    if (!(k in allowed))
+      throw new InputError(
+        `${name}: "${x}" is not supported. Use ${Object.keys(allowed).join(", ")}.`,
+      );
+    return k;
+  });
+  return [...new Set(out)];
 }
 
 export interface NormalizedInput {
@@ -189,6 +243,8 @@ export function normalizeInput(
       minSalary: optNum(r.minSalary, "minSalary"),
       keywords: [...new Set(list(r.keywords).map((k) => k.toLowerCase()))],
       postedWithinDays: optNum(r.postedWithinDays, "postedWithinDays"),
+      companyStages: choices(r.companyStages, "companyStages", COMPANY_STAGES),
+      companyBadges: choices(r.companyBadges, "companyBadges", COMPANY_BADGES),
     },
     warnings: warnings.map((w) => `${w} Skipped.`),
   };

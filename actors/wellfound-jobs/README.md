@@ -7,7 +7,7 @@
 - ✅ **Job details**: title, role, job type, posted date, locations, remote flag and accepted remote regions, years of experience, full description.
 - ✅ **Company data**: name, Wellfound page, logo, company size, funding stage, one-liner and badges (YC, Top Investors, Growing Fast, ...).
 - ✅ **Start URLs**: paste any Wellfound role or location listing page.
-- ✅ **Filters**: remote only, job type, minimum salary, keywords and posted date. Non-matching jobs are skipped before they are saved, so you pay only for jobs you want.
+- ✅ **Filters**: remote only, job type, minimum salary, keywords, posted date, **startup stage** (Early, Growth, Scale, Public) and **company badges** (YC Funded, Top Investors, Recently funded, Valuation $1B+, ...). Non-matching jobs are skipped before they are saved, so you pay only for jobs you want.
 - ✅ Deduplicated across searches, so a job that matches two searches is returned (and billed) once.
 - ✅ Polite and transparent: identifies itself with an honest User-Agent, retries network errors and 5xx, and never disguises itself as a browser.
 - ✅ Fast and light: plain HTTP requests, no browser. Pay only for jobs written to your dataset.
@@ -41,19 +41,6 @@ Use the Apify actor cprussin/wellfound-jobs to get 20 remote product manager job
 
 ## Recipes
 
-### Remote and New York PM jobs
-
-Product manager jobs, remote or in New York.
-
-```json
-{
-  "roles": ["product-manager"],
-  "locations": ["remote", "new-york"],
-  "maxJobs": 40,
-  "maxPages": 2
-}
-```
-
 ### Remote senior roles paying $150k+
 
 Remote software engineer jobs with "senior" or "staff" in the title or description and a salary range reaching $150k, posted in the last 30 days. You pay only for the matching jobs.
@@ -66,6 +53,21 @@ Remote software engineer jobs with "senior" or "staff" in the title or descripti
   "minSalary": 150000,
   "keywords": ["senior", "staff"],
   "postedWithinDays": 30,
+  "maxJobs": 50,
+  "maxPages": 10
+}
+```
+
+### YC-funded early-stage startups hiring engineers
+
+Remote software engineer jobs at Early or Growth Stage startups that are YC-funded or recently funded.
+
+```json
+{
+  "roles": ["software-engineer"],
+  "locations": ["remote"],
+  "companyStages": ["early", "growth"],
+  "companyBadges": ["yc", "recently-funded"],
   "maxJobs": 50,
   "maxPages": 10
 }
@@ -138,6 +140,8 @@ Schedule it daily: after the first run you get (and pay for) only jobs not retur
 | `minSalary`          | Only jobs whose salary range reaches this, in the job's own currency        | `150000`                                        |
 | `keywords`           | Only jobs with any of these in the title or description (case-insensitive)  | `["senior", "typescript"]`                      |
 | `postedWithinDays`   | Only jobs posted in the last N days                                         | `7`                                             |
+| `companyStages`      | Only companies at these stages: `early`, `growth`, `scale`, `public`        | `["early", "growth"]`                           |
+| `companyBadges`      | Only companies with any of these badges (see below)                         | `["yc", "recently-funded"]`                     |
 | `onlyNew`            | Monitoring: only jobs not returned by an earlier run with the same searches | `true`                                          |
 | `proxyConfiguration` | Apify Proxy (off by default; Cloudflare blocks datacenter proxy IPs)        | `{ "useApifyProxy": false }`                    |
 
@@ -145,6 +149,7 @@ Schedule it daily: after the first run you get (and pay for) only jobs not retur
 - Slugs are what you see in Wellfound URLs. Plain names work too: `"Data Analyst"` becomes `data-analyst`, `"New York"` becomes `new-york`.
 - **Filters** are all off by default and combine with AND (`keywords` match if any one keyword is found). They run before a job is saved, so filtered-out jobs are never charged, and `maxJobs` counts only matching jobs: the actor keeps paging until it has `maxJobs` matches or reaches `maxPages`. Raise `maxPages` for narrow filters.
 - `minSalary` compares `salaryMax` (or `salaryMin` when only a minimum is listed) in the job's own `salaryCurrency`, so pair it with a location of one currency. Jobs that show no salary are dropped; `postedWithinDays` likewise drops jobs with no posted date. `keywords` searches the description even when `includeDescription` is off.
+- `companyStages` matches Wellfound's stage badge (`companyStage`); companies without one are dropped. `companyBadges` keeps a job if its company has any of the chosen badges (`companyBadges`): `yc` (YC Funded), `top-investors`, `recently-funded`, `growing-fast`, `valuation-1b` (Valuation $1B+), `valuation-500m` (Valuation $500M+ or $1B+), `b2b`, `b2c`. These are the badges Wellfound shows on its listing pages, not funding-round data.
 - Supported start URLs: `/role/l/{role}/{location}`, `/role/r/{role}` (remote), `/role/{role}` and `/location/{location}`. `?page=N` sets the first page. Other URLs (e.g. company pages) are skipped with a warning when other searches remain.
 
 ## What data do you get for each Wellfound job?

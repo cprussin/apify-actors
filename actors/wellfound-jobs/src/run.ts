@@ -1,5 +1,11 @@
 import { BlockedError, type Page } from "./http.js";
-import type { Filters, NormalizedInput, SearchPlan } from "./input.js";
+import {
+  COMPANY_BADGES,
+  COMPANY_STAGES,
+  type Filters,
+  type NormalizedInput,
+  type SearchPlan,
+} from "./input.js";
 import type { Seen } from "./state.js";
 import {
   badge,
@@ -172,6 +178,16 @@ export function matchesFilters(
   if (f.postedWithinDays !== null) {
     const posted = item.postedAt ? Date.parse(item.postedAt) : NaN;
     if (!(posted >= now.getTime() - f.postedWithinDays * DAY_MS)) return false;
+  }
+  if (
+    f.companyStages.length &&
+    !f.companyStages.some((k) => COMPANY_STAGES[k] === item.companyStage)
+  )
+    return false;
+  if (f.companyBadges.length) {
+    const have = new Set(item.companyBadges.map((b) => b.toLowerCase()));
+    const wanted = f.companyBadges.flatMap((k) => COMPANY_BADGES[k] ?? []);
+    if (!wanted.some((b) => have.has(b.toLowerCase()))) return false;
   }
   if (f.keywords.length) {
     const text = `${item.title ?? ""}\n${description ?? ""}`.toLowerCase();

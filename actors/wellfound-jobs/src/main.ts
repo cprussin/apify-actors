@@ -44,6 +44,8 @@ try {
     f.minSalary !== null && `salary >= ${f.minSalary}`,
     f.keywords.length && `keywords ${f.keywords.join(", ")}`,
     f.postedWithinDays !== null && `posted within ${f.postedWithinDays} days`,
+    f.companyStages.length && `company stage ${f.companyStages.join(", ")}`,
+    f.companyBadges.length && `company badges ${f.companyBadges.join(", ")}`,
   ].filter(Boolean);
   if (filters.length)
     log.info(

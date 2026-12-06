@@ -90,6 +90,51 @@
       "editor": "number",
       "minimum": 1
     },
+    "companyStages": {
+      "title": "Company stages",
+      "type": "array",
+      "description": "Keep only jobs at companies with one of these Wellfound stage badges (<code>companyStage</code>). Companies with no stage badge are dropped. Leave empty for all.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["early", "growth", "scale", "public"],
+        "enumTitles": [
+          "Early Stage",
+          "Growth Stage",
+          "Scale Stage",
+          "Public Stage"
+        ]
+      }
+    },
+    "companyBadges": {
+      "title": "Company badges",
+      "type": "array",
+      "description": "Keep only jobs at companies with at least one of these Wellfound badges (<code>companyBadges</code>), e.g. YC-funded or recently funded startups. Leave empty for all.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "yc",
+          "top-investors",
+          "recently-funded",
+          "growing-fast",
+          "valuation-1b",
+          "valuation-500m",
+          "b2b",
+          "b2c"
+        ],
+        "enumTitles": [
+          "YC Funded",
+          "Top Investors",
+          "Recently funded",
+          "Growing fast",
+          "Valuation $1B+",
+          "Valuation $500M+ (includes $1B+)",
+          "B2B",
+          "B2C"
+        ]
+      }
+    },
     "onlyNew": {
       "title": "Only new jobs (monitoring)",
       "type": "boolean",
