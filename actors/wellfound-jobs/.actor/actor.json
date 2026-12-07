@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "wellfound-jobs",
   "title": "Wellfound Jobs Scraper: Startup Jobs, Salary & Equity",
-  "description": "Scrape Wellfound (formerly AngelList Talent) startup jobs by role and location: salary, equity, job type, experience, posted date and description, plus company size, stage and badges. Filter by remote, salary, job type, keyword, startup stage or YC badge; pay only for matches. $2 per 1,000 jobs.",
+  "description": "Scrape Wellfound (formerly AngelList Talent) startup jobs by role and location: salary, equity, job type, experience, posted date and description, plus company size, stage and badges. Filter by remote, salary, job type, keyword, company, stage or YC badge; pay only for matches. $2 per 1,000 jobs.",
   "version": "0.1",
   "buildTag": "latest",
   "minMemoryMbytes": 256,

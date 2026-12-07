@@ -291,6 +291,9 @@ describe("input", () => {
         jobTypes: [],
         minSalary: null,
         keywords: [],
+        excludeKeywords: [],
+        companies: [],
+        excludeCompanies: [],
         postedWithinDays: null,
         companyStages: [],
         companyBadges: [],
@@ -313,9 +316,29 @@ describe("input", () => {
       jobTypes: ["full-time", "contract"],
       minSalary: 150000,
       keywords: ["senior", "typescript"],
+      excludeKeywords: [],
+      companies: [],
+      excludeCompanies: [],
       postedWithinDays: 7,
       companyStages: [],
       companyBadges: [],
+    });
+    expect(
+      normalizeInput({
+        excludeKeywords: "Clearance, PHP\nphp",
+        companies: [
+          " Khan Academy ",
+          "https://wellfound.com/company/assured-claims/jobs",
+          "khan academy",
+          "",
+          null,
+        ],
+        excludeCompanies: ["LawnStarter", "constructor-io"],
+      }).filters,
+    ).toMatchObject({
+      excludeKeywords: ["clearance", "php"],
+      companies: ["khan academy", "assured-claims"],
+      excludeCompanies: ["lawnstarter", "constructor-io"],
     });
     expect(
       normalizeInput({
@@ -528,6 +551,101 @@ describe("run", () => {
         ),
       ).toBe(true);
     }
+  });
+
+  it("filters by excluded keywords", async () => {
+    const out: JobResult[] = [];
+    const stats = await runJobs(
+      normalizeInput({
+        roles: ["data-analyst"],
+        locations: ["remote"],
+        excludeKeywords: ["SENIOR", "lead"],
+        maxPages: 1,
+        maxJobs: 1000,
+      }),
+      { get, emit: async (r) => (out.push(r), true) },
+    );
+    expect(out.length).toBeGreaterThan(0);
+    expect(stats.filtered).toBeGreaterThan(0);
+    expect(stats.emitted + stats.filtered).toBe(32);
+    for (const r of out) {
+      const text = `${r.title}\n${r.description}`.toLowerCase();
+      expect(text).not.toContain("senior");
+      expect(text).not.toContain("lead");
+    }
+
+    // An excluded keyword wins over an included one.
+    const both: JobResult[] = [];
+    await runJobs(
+      normalizeInput({
+        roles: ["data-analyst"],
+        locations: ["remote"],
+        keywords: ["senior"],
+        excludeKeywords: ["senior"],
+        maxPages: 1,
+      }),
+      { get, emit: async (r) => (both.push(r), true) },
+    );
+    expect(both).toEqual([]);
+  });
+
+  it("filters by company name, slug or URL", async () => {
+    const run = async (filters: Parameters<typeof normalizeInput>[0]) => {
+      const out: JobResult[] = [];
+      const stats = await runJobs(
+        normalizeInput({
+          roles: ["data-analyst"],
+          locations: ["remote"],
+          maxPages: 1,
+          maxJobs: 1000,
+          ...filters,
+        }),
+        { get, emit: async (r) => (out.push(r), true) },
+      );
+      return { out, stats };
+    };
+
+    const inc = await run({
+      companies: [
+        "YIPITDATA",
+        "khan-academy",
+        "Virta Health",
+        "https://wellfound.com/company/assured-claims",
+        "Pave",
+        "no-such-company",
+      ],
+    });
+    expect(new Set(inc.out.map((r) => r.companySlug))).toEqual(
+      new Set([
+        "yipitdata",
+        "khan-academy",
+        "virta-health",
+        "assured-claims",
+        "pave-financial",
+      ]),
+    );
+    expect(inc.out).toHaveLength(10);
+    expect(inc.stats.filtered).toBe(22);
+
+    const exc = await run({
+      excludeCompanies: ["LawnStarter", "constructor-io"],
+    });
+    expect(exc.out).toHaveLength(26);
+    expect(
+      exc.out.some((r) =>
+        ["lawnstarter", "constructor-io"].includes(r.companySlug ?? ""),
+      ),
+    ).toBe(false);
+
+    const both = await run({
+      companies: ["yipitdata", "roofr"],
+      excludeCompanies: ["Roofr"],
+    });
+    expect(both.out.map((r) => r.companySlug)).toEqual([
+      "yipitdata",
+      "yipitdata",
+      "yipitdata",
+    ]);
   });
 
   it("logs searches where nothing matched, and doesn't remember filtered jobs", async () => {

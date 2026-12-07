@@ -17,6 +17,7 @@ import {
   parseCompensation,
   parseListingPage,
   REMOTE,
+  slugify,
   workplace,
   type RawJob,
   type RawStartup,
@@ -162,6 +163,15 @@ const DAY_MS = 86_400_000;
  * Does a job match the filters? `description` is the job's description,
  * matched by `keywords` even when it is left out of the output.
  */
+/** Is the job's company `c` (a lowercase name, slug or name to slugify)? */
+function isCompany(item: JobResult, c: string): boolean {
+  const slug = item.companySlug?.toLowerCase();
+  return (
+    item.companyName?.toLowerCase() === c ||
+    (!!slug && (slug === c || slug === slugify(c)))
+  );
+}
+
 export function matchesFilters(
   item: JobResult,
   description: string | null | undefined,
@@ -189,9 +199,14 @@ export function matchesFilters(
     const wanted = f.companyBadges.flatMap((k) => COMPANY_BADGES[k] ?? []);
     if (!wanted.some((b) => have.has(b.toLowerCase()))) return false;
   }
-  if (f.keywords.length) {
+  if (f.companies.length && !f.companies.some((c) => isCompany(item, c)))
+    return false;
+  if (f.excludeCompanies.some((c) => isCompany(item, c))) return false;
+  if (f.keywords.length || f.excludeKeywords.length) {
     const text = `${item.title ?? ""}\n${description ?? ""}`.toLowerCase();
-    if (!f.keywords.some((k) => text.includes(k))) return false;
+    if (f.keywords.length && !f.keywords.some((k) => text.includes(k)))
+      return false;
+    if (f.excludeKeywords.some((k) => text.includes(k))) return false;
   }
   return true;
 }

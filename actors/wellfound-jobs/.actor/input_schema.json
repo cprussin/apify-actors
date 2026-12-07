@@ -83,6 +83,24 @@
       "description": "Keep only jobs whose title or description contains at least one of these words or phrases (case-insensitive), e.g. <code>senior</code>, <code>typescript</code>. The description is searched even when it is not included in the output.",
       "editor": "stringList"
     },
+    "excludeKeywords": {
+      "title": "Exclude keywords",
+      "type": "array",
+      "description": "Drop jobs whose title or description contains any of these words or phrases (case-insensitive), e.g. <code>clearance</code>, <code>php</code>. Applied after <b>Keywords</b>, so an excluded word always wins.",
+      "editor": "stringList"
+    },
+    "companies": {
+      "title": "Companies",
+      "type": "array",
+      "description": "Keep only jobs at these companies. Enter a company name (<code>companyName</code>, e.g. <code>Khan Academy</code>), its Wellfound slug (<code>companySlug</code>, e.g. <code>khan-academy</code>) or its wellfound.com/company/... URL. Exact match, case-insensitive. Leave empty for all.",
+      "editor": "stringList"
+    },
+    "excludeCompanies": {
+      "title": "Exclude companies",
+      "type": "array",
+      "description": "Drop jobs at these companies, e.g. your current employer or companies you already applied to. Same format as <b>Companies</b>: name, slug or wellfound.com/company/... URL (exact match, case-insensitive).",
+      "editor": "stringList"
+    },
     "postedWithinDays": {
       "title": "Posted within (days)",
       "type": "integer",

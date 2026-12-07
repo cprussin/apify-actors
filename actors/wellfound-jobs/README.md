@@ -7,7 +7,7 @@
 - ✅ **Job details**: title, role, job type, posted date, locations, remote flag and accepted remote regions, years of experience, full description.
 - ✅ **Company data**: name, Wellfound page, logo, company size, funding stage, one-liner and badges (YC, Top Investors, Growing Fast, ...).
 - ✅ **Start URLs**: paste any Wellfound role or location listing page.
-- ✅ **Filters**: remote only, job type, minimum salary, keywords, posted date, **startup stage** (Early, Growth, Scale, Public) and **company badges** (YC Funded, Top Investors, Recently funded, Valuation $1B+, ...). Non-matching jobs are skipped before they are saved, so you pay only for jobs you want.
+- ✅ **Filters**: remote only, job type, minimum salary, keywords and **exclude keywords**, **include or exclude companies**, posted date, **startup stage** (Early, Growth, Scale, Public) and **company badges** (YC Funded, Top Investors, Recently funded, Valuation $1B+, ...). Non-matching jobs are skipped before they are saved, so you pay only for jobs you want.
 - ✅ Deduplicated across searches, so a job that matches two searches is returned (and billed) once.
 - ✅ Polite and transparent: identifies itself with an honest User-Agent, retries network errors and 5xx, and never disguises itself as a browser.
 - ✅ Fast and light: plain HTTP requests, no browser. Pay only for jobs written to your dataset.
@@ -139,6 +139,9 @@ Schedule it daily: after the first run you get (and pay for) only jobs not retur
 | `jobTypes`           | Only these job types: `full-time`, `contract`, `internship`, `cofounder`    | `["full-time"]`                                 |
 | `minSalary`          | Only jobs whose salary range reaches this, in the job's own currency        | `150000`                                        |
 | `keywords`           | Only jobs with any of these in the title or description (case-insensitive)  | `["senior", "typescript"]`                      |
+| `excludeKeywords`    | Drop jobs with any of these in the title or description (case-insensitive)  | `["clearance", "php"]`                          |
+| `companies`          | Only jobs at these companies: name, slug or company URL (case-insensitive)  | `["Khan Academy", "yipitdata"]`                 |
+| `excludeCompanies`   | Drop jobs at these companies: name, slug or company URL (case-insensitive)  | `["lawnstarter"]`                               |
 | `postedWithinDays`   | Only jobs posted in the last N days                                         | `7`                                             |
 | `companyStages`      | Only companies at these stages: `early`, `growth`, `scale`, `public`        | `["early", "growth"]`                           |
 | `companyBadges`      | Only companies with any of these badges (see below)                         | `["yc", "recently-funded"]`                     |
@@ -147,8 +150,9 @@ Schedule it daily: after the first run you get (and pay for) only jobs not retur
 
 - **Roles only**: all locations (`/role/software-engineer`). **Locations only**: all roles (`/location/new-york`). Remote needs a role.
 - Slugs are what you see in Wellfound URLs. Plain names work too: `"Data Analyst"` becomes `data-analyst`, `"New York"` becomes `new-york`.
-- **Filters** are all off by default and combine with AND (`keywords` match if any one keyword is found). They run before a job is saved, so filtered-out jobs are never charged, and `maxJobs` counts only matching jobs: the actor keeps paging until it has `maxJobs` matches or reaches `maxPages`. Raise `maxPages` for narrow filters.
-- `minSalary` compares `salaryMax` (or `salaryMin` when only a minimum is listed) in the job's own `salaryCurrency`, so pair it with a location of one currency. Jobs that show no salary are dropped; `postedWithinDays` likewise drops jobs with no posted date. `keywords` searches the description even when `includeDescription` is off.
+- **Filters** are all off by default and combine with AND (`keywords` match if any one keyword is found; `excludeKeywords` drop a job if any one is found, even when it also matches `keywords`). They run before a job is saved, so filtered-out jobs are never charged, and `maxJobs` counts only matching jobs: the actor keeps paging until it has `maxJobs` matches or reaches `maxPages`. Raise `maxPages` for narrow filters.
+- `minSalary` compares `salaryMax` (or `salaryMin` when only a minimum is listed) in the job's own `salaryCurrency`, so pair it with a location of one currency. Jobs that show no salary are dropped; `postedWithinDays` likewise drops jobs with no posted date. `keywords` and `excludeKeywords` search the description even when `includeDescription` is off.
+- `companies` and `excludeCompanies` match a company's exact name (`companyName`) or Wellfound slug (`companySlug`, as in `wellfound.com/company/<slug>`), ignoring case; a name is also tried as a slug, so `"Virta Health"` matches `virta-health`. Use them to watch target companies or to hide your current employer. `companies` filters the jobs on the listing pages you search (it does not fetch company pages), so pick roles and locations where those companies hire.
 - `companyStages` matches Wellfound's stage badge (`companyStage`); companies without one are dropped. `companyBadges` keeps a job if its company has any of the chosen badges (`companyBadges`): `yc` (YC Funded), `top-investors`, `recently-funded`, `growing-fast`, `valuation-1b` (Valuation $1B+), `valuation-500m` (Valuation $500M+ or $1B+), `b2b`, `b2c`. These are the badges Wellfound shows on its listing pages, not funding-round data.
 - Supported start URLs: `/role/l/{role}/{location}`, `/role/r/{role}` (remote), `/role/{role}` and `/location/{location}`. `?page=N` sets the first page. Other URLs (e.g. company pages) are skipped with a warning when other searches remain.
 

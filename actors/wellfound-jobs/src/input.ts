@@ -13,6 +13,9 @@ export interface RawInput {
   jobTypes?: (string | null)[] | string;
   minSalary?: number | string | null;
   keywords?: (string | null)[] | string;
+  excludeKeywords?: (string | null)[] | string;
+  companies?: (string | null)[] | string;
+  excludeCompanies?: (string | null)[] | string;
   postedWithinDays?: number | string | null;
   companyStages?: (string | null)[] | string;
   companyBadges?: (string | null)[] | string;
@@ -34,6 +37,12 @@ export interface Filters {
   minSalary: number | null;
   /** Only jobs whose title or description contains any of these (lowercase). */
   keywords: string[];
+  /** Drop jobs whose title or description contains any of these (lowercase). */
+  excludeKeywords: string[];
+  /** Only jobs at these companies (lowercase names or slugs); empty = all. */
+  companies: string[];
+  /** Drop jobs at these companies (lowercase names or slugs). */
+  excludeCompanies: string[];
   /** Only jobs posted in the last N days; drops jobs without a posted date. */
   postedWithinDays: number | null;
   /** Only companies at one of these stages (keys of COMPANY_STAGES); empty = all. */
@@ -139,6 +148,20 @@ const list = (v: unknown): string[] =>
     .map((x) => (typeof x === "string" ? x.trim() : ""))
     .filter(Boolean);
 
+const lowerList = (v: unknown): string[] => [
+  ...new Set(list(v).map((k) => k.toLowerCase())),
+];
+
+/** "Acme Inc", "acme-inc" or a wellfound.com/company/... URL -> lowercase. */
+export function normalizeCompany(v: string): string {
+  const fromUrl = /wellfound\.com\/company\/([^/?#\s]+)/i.exec(v);
+  return (fromUrl ? decodeURIComponent(fromUrl[1]!) : v).trim().toLowerCase();
+}
+
+const companyList = (v: unknown): string[] => [
+  ...new Set(list(v).map(normalizeCompany).filter(Boolean)),
+];
+
 const REMOTE_ALIASES = new Set(["remote", "anywhere", "worldwide", "r"]);
 
 /** "Software Engineer", "software-engineer" or a /role/... URL -> slug. */
@@ -241,7 +264,10 @@ export function normalizeInput(
       remoteOnly: r.remoteOnly === true,
       jobTypes: [...new Set(list(r.jobTypes).map(slugify).filter(Boolean))],
       minSalary: optNum(r.minSalary, "minSalary"),
-      keywords: [...new Set(list(r.keywords).map((k) => k.toLowerCase()))],
+      keywords: lowerList(r.keywords),
+      excludeKeywords: lowerList(r.excludeKeywords),
+      companies: companyList(r.companies),
+      excludeCompanies: companyList(r.excludeCompanies),
       postedWithinDays: optNum(r.postedWithinDays, "postedWithinDays"),
       companyStages: choices(r.companyStages, "companyStages", COMPANY_STAGES),
       companyBadges: choices(r.companyBadges, "companyBadges", COMPANY_BADGES),
