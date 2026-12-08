@@ -90,6 +90,12 @@
         "description": "Opens the query on Google Trends.",
         "example": "https://trends.google.com/trends/explore?q=coffee%2Ctea&date=today+12-m&geo=US&hl=en-US"
       },
+      "startUrl": {
+        "type": ["string", "null"],
+        "title": "Start URL",
+        "description": "The input Google Trends URL (startUrls) this result came from; null for search-term input (Explore items).",
+        "example": "https://trends.google.com/trends/explore?q=coffee,tea&geo=US"
+      },
       "searchVolume": {
         "type": ["number", "null"],
         "title": "Searches",

@@ -43,6 +43,8 @@ export interface TrendResult {
   rowCount: number;
   rows: TimelineRow[] | RegionRow[] | RelatedQueryRow[] | RelatedTopicRow[];
   exploreUrl: string;
+  /** The input Google Trends URL this result came from (startUrls), else null. */
+  startUrl: string | null;
 }
 
 export interface TrendingResult {
@@ -205,9 +207,23 @@ async function runExplore(
   emit: Emit,
   stats: RunStats,
 ) {
-  // Each geo is a separate pass with its own requests and 0-100 scale.
-  for (const geo of input.geos)
-    await runExploreGeo(input, { ...input.query, geo }, deps, emit, stats);
+  // Each start URL, or else each geo, is a separate pass with its own
+  // requests and 0-100 scale.
+  const passes: Pass[] = input.startUrls.length
+    ? input.startUrls.map((u, i) => ({
+        terms: u.terms,
+        query: u.query,
+        startUrl: u.url,
+        label: input.startUrls.length > 1 ? ` (URL ${i + 1})` : "",
+      }))
+    : input.geos.map((geo) => ({
+        terms: input.terms,
+        query: { ...input.query, geo },
+        startUrl: null,
+        label: input.geos.length > 1 ? ` (${geo || "worldwide"})` : "",
+      }));
+  for (const pass of passes)
+    await runExploreGeo(input, pass, deps, emit, stats);
 
   // Partial results are fine, but never report success without any data.
   if (stats.failed.length > 0 && stats.charged === 0) {
@@ -217,17 +233,26 @@ async function runExplore(
   }
 }
 
+interface Pass {
+  terms: string[];
+  query: Query;
+  startUrl: string | null;
+  /** Log suffix telling passes apart. */
+  label: string;
+}
+
 async function runExploreGeo(
   input: ExploreInput,
-  q: Query,
+  pass: Pass,
   deps: RunDeps,
   emit: Emit,
   stats: RunStats,
 ) {
   const log = deps.log ?? (() => {});
-  const batches = planBatches(input.terms);
+  const q = pass.query;
+  const batches = planBatches(pass.terms);
   const anchor = batches.length > 1 ? batches[0]![0]! : null;
-  const where = input.geos.length > 1 ? ` (${q.geo || "worldwide"})` : "";
+  const where = pass.label;
   const fail = (term: string, dataset: string, e: unknown) => {
     const error = errMsg(e);
     stats.failed.push({ term, geo: q.geo, dataset, error });
@@ -255,6 +280,7 @@ async function runExploreGeo(
     rowCount: rows.length,
     rows,
     exploreUrl: uiExploreUrl(batch, q),
+    startUrl: pass.startUrl,
   });
 
   // One explore call per batch gives the widget tokens.

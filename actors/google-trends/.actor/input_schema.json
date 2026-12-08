@@ -21,6 +21,12 @@
       "prefill": ["coffee", "tea"],
       "default": ["coffee", "tea"]
     },
+    "startUrls": {
+      "title": "Google Trends URLs",
+      "type": "array",
+      "description": "Optional. Paste Google Trends explore URLs, e.g. https://trends.google.com/trends/explore?q=coffee,tea&geo=US. Each URL is its own comparison with its terms (q), geo, date, category (cat) and search type (gprop); missing ones use the website defaults (worldwide, past 12 months). Replaces Search terms, Location, Timeframe, Category and Search type; Datasets, Region resolution and Language still apply.",
+      "editor": "stringList"
+    },
     "datasets": {
       "title": "Datasets",
       "type": "array",

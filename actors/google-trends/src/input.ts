@@ -4,6 +4,7 @@ import type { Dataset, Property, Query, Resolution } from "./trends.js";
 export interface RawInput {
   mode?: string;
   searchTerms?: (string | null)[];
+  startUrls?: (string | { url?: string } | null)[];
   geo?: string;
   geos?: (string | null)[];
   timeframe?: string;
@@ -23,8 +24,17 @@ export interface RawInput {
 
 export type Mode = "explore" | "trendingNow";
 
+/** One Google Trends explore URL, parsed into its own comparison. */
+export interface StartUrl {
+  url: string;
+  terms: string[];
+  query: Query;
+}
+
 export interface ExploreInput {
   mode: "explore";
+  /** Google Trends URLs; when set they replace terms/geos (each is one pass). */
+  startUrls: StartUrl[];
   terms: string[];
   /** Locations to fetch, in order; `query.geo` is the first one. */
   geos: string[];
@@ -156,6 +166,112 @@ const toInt = (v: unknown, name: string, def: number): number => {
   return Math.floor(n);
 };
 
+function parseProperty(v: unknown): Property {
+  const property =
+    PROPERTIES[
+      String(v ?? "web")
+        .trim()
+        .toLowerCase()
+    ];
+  if (property === undefined)
+    throw new InputError(
+      "property must be web, news, images, youtube or froogle (Google Shopping).",
+    );
+  return property;
+}
+
+function normalizeTerms(list: RawInput["searchTerms"]): string[] {
+  const seen = new Set<string>();
+  const terms: string[] = [];
+  for (const t of Array.isArray(list) ? list : []) {
+    const s = typeof t === "string" ? t.trim().replace(/\s+/g, " ") : "";
+    if (!s || seen.has(s.toLowerCase())) continue;
+    if (s.includes(","))
+      throw new InputError(
+        `Search term "${s}" contains a comma. Add each term as a separate entry.`,
+      );
+    seen.add(s.toLowerCase());
+    terms.push(s);
+  }
+  if (!terms.length)
+    throw new InputError(
+      'Add at least one search term to searchTerms, e.g. ["coffee", "tea"], or a Google Trends URL to startUrls.',
+    );
+  if (terms.length > MAX_TERMS)
+    throw new InputError(`At most ${MAX_TERMS} search terms per run.`);
+
+  return terms;
+}
+
+/** All entries of a comma-separated URL parameter must be the same. */
+function single(p: URLSearchParams, name: string, url: string): string | null {
+  const v = p.get(name);
+  if (v === null) return null;
+  const parts = [...new Set(v.split(",").map((x) => x.trim()))];
+  if (parts.length > 1)
+    throw new InputError(
+      `Start URL ${url}: comparing terms across different ${name} values isn't supported. Use one ${name} per URL (or several URLs).`,
+    );
+  return parts[0]!;
+}
+
+/**
+ * Parse a Google Trends explore URL (as copied from the browser) into terms
+ * and query. Parameters missing from the URL get the same defaults the Trends
+ * website uses: worldwide, past 12 months, all categories, web search.
+ */
+export function parseTrendsUrl(
+  raw: string,
+  hl: string,
+  now: Date = new Date(),
+): StartUrl {
+  let u: URL;
+  try {
+    u = new URL(raw);
+  } catch {
+    throw new InputError(`Start URL "${raw}" is not a valid URL.`);
+  }
+  if (!/^trends\.google\.[a-z.]+$/.test(u.hostname))
+    throw new InputError(
+      `Start URL ${raw} must be a Google Trends URL (https://trends.google.com/trends/explore?q=...).`,
+    );
+  const path = u.pathname.replace(/\/+$/, "");
+  if (/\/trending/.test(path) || path.includes("trendingsearches"))
+    throw new InputError(
+      `Start URL ${raw} is a Trending now page; use mode "trendingNow" with geo instead.`,
+    );
+  if (!/^(\/trends)?\/explore$/.test(path))
+    throw new InputError(
+      `Start URL ${raw} must be a Google Trends explore URL (https://trends.google.com/trends/explore?q=...).`,
+    );
+  const p = u.searchParams;
+  const q = (p.get("q") ?? "").split(",");
+  if (!q.some((t) => t.trim()))
+    throw new InputError(`Start URL ${raw} has no search terms (q=...).`);
+  const terms = normalizeTerms(q);
+  const urlHl = p.get("hl")?.trim();
+  const category = Number(p.get("cat") ?? 0);
+  if (!Number.isInteger(category) || category < 0)
+    throw new InputError(`Start URL ${raw}: cat must be a category ID.`);
+  return {
+    url: raw,
+    terms,
+    query: {
+      geo: normalizeGeo(single(p, "geo", raw) ?? ""),
+      time: parseTimeframe(
+        single(p, "date", raw) ?? DEFAULT_INPUT.timeframe,
+        undefined,
+        undefined,
+        now,
+      ),
+      category,
+      property: parseProperty(p.get("gprop") || "web"),
+      hl: urlHl && /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(urlHl) ? urlHl : hl,
+      tz: 0,
+    },
+  };
+}
+
 export function normalizeInput(
   raw: RawInput | null | undefined,
   now: Date = new Date(),
@@ -185,37 +301,21 @@ export function normalizeInput(
   if (mode !== "explore")
     throw new InputError('mode must be "explore" or "trendingNow".');
 
-  const seen = new Set<string>();
-  const terms: string[] = [];
-  for (const t of Array.isArray(r.searchTerms) ? r.searchTerms : []) {
-    const s = typeof t === "string" ? t.trim().replace(/\s+/g, " ") : "";
-    if (!s || seen.has(s.toLowerCase())) continue;
-    if (s.includes(","))
-      throw new InputError(
-        `Search term "${s}" contains a comma. Add each term as a separate entry.`,
-      );
-    seen.add(s.toLowerCase());
-    terms.push(s);
-  }
-  if (!terms.length)
-    throw new InputError(
-      'Add at least one search term to searchTerms, e.g. ["coffee", "tea"].',
-    );
-  if (terms.length > MAX_TERMS)
+  const startUrls = (Array.isArray(r.startUrls) ? r.startUrls : [])
+    .map((u) => (typeof u === "string" ? u : (u?.url ?? "")).trim())
+    .filter(Boolean)
+    .map((u) => parseTrendsUrl(u, hl, now));
+  if (startUrls.length > MAX_TERMS)
+    throw new InputError(`At most ${MAX_TERMS} start URLs per run.`);
+  const terms = startUrls.length ? [] : normalizeTerms(r.searchTerms);
+  if (startUrls.reduce((n, u) => n + u.terms.length, terms.length) > MAX_TERMS)
     throw new InputError(`At most ${MAX_TERMS} search terms per run.`);
 
-  const geos = normalizeGeos(r, "");
+  const geos = startUrls.length ? [] : normalizeGeos(r, "");
   const time = parseTimeframe(r.timeframe, r.startDate, r.endDate, now);
   const category = toInt(r.category, "category", 0);
   if (category < 0) throw new InputError("category must be >= 0.");
-  const propKey = String(r.property ?? "web")
-    .trim()
-    .toLowerCase();
-  const property = PROPERTIES[propKey];
-  if (property === undefined)
-    throw new InputError(
-      "property must be web, news, images, youtube or froogle (Google Shopping).",
-    );
+  const property = parseProperty(r.property);
 
   const datasets = [
     ...new Set(Array.isArray(r.datasets) ? r.datasets : []),
@@ -236,7 +336,7 @@ export function normalizeInput(
         `regionResolution must be auto, ${RESOLUTIONS.join(", ")}.`,
       );
     resolution = res as Resolution;
-    for (const geo of geos) {
+    for (const geo of [...geos, ...startUrls.map((u) => u.query.geo)]) {
       if (resolution === "COUNTRY" && geo)
         throw new InputError(
           "regionResolution COUNTRY only works with geo empty (worldwide).",
@@ -254,9 +354,17 @@ export function normalizeInput(
 
   return {
     mode,
+    startUrls,
     terms,
     geos,
-    query: { geo: geos[0]!, time, category, property, hl, tz: 0 },
+    query: {
+      geo: geos[0] ?? startUrls[0]!.query.geo,
+      time,
+      category,
+      property,
+      hl,
+      tz: 0,
+    },
     datasets: DATASETS.filter((d) => datasets.includes(d)),
     resolution,
     includeLowVolumeRegions: r.includeLowVolumeRegions === true,

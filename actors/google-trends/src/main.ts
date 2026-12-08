@@ -27,7 +27,9 @@ try {
   log.info(
     input.mode === "trendingNow"
       ? `Trending now in ${input.geos.join(", ")}, past ${input.hours} hours, up to ${input.maxResults} searches${input.onlyNew ? ", only new" : ""}.`
-      : `${input.terms.length} term(s), geo ${input.geos.map((g) => g || "worldwide").join(", ")}, timeframe ${input.query.time}, datasets ${input.datasets.join(", ")}.`,
+      : input.startUrls.length
+        ? `${input.startUrls.length} Google Trends URL(s), datasets ${input.datasets.join(", ")}.`
+        : `${input.terms.length} term(s), geo ${input.geos.map((g) => g || "worldwide").join(", ")}, timeframe ${input.query.time}, datasets ${input.datasets.join(", ")}.`,
   );
 
   // onlyNew (trending now only): state is keyed by country, so each
@@ -67,7 +69,10 @@ try {
     const wanted =
       input.mode === "trendingNow"
         ? input.maxResults * input.geos.length
-        : input.terms.length * input.datasets.length * input.geos.length;
+        : input.datasets.length *
+          (input.startUrls.length
+            ? input.startUrls.reduce((n, u) => n + u.terms.length, 0)
+            : input.terms.length * input.geos.length);
     if (affordable < wanted) log.info(`Budget allows ${affordable} results.`);
   }
 

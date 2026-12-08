@@ -8,6 +8,7 @@
 - ✅ **Trending Now (trending searches)**: the searches trending in a country over the past 4 hours to 7 days, with search volume, % increase, start/end time, category and related queries.
 - ✅ **Compare more than 5 keywords on one scale.** Google compares at most 5 terms per chart. The actor batches larger lists and repeats your first term in every batch as an anchor, then rescales all terms onto one 0–100 scale (`normalizedValue`).
 - ✅ **Several countries in one run** (`geos`): the same terms and datasets for each location, each result tagged with its `geo`.
+- ✅ **Paste Google Trends URLs** (`startUrls`): set up a chart on trends.google.com, copy the URL, and get the same terms, location, time range, category and search type, each result tagged with its `startUrl`.
 - ✅ Filter by **location**, **timeframe** (presets or custom dates), **category** and **search type**: Web, News, Images, YouTube or Google Shopping.
 - ✅ Handles Google's rate limits and flaky proxies: switches to a new proxy IP on every failed request (429, captcha, timeout, 5xx), falls back to direct requests when the proxy is down, and caps retry time.
 - ✅ Pay only for results that contain data. Empty results are free.
@@ -42,20 +43,6 @@ Use the Apify actor cprussin/google-trends to compare US search interest in "mat
 
 ## Recipes
 
-### Brand comparison on YouTube
-
-Five years of YouTube search interest for three brands.
-
-```json
-{
-  "searchTerms": ["nike", "adidas", "puma"],
-  "geo": "US",
-  "timeframe": "today 5-y",
-  "property": "youtube",
-  "datasets": ["interestOverTime"]
-}
-```
-
 ### Rising queries for content ideas
 
 Top and rising related queries and topics in the UK over 3 months.
@@ -81,6 +68,22 @@ Interest over time for one term in three countries in one run: one result per co
   "datasets": ["interestOverTime"]
 }
 ```
+
+### From Google Trends URLs (e.g. brands on YouTube)
+
+Set up a comparison on trends.google.com and paste its URL. Each URL is its own comparison with its terms (`q`), location (`geo`), time range (`date`), category (`cat`) and search type (`gprop`). Parameters missing from the URL get the website's defaults: worldwide, past 12 months, all categories, web search. `datasets`, `regionResolution` and `language` still come from the input (a URL's `hl` wins over `language`).
+
+```json
+{
+  "startUrls": [
+    "https://trends.google.com/trends/explore?q=coffee,tea&geo=US&date=today%205-y",
+    "https://trends.google.com/trends/explore?q=nike,adidas,puma&geo=US&gprop=youtube"
+  ],
+  "datasets": ["interestOverTime", "relatedQueries"]
+}
+```
+
+`startUrls` replaces `searchTerms`, `geo`/`geos`, `timeframe`, `category` and `property`. URLs that compare terms across different locations or time ranges (e.g. `geo=US,GB`) aren't supported: use one URL per location. Trending now pages (`/trending`) aren't URLs for this field: use mode `trendingNow`.
 
 ### Where a term is popular, by metro area
 
@@ -120,31 +123,32 @@ Schedule it hourly: after the first run you get (and pay for) only trending sear
 
 ## How does the Google Trends scraper work?
 
-1. Add search terms (Explore mode) or pick **Trending now**.
+1. Add search terms or paste Google Trends URLs (Explore mode), or pick **Trending now**.
 2. Choose location, timeframe, category, search type and which datasets you want.
 3. The actor calls Google Trends' own web endpoints (explore → widget data), the same way the website does, and returns one dataset item per **search term × dataset** (× location, with `geos`).
 4. If a term has too little search volume for a dataset, you still get the item (with `hasData: false`, `rows: []`), and you're not charged for it.
 
 ## How do I choose Google Trends terms, regions and timeframes?
 
-| Field                     | Description                                                                                                      | Example                       |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------- |
-| `mode`                    | `explore` (your search terms) or `trendingNow`                                                                   | `"explore"`                   |
-| `searchTerms`             | Keywords. Any number; more than 5 are batched automatically, anchored on the first term                          | `["coffee", "tea", "matcha"]` |
-| `datasets`                | Any of `interestOverTime`, `interestByRegion`, `relatedQueries`, `relatedTopics`                                 | `["interestOverTime"]`        |
-| `geo`                     | Empty = worldwide, or country `US`, region `US-CA`, metro `US-NY-501`                                            | `"GB"`                        |
-| `geos`                    | Several locations in one run (replaces `geo` when set; `"worldwide"` = worldwide). Trending now: one pass each   | `["US", "GB", "DE"]`          |
-| `timeframe`               | `now 1-H`, `now 4-H`, `now 1-d`, `now 7-d`, `today 1-m`, `today 3-m`, `today 12-m`, `today 5-y`, `all`, `custom` | `"today 5-y"`                 |
-| `startDate` / `endDate`   | Custom range, `YYYY-MM-DD` (or `YYYY-MM-DDTHH` for hourly data within 7 days)                                    | `"2024-01-01"`                |
-| `category`                | Google Trends category ID (0 = all; e.g. 7 Finance, 71 Food & Drink, 20 Sports)                                  | `71`                          |
-| `property`                | `web`, `news`, `images`, `youtube`, `froogle` (Google Shopping)                                                  | `"youtube"`                   |
-| `regionResolution`        | `auto`, `COUNTRY`, `REGION`, `DMA` (US metros), `CITY`                                                           | `"DMA"`                       |
-| `includeLowVolumeRegions` | Also return regions without enough data                                                                          | `false`                       |
-| `language`                | Interface language for names and labels                                                                          | `"en-US"`                     |
-| `trendingHours`           | Trending now window: `4`, `24`, `48` or `168` hours                                                              | `"24"`                        |
-| `maxTrendingSearches`     | Max trending searches to return                                                                                  | `50`                          |
-| `onlyNew`                 | Trending now monitoring: only searches not returned by an earlier run for the same country                       | `true`                        |
-| `proxyConfiguration`      | Apify Proxy (on by default; Google rate-limits single IPs quickly)                                               | `{ "useApifyProxy": true }`   |
+| Field                     | Description                                                                                                      | Example                                                        |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `mode`                    | `explore` (your search terms) or `trendingNow`                                                                   | `"explore"`                                                    |
+| `searchTerms`             | Keywords. Any number; more than 5 are batched automatically, anchored on the first term                          | `["coffee", "tea", "matcha"]`                                  |
+| `startUrls`               | Google Trends explore URLs; each is its own comparison (replaces terms, geo, timeframe, category, search type)   | `["https://trends.google.com/trends/explore?q=coffee&geo=US"]` |
+| `datasets`                | Any of `interestOverTime`, `interestByRegion`, `relatedQueries`, `relatedTopics`                                 | `["interestOverTime"]`                                         |
+| `geo`                     | Empty = worldwide, or country `US`, region `US-CA`, metro `US-NY-501`                                            | `"GB"`                                                         |
+| `geos`                    | Several locations in one run (replaces `geo` when set; `"worldwide"` = worldwide). Trending now: one pass each   | `["US", "GB", "DE"]`                                           |
+| `timeframe`               | `now 1-H`, `now 4-H`, `now 1-d`, `now 7-d`, `today 1-m`, `today 3-m`, `today 12-m`, `today 5-y`, `all`, `custom` | `"today 5-y"`                                                  |
+| `startDate` / `endDate`   | Custom range, `YYYY-MM-DD` (or `YYYY-MM-DDTHH` for hourly data within 7 days)                                    | `"2024-01-01"`                                                 |
+| `category`                | Google Trends category ID (0 = all; e.g. 7 Finance, 71 Food & Drink, 20 Sports)                                  | `71`                                                           |
+| `property`                | `web`, `news`, `images`, `youtube`, `froogle` (Google Shopping)                                                  | `"youtube"`                                                    |
+| `regionResolution`        | `auto`, `COUNTRY`, `REGION`, `DMA` (US metros), `CITY`                                                           | `"DMA"`                                                        |
+| `includeLowVolumeRegions` | Also return regions without enough data                                                                          | `false`                                                        |
+| `language`                | Interface language for names and labels                                                                          | `"en-US"`                                                      |
+| `trendingHours`           | Trending now window: `4`, `24`, `48` or `168` hours                                                              | `"24"`                                                         |
+| `maxTrendingSearches`     | Max trending searches to return                                                                                  | `50`                                                           |
+| `onlyNew`                 | Trending now monitoring: only searches not returned by an earlier run for the same country                       | `true`                                                         |
+| `proxyConfiguration`      | Apify Proxy (on by default; Google rate-limits single IPs quickly)                                               | `{ "useApifyProxy": true }`                                    |
 
 ## What Google Trends data do you get?
 
@@ -173,7 +177,8 @@ Every Explore item has the same fields; `rows` depends on `dataset`.
       "isPartial": false
     }
   ],
-  "exploreUrl": "https://trends.google.com/trends/explore?q=coffee%2Ctea&date=today+12-m&geo=US&hl=en-US"
+  "exploreUrl": "https://trends.google.com/trends/explore?q=coffee%2Ctea&date=today+12-m&geo=US&hl=en-US",
+  "startUrl": null
 }
 ```
 

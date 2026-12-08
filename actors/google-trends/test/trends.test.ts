@@ -14,6 +14,7 @@ import {
   normalizeGeo,
   normalizeInput,
   parseTimeframe,
+  parseTrendsUrl,
   type ExploreInput,
 } from "../src/input.js";
 import { runTrends, type ResultItem, type TrendResult } from "../src/run.js";
@@ -271,6 +272,7 @@ describe("input", () => {
     const i = normalizeInput({}, NOW) as ExploreInput;
     expect(i).toEqual({
       mode: "explore",
+      startUrls: [],
       terms: ["coffee", "tea"],
       geos: ["US"],
       query: Q,
@@ -375,6 +377,87 @@ describe("input", () => {
     expect(() =>
       normalizeInput({ geos: ["US", "GB"], regionResolution: "DMA" }),
     ).toThrow(/US/);
+  });
+});
+
+describe("startUrls", () => {
+  const T = "https://trends.google.com/trends/explore";
+  it("parses explore URLs like the Trends website", () => {
+    expect(
+      parseTrendsUrl(
+        `${T}?q=coffee,iced%20tea&geo=US-CA&date=today%205-y&cat=71&gprop=youtube&hl=de`,
+        "en-US",
+        NOW,
+      ),
+    ).toEqual({
+      url: `${T}?q=coffee,iced%20tea&geo=US-CA&date=today%205-y&cat=71&gprop=youtube&hl=de`,
+      terms: ["coffee", "iced tea"],
+      query: {
+        geo: "US-CA",
+        time: "today 5-y",
+        category: 71,
+        property: "youtube",
+        hl: "de",
+        tz: 0,
+      },
+    });
+    // Website defaults for missing params; new /explore path; + as space.
+    expect(
+      parseTrendsUrl("https://trends.google.com/explore?q=cold+brew", "fr", NOW)
+        .query,
+    ).toEqual({
+      geo: "",
+      time: "today 12-m",
+      category: 0,
+      property: "",
+      hl: "fr",
+      tz: 0,
+    });
+    // Custom ranges, topic IDs, same-value comma lists, other TLDs.
+    const u = parseTrendsUrl(
+      "https://trends.google.co.uk/trends/explore?q=%2Fm%2F02vqfm,tea&date=2024-01-01%202024-06-30,2024-01-01%202024-06-30&geo=GB,GB",
+      "en-US",
+      NOW,
+    );
+    expect(u.terms).toEqual(["/m/02vqfm", "tea"]);
+    expect(u.query.time).toBe("2024-01-01 2024-06-30");
+    expect(u.query.geo).toBe("GB");
+  });
+  it("rejects URLs it can't reproduce", () => {
+    const bad = (url: string) => () => parseTrendsUrl(url, "en-US", NOW);
+    expect(bad("not a url")).toThrow(/valid URL/);
+    expect(bad("https://example.com/trends/explore?q=a")).toThrow(/Google/);
+    expect(bad("https://trends.google.com/trending?geo=US")).toThrow(
+      /trendingNow/,
+    );
+    expect(bad(`${T}?geo=US`)).toThrow(/no search terms/);
+    expect(bad(`${T}?q=a,b&geo=US,GB`)).toThrow(/geo/);
+    expect(bad(`${T}?q=a&date=yesterday`)).toThrow(/timeframe/);
+    expect(bad(`${T}?q=a&gprop=maps`)).toThrow(/property/);
+    expect(bad(`${T}?q=a&cat=x`)).toThrow(/cat/);
+  });
+  it("replaces search terms and geos in the input", () => {
+    const i = normalizeInput(
+      {
+        searchTerms: ["ignored"],
+        geos: ["DE", "FR"],
+        startUrls: [`${T}?q=a,b&geo=US`, { url: `${T}?q=c` }, "  ", null],
+      },
+      NOW,
+    ) as ExploreInput;
+    expect(i.terms).toEqual([]);
+    expect(i.geos).toEqual([]);
+    expect(i.startUrls.map((u) => [u.terms, u.query.geo])).toEqual([
+      [["a", "b"], "US"],
+      [["c"], ""],
+    ]);
+    expect(() =>
+      normalizeInput({
+        startUrls: [`${T}?q=a&geo=GB`],
+        regionResolution: "DMA",
+      }),
+    ).toThrow(/US/);
+    expect(() => normalizeInput({ searchTerms: [] })).toThrow(/startUrls/);
   });
 });
 
@@ -932,6 +1015,44 @@ describe("runTrends (explore)", () => {
     expect((items[2]!.item as TrendResult).exploreUrl).toContain("geo=GB");
     expect((items[4]!.item as TrendResult).exploreUrl).not.toContain("geo=");
     expect(stats.charged).toBe(6);
+  });
+
+  it("runs each start URL as its own comparison", async () => {
+    const g = fakeGoogle({});
+    const reqs: { geo: string; time: string; property: string }[] = [];
+    const base = g.handler;
+    g.handler = (url, init) => {
+      if (new URL(url).pathname === "/trends/api/explore") {
+        const r = reqOf(url) as {
+          comparisonItem: { geo: string; time: string }[];
+          property: string;
+        };
+        reqs.push({ ...r.comparisonItem[0]!, property: r.property });
+      }
+      return base(url, init);
+    };
+    const T = "https://trends.google.com/trends/explore";
+    const urls = [
+      `${T}?q=coffee,tea&geo=US&date=now%207-d`,
+      `${T}?q=nike&gprop=youtube`,
+    ];
+    const { items, stats } = await collect(
+      { startUrls: urls, datasets: ["interestOverTime"] },
+      g,
+    );
+    expect(g.explores).toEqual([["coffee", "tea"], ["nike"]]);
+    expect(reqs).toMatchObject([
+      { geo: "US", time: "now 7-d", property: "" },
+      { geo: "", time: "today 12-m", property: "youtube" },
+    ]);
+    const r = items.map(({ item }) => item as TrendResult);
+    expect(r.map((x) => [x.term, x.geo, x.property, x.startUrl])).toEqual([
+      ["coffee", "US", "web", urls[0]],
+      ["tea", "US", "web", urls[0]],
+      ["nike", "", "youtube", urls[1]],
+    ]);
+    expect(r[1]!.comparedWith).toEqual(["coffee"]);
+    expect(stats.charged).toBe(3);
   });
 
   it("stops at the budget", async () => {
