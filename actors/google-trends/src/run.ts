@@ -92,6 +92,9 @@ export interface RunStats {
 
 class BudgetReached extends Error {}
 
+/** Nothing could be fetched; the message says why (no stack trace needed). */
+export class RunFailedError extends Error {}
+
 const round2 = (n: number) => Math.round(n * 100) / 100;
 const errMsg = (e: unknown) =>
   (e instanceof Error ? e.message : String(e)).slice(0, 300);
@@ -137,13 +140,11 @@ async function runTrending(
   stats: RunStats,
 ) {
   // One failing country doesn't lose the others; fail only if all fail.
-  let lastError: unknown;
   for (const geo of input.geos) {
     try {
       await runTrendingGeo(input, geo, deps, emit, stats);
     } catch (e) {
       if (e instanceof BudgetReached) throw e;
-      lastError = e;
       stats.failed.push({
         term: "",
         geo,
@@ -153,7 +154,12 @@ async function runTrending(
       deps.log?.(`Trending now in ${geo}: ${errMsg(e)}`);
     }
   }
-  if (stats.failed.length === input.geos.length) throw lastError;
+  if (stats.failed.length === input.geos.length) {
+    const many = input.geos.length > 1;
+    throw new RunFailedError(
+      `Could not get Trending now for ${many ? "any country" : input.geos[0]}: ${stats.failed.map((f) => (many ? `${f.geo}: ${f.error}` : f.error)).join("; ")}`,
+    );
+  }
 }
 
 async function runTrendingGeo(
@@ -237,7 +243,7 @@ async function runExplore(
 
   // Partial results are fine, but never report success without any data.
   if (stats.failed.length > 0 && stats.charged === 0) {
-    throw new Error(
+    throw new RunFailedError(
       `All requests failed: ${[...new Set(stats.failed.map((f) => f.error))].join("; ")}`,
     );
   }

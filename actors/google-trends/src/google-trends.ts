@@ -3,7 +3,7 @@ import {
   exploreUrl,
   parseExplore,
   parseTrending,
-  trendingRequest,
+  trendingUrl,
   widgetUrl,
   WIDGET_ENDPOINT,
   type Query,
@@ -36,15 +36,9 @@ export class GoogleTrends {
     hours: number,
     hl: string,
   ): Promise<TrendingSearch[]> {
-    const { url, body } = trendingRequest(geo, hours, hl);
     return parseTrending(
-      await this.http.request(url, {
-        method: "POST",
-        headers: {
-          "content-type": "application/x-www-form-urlencoded;charset=UTF-8",
-        },
-        body,
-      }),
+      await this.http.request(trendingUrl(geo, hours, hl)),
+      geo,
     );
   }
 }

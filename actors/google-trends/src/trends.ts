@@ -300,19 +300,31 @@ export const TRENDING_CATEGORIES: Record<number, string> = {
   20: "Climate",
 };
 
-export const TRENDING_RPC = "i0OFE";
+/**
+ * The Trending now page. Google renders the trending list into the page
+ * (`AF_initDataCallback` "ds:0"); the batchexecute RPC (i0OFE) the page used
+ * to call answers anonymous requests with error 7 (permission denied) as of
+ * Dec 2026.
+ */
+export function trendingUrl(geo: string, hours: number, hl: string): string {
+  const p = new URLSearchParams({ geo, hl, hours: String(hours) });
+  return `${BASE}/trending?${p.toString()}`;
+}
 
-export function trendingRequest(
-  geo: string,
-  hours: number,
-  hl: string,
-): { url: string; body: string } {
-  const args = JSON.stringify([null, null, geo, 0, hl, hours, 1]);
-  const freq = JSON.stringify([[[TRENDING_RPC, args, null, "generic"]]]);
-  return {
-    url: `${BASE}/_/TrendsUi/data/batchexecute?rpcids=${TRENDING_RPC}&source-path=%2Ftrending&hl=${encodeURIComponent(hl)}`,
-    body: `f.req=${encodeURIComponent(freq)}`,
-  };
+/** `AF_initDataCallback` payloads embedded in a Google (boq) page, by key. */
+export function initData(html: string): Map<string, unknown> {
+  const out = new Map<string, unknown>();
+  const re =
+    /AF_initDataCallback\(\{key: '([^']+)'[^]*?data:([^]*?)<\/script>/g;
+  for (const m of html.matchAll(re)) {
+    const json = m[2]!.replace(/,\s*sideChannel:\s*\{[^]*?\}\s*\}\);\s*$/, "");
+    try {
+      out.set(m[1]!, JSON.parse(json));
+    } catch {
+      // Not JSON (e.g. a function); not trending data.
+    }
+  }
+  return out;
 }
 
 export interface TrendingSearch {
@@ -334,48 +346,50 @@ const ts = (v: unknown): string | null =>
     : null;
 const num = (v: unknown): number | null => (typeof v === "number" ? v : null);
 
-export function parseTrending(text: string): TrendingSearch[] {
-  let s = text.trimStart();
-  if (s.startsWith(")]}'")) s = s.slice(4);
-  for (const line of s.split("\n")) {
-    if (!line.startsWith("[[")) continue;
-    let outer: unknown[][];
-    try {
-      outer = JSON.parse(line) as unknown[][];
-    } catch {
-      continue;
-    }
-    const entry = outer.find((e) => e[0] === "wrb.fr" && e[1] === TRENDING_RPC);
-    if (!entry) continue;
-    if (typeof entry[2] !== "string")
-      throw new TrendsParseError("Trending response has no data.");
-    const payload = JSON.parse(entry[2]) as unknown[];
-    const items = (payload[1] ?? []) as unknown[][];
-    return items
-      .filter((it) => Array.isArray(it) && typeof it[0] === "string")
-      .map((it) => {
-        const endedAt = ts(it[4]);
-        return {
-          term: it[0] as string,
-          geo: typeof it[2] === "string" ? it[2] : "",
-          searchVolume: num(it[6]),
-          increasePercent: num(it[8]),
-          startedAt: ts(it[3]),
-          endedAt,
-          isActive: endedAt === null,
-          categories: (Array.isArray(it[10]) ? (it[10] as number[]) : []).map(
-            (c) => TRENDING_CATEGORIES[c] ?? String(c),
-          ),
-          relatedQueries: Array.isArray(it[9])
-            ? (it[9] as unknown[]).filter(
-                (q): q is string => typeof q === "string",
-              )
-            : [],
-          newsArticleCount: Array.isArray(it[11]) ? it[11].length : 0,
-        };
-      });
-  }
-  throw new TrendsParseError(
-    `Unexpected trending response: ${s.slice(0, 120)}`,
+const isItem = (v: unknown): v is unknown[] =>
+  Array.isArray(v) && typeof v[0] === "string";
+
+/** Trending searches from the Trending now page's HTML. */
+export function parseTrending(html: string, geo = ""): TrendingSearch[] {
+  const data = initData(html);
+  // ds:0 is [null, items]; find it by shape in case the key changes.
+  const list = [...data.values()].find(
+    (d): d is [null, unknown[] | null] =>
+      Array.isArray(d) &&
+      d[0] === null &&
+      (d[1] === null || (Array.isArray(d[1]) && d[1].every(isItem))),
   );
+  if (!list) {
+    // The page always embeds the country's name (ds:1, e.g. ["Antarctica"]).
+    const country = [...data.values()].find(
+      (d): d is [string] =>
+        Array.isArray(d) && d.length === 1 && typeof d[0] === "string",
+    );
+    if (country)
+      throw new TrendsParseError(
+        `Google Trends has no Trending now data for ${country[0]} (${geo || "?"}). Check https://trends.google.com/trending?geo=${geo}: if it shows no list there, Trending now isn't available for that country.`,
+      );
+    throw new TrendsParseError(
+      `Google's Trending now page${geo ? ` for ${geo}` : ""} had no trending list (Google may have changed the page; please report it): ${html.trimStart().slice(0, 120)}`,
+    );
+  }
+  return (list[1] ?? []).filter(isItem).map((it) => {
+    const endedAt = ts(it[4]);
+    return {
+      term: it[0] as string,
+      geo: typeof it[2] === "string" ? it[2] : geo,
+      searchVolume: num(it[6]),
+      increasePercent: num(it[8]),
+      startedAt: ts(it[3]),
+      endedAt,
+      isActive: endedAt === null,
+      categories: (Array.isArray(it[10]) ? (it[10] as number[]) : []).map(
+        (c) => TRENDING_CATEGORIES[c] ?? String(c),
+      ),
+      relatedQueries: Array.isArray(it[9])
+        ? (it[9] as unknown[]).filter((q): q is string => typeof q === "string")
+        : [],
+      newsArticleCount: Array.isArray(it[11]) ? it[11].length : 0,
+    };
+  });
 }

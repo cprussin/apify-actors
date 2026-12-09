@@ -31,7 +31,7 @@ import {
   parseTimeline,
   parseTrending,
   planBatches,
-  trendingRequest,
+  trendingUrl,
   uiExploreUrl,
   type Query,
 } from "../src/trends.js";
@@ -189,23 +189,44 @@ describe("explore + widgets (fixtures)", () => {
   });
 
   it("parses trending now", () => {
-    const list = parseTrending(fixture("trending.txt"));
-    expect(list.length).toBe(256);
-    expect(list[0]).toEqual({
-      term: "wnba playoffs",
+    const list = parseTrending(fixture("trending.html"), "US");
+    expect(list.length).toBe(464);
+    expect(list[0]).toMatchObject({
+      term: "spurs vs grizzlies",
       geo: "US",
-      searchVolume: 500000,
+      searchVolume: 200000,
       increasePercent: 1000,
-      startedAt: "2026-09-29T12:10:00.000Z",
+      startedAt: "2026-12-08T22:20:00.000Z",
       endedAt: null,
       isActive: true,
       categories: ["Sports"],
-      relatedQueries: ["wnba playoffs"],
-      newsArticleCount: 8,
+      newsArticleCount: 52,
     });
-    const ended = list.find((t) => t.term === "jalen hurts")!;
+    expect(list[0]!.relatedQueries).toHaveLength(33);
+    expect(list[0]!.relatedQueries[1]).toBe(
+      "san antonio spurs vs memphis grizzlies",
+    );
+    const ended = list.find((t) => t.term === "barcelona - manchester city")!;
     expect(ended.isActive).toBe(false);
-    expect(ended.endedAt).toBe("2026-09-29T15:10:00.000Z");
+    expect(ended.endedAt).toBe("2026-12-09T07:30:00.000Z");
+  });
+
+  it("explains trending pages without a trending list", () => {
+    const page = (...data: string[]) =>
+      data
+        .map(
+          (d, i) =>
+            `<script class="ds:${i}">AF_initDataCallback({key: 'ds:${i}', hash: '1', data:${d}, sideChannel: {}});</script>`,
+        )
+        .join("");
+    // Country without Trending now: only the country name is embedded.
+    expect(() => parseTrending(page('["Antarctica"]'), "AQ")).toThrow(
+      /no Trending now data for Antarctica \(AQ\)/,
+    );
+    expect(() => parseTrending("<html>consent</html>", "DE")).toThrow(
+      /page for DE had no trending list/,
+    );
+    expect(parseTrending(page('["Fiji"]', "[null,[]]"), "FJ")).toEqual([]);
   });
 });
 
@@ -225,21 +246,10 @@ describe("request builders", () => {
       "https://trends.google.com/trends/explore?q=a+b%2Cc&date=today+12-m&geo=US&cat=7&hl=en-US",
     );
   });
-  it("builds the trending batchexecute request", () => {
-    const { url, body } = trendingRequest("GB", 4, "en-GB");
-    expect(url).toContain("rpcids=i0OFE");
-    const freq = JSON.parse(
-      decodeURIComponent(body.replace(/^f\.req=/, "")),
-    ) as [[[string, string]]];
-    expect(JSON.parse(freq[0][0][1])).toEqual([
-      null,
-      null,
-      "GB",
-      0,
-      "en-GB",
-      4,
-      1,
-    ]);
+  it("builds the trending page URL", () => {
+    expect(trendingUrl("GB", 4, "en-GB")).toBe(
+      "https://trends.google.com/trending?geo=GB&hl=en-GB&hours=4",
+    );
   });
 });
 
@@ -1078,8 +1088,8 @@ describe("runTrends (explore)", () => {
 describe("runTrends (trending now)", () => {
   it("emits trending searches up to maxTrendingSearches", async () => {
     const { trends, fetch } = client((url) =>
-      url.includes("batchexecute")
-        ? { body: fixture("trending.txt") }
+      url.includes("/trending?")
+        ? { body: fixture("trending.html") }
         : { status: 404, body: "" },
     );
     const out: ResultItem[] = [];
@@ -1091,21 +1101,24 @@ describe("runTrends (trending now)", () => {
     expect(stats.charged).toBe(5);
     expect(out[0]).toMatchObject({
       dataset: "trendingNow",
-      term: "wnba playoffs",
+      term: "spurs vs grizzlies",
       geo: "US",
       timeframe: "past 24 hours",
-      searchVolume: 500000,
+      searchVolume: 200000,
       exploreUrl:
-        "https://trends.google.com/trends/explore?q=wnba+playoffs&date=now+1-d&geo=US&hl=en-US",
+        "https://trends.google.com/trends/explore?q=spurs+vs+grizzlies&date=now+1-d&geo=US&hl=en-US",
     });
-    const post = fetch.mock.calls.find(([u]) => u.includes("batchexecute"))!;
-    expect(post[1]?.method).toBe("POST");
+    const get = fetch.mock.calls.find(([u]) => u.includes("/trending?"))!;
+    expect(get[0]).toBe(
+      "https://trends.google.com/trending?geo=US&hl=en-US&hours=24",
+    );
+    expect(get[1]?.method).toBe("GET");
   });
 
   it("filters by trendingCategories before maxTrendingSearches and onlyNew", async () => {
     const { trends } = client((url) =>
-      url.includes("batchexecute")
-        ? { body: fixture("trending.txt") }
+      url.includes("/trending?")
+        ? { body: fixture("trending.html") }
         : { status: 404, body: "" },
     );
     const out: ResultItem[] = [];
@@ -1122,10 +1135,10 @@ describe("runTrends (trending now)", () => {
     expect(
       out.map((i) => [i.term, (i as { categories: string[] }).categories]),
     ).toEqual([
-      ["winter storm warning", ["Climate"]],
-      ["flood watch", ["Climate"]],
-      ["winter", ["Climate"]],
-      ["bose earbuds", ["Technology"]],
+      ["neuralese", ["Science", "Technology"]],
+      ["apple 250 million siri settlement", ["Technology"]],
+      ["nano banana 3", ["Technology"]],
+      ["jacksonville weather", ["Climate"]],
     ]);
     expect(stats.charged).toBe(4);
     // Searches outside the categories aren't recorded as seen.
@@ -1134,8 +1147,8 @@ describe("runTrends (trending now)", () => {
 
   it("runs one pass per country in geos, with per-country onlyNew state", async () => {
     const { trends, fetch } = client((url) =>
-      url.includes("batchexecute")
-        ? { body: fixture("trending.txt") }
+      url.includes("/trending?")
+        ? { body: fixture("trending.html") }
         : { status: 404, body: "" },
     );
     const out: ResultItem[] = [];
@@ -1162,19 +1175,19 @@ describe("runTrends (trending now)", () => {
     ]);
     expect(seen.US.size).toBe(2);
     expect(seen.GB.size).toBe(2);
-    const bodies = fetch.mock.calls
-      .filter(([u]) => u.includes("batchexecute"))
-      .map(([, init]) => decodeURIComponent(String(init?.body)));
-    expect(bodies[0]).toContain('\\"US\\"');
-    expect(bodies[1]).toContain('\\"GB\\"');
+    const urls = fetch.mock.calls
+      .map(([u]) => u)
+      .filter((u) => u.includes("/trending?"));
+    expect(urls[0]).toContain("geo=US");
+    expect(urls[1]).toContain("geo=GB");
   });
 
   it("keeps other countries when one fails, fails when all fail", async () => {
-    const go = (failGb: boolean, geos: string[]) => {
-      const { trends } = client((url, init) =>
-        url.includes("batchexecute") &&
-        !(failGb && String(init?.body).includes("GB"))
-          ? { body: fixture("trending.txt") }
+    const go = (fail: boolean, geos: string[], failing = ["GB"]) => {
+      const { trends } = client((url) =>
+        url.includes("/trending?") &&
+        !(fail && failing.some((g) => url.includes(`geo=${g}&`)))
+          ? { body: fixture("trending.html") }
           : { status: 400, body: "bad" },
       );
       const out: ResultItem[] = [];
@@ -1188,14 +1201,19 @@ describe("runTrends (trending now)", () => {
     expect(r.stats.failed).toMatchObject([
       { geo: "GB", dataset: "trendingNow" },
     ]);
-    await expect(go(true, ["GB"])).rejects.toThrow();
+    await expect(go(true, ["GB"])).rejects.toThrow(
+      /^Could not get Trending now for GB: HTTP 400/,
+    );
+    await expect(go(true, ["GB", "DE"], ["GB", "DE"])).rejects.toThrow(
+      /^Could not get Trending now for any country: GB: HTTP 400.*; DE: HTTP 400/,
+    );
   });
 
   it("onlyNew: skips (and doesn't charge) searches returned before", async () => {
     const go = async (state: unknown) => {
       const { trends } = client((url) =>
-        url.includes("batchexecute")
-          ? { body: fixture("trending.txt") }
+        url.includes("/trending?")
+          ? { body: fixture("trending.html") }
           : { status: 404, body: "" },
       );
       const seen = new Seen(state);
@@ -1215,7 +1233,7 @@ describe("runTrends (trending now)", () => {
       return { out, stats, state: seen.toJSON() };
     };
     const r1 = await go(undefined);
-    expect(r1.out[0]).toBe("wnba playoffs");
+    expect(r1.out[0]).toBe("spurs vs grizzlies");
     // Known searches don't count toward the limit: the next 3 come next.
     const r2 = await go(r1.state);
     expect(r2.out).toHaveLength(3);

@@ -3,7 +3,7 @@ import { GoogleTrends } from "./google-trends.js";
 import { TrendsClient, type FetchLike } from "./http.js";
 import { InputError, normalizeInput, type RawInput } from "./input.js";
 import { proxiedFetch } from "./proxy-fetch.js";
-import { runTrends } from "./run.js";
+import { RunFailedError, runTrends } from "./run.js";
 import { Seen, stateKey } from "./state.js";
 
 export const CHARGE_EVENT = "trend-result";
@@ -136,6 +136,9 @@ try {
   );
   await Actor.exit();
 } catch (e) {
-  log.exception(e as Error, "Run failed");
+  // Expected failures (Google returned nothing usable) get their message
+  // only; anything else is a bug and gets the stack trace.
+  if (e instanceof RunFailedError) log.error(`Run failed: ${e.message}`);
+  else log.exception(e as Error, "Run failed");
   await Actor.fail((e as Error).message);
 }

@@ -20,3 +20,4 @@ actors/luma-events/test/fixtures
 actors/impressum-extractor/test/fixtures
 apps/*/build
 .claude/worktrees
+actors/google-trends/test/fixtures
