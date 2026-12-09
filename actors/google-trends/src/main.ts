@@ -26,7 +26,7 @@ try {
 
   log.info(
     input.mode === "trendingNow"
-      ? `Trending now in ${input.geos.join(", ")}, past ${input.hours} hours, up to ${input.maxResults} searches${input.onlyNew ? ", only new" : ""}.`
+      ? `Trending now in ${input.geos.join(", ")}, past ${input.hours} hours, up to ${input.maxResults} searches${input.categories.length ? ` in ${input.categories.join(", ")}` : ""}${input.onlyNew ? ", only new" : ""}.`
       : input.startUrls.length
         ? `${input.startUrls.length} Google Trends URL(s), datasets ${input.datasets.join(", ")}.`
         : `${input.terms.length} term(s), geo ${input.geos.map((g) => g || "worldwide").join(", ")}, timeframe ${input.query.time}, datasets ${input.datasets.join(", ")}.`,

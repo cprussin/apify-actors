@@ -147,6 +147,7 @@ Schedule it hourly: after the first run you get (and pay for) only trending sear
 | `language`                | Interface language for names and labels                                                                          | `"en-US"`                                                      |
 | `trendingHours`           | Trending now window: `4`, `24`, `48` or `168` hours                                                              | `"24"`                                                         |
 | `maxTrendingSearches`     | Max trending searches to return                                                                                  | `50`                                                           |
+| `trendingCategories`      | Trending now: only searches in any of these categories (empty = all)                                             | `["Sports"]`                                                   |
 | `onlyNew`                 | Trending now monitoring: only searches not returned by an earlier run for the same country                       | `true`                                                         |
 | `proxyConfiguration`      | Apify Proxy (on by default; Google rate-limits single IPs quickly)                                               | `{ "useApifyProxy": true }`                                    |
 
@@ -243,6 +244,21 @@ Use mode `trendingNow`, turn on `onlyNew` and run the actor on an [Apify schedul
 - `onlyNew` is ignored in Explore mode: its results are time series and rankings that change every run, not new items. Schedule Explore runs and compare them instead.
 - State lives in your account in the key-value store `google-trends-state`, one record per country. It remembers the latest 50,000 searches.
 - Add a Slack, email or webhook integration to the task to get alerts.
+
+## How do I filter trending searches by category?
+
+Set `trendingCategories`, like the category filter on trends.google.com/trending: you get only searches Google tags with any of the chosen categories (e.g. Sports, Technology, Business and Finance). Each item lists its `categories`, and a search can have several. `maxTrendingSearches` counts matching searches only, and you pay only for those. Works with `onlyNew`, e.g. for new Sports trends only.
+
+```json
+{
+  "mode": "trendingNow",
+  "geo": "US",
+  "trendingCategories": ["Sports", "Technology"],
+  "maxTrendingSearches": 25
+}
+```
+
+Categories: Autos and Vehicles, Beauty and Fashion, Business and Finance, Climate, Entertainment, Food and Drink, Games, Health, Hobbies and Leisure, Jobs and Education, Law and Government, Other, Pets and Animals, Politics, Science, Shopping, Sports, Technology, Travel and Transportation.
 
 ## Google Trends scraper FAQ
 

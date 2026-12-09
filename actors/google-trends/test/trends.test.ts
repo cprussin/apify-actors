@@ -349,7 +349,20 @@ describe("input", () => {
       hl: "en-US",
       maxResults: 50,
       onlyNew: false,
+      categories: [],
     });
+    expect(
+      normalizeInput({
+        mode: "trendingNow",
+        trendingCategories: ["sports", 18, "Sports", "", null],
+      }),
+    ).toMatchObject({ categories: ["Sports", "Technology"] });
+    expect(() =>
+      normalizeInput({ mode: "trendingNow", trendingCategories: ["Crypto"] }),
+    ).toThrow(/Unknown trending category "Crypto"/);
+    expect(() =>
+      normalizeInput({ mode: "trendingNow", trendingCategories: ["12"] }),
+    ).toThrow(/Unknown trending category/);
     expect(() => normalizeInput({ mode: "trendingNow", geo: "US-CA" })).toThrow(
       /country/,
     );
@@ -1087,6 +1100,36 @@ describe("runTrends (trending now)", () => {
     });
     const post = fetch.mock.calls.find(([u]) => u.includes("batchexecute"))!;
     expect(post[1]?.method).toBe("POST");
+  });
+
+  it("filters by trendingCategories before maxTrendingSearches and onlyNew", async () => {
+    const { trends } = client((url) =>
+      url.includes("batchexecute")
+        ? { body: fixture("trending.txt") }
+        : { status: 404, body: "" },
+    );
+    const out: ResultItem[] = [];
+    const seen = new Seen();
+    const stats = await runTrends(
+      normalizeInput({
+        mode: "trendingNow",
+        trendingCategories: ["Technology", "Climate"],
+        maxTrendingSearches: 4,
+        onlyNew: true,
+      }),
+      { trends, seen: () => seen, emit: async (i) => (out.push(i), true) },
+    );
+    expect(
+      out.map((i) => [i.term, (i as { categories: string[] }).categories]),
+    ).toEqual([
+      ["winter storm warning", ["Climate"]],
+      ["flood watch", ["Climate"]],
+      ["winter", ["Climate"]],
+      ["bose earbuds", ["Technology"]],
+    ]);
+    expect(stats.charged).toBe(4);
+    // Searches outside the categories aren't recorded as seen.
+    expect(seen.size).toBe(4);
   });
 
   it("runs one pass per country in geos, with per-country onlyNew state", async () => {

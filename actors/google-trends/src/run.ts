@@ -166,8 +166,18 @@ async function runTrendingGeo(
   const list = await deps.trends.trending(geo, input.hours, input.hl);
   if (!list.length)
     deps.log?.(`Google returned no trending searches for ${geo}.`);
+  // Category filter runs before onlyNew, so filtered-out searches aren't
+  // recorded as seen (a later run with other categories still gets them).
+  const wanted = input.categories;
+  const matching = wanted.length
+    ? list.filter((t) => t.categories.some((c) => wanted.includes(c)))
+    : list;
+  if (wanted.length)
+    deps.log?.(
+      `${matching.length} of ${list.length} trending searches in ${geo} are in ${wanted.join(", ")}.`,
+    );
   const seen = deps.seen?.(geo);
-  const fresh = list.filter((t) => {
+  const fresh = matching.filter((t) => {
     if (!seen?.has(trendingKey(t.term))) return true;
     seen.add(trendingKey(t.term));
     stats.skippedSeen += 1;

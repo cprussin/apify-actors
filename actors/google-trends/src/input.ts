@@ -1,4 +1,10 @@
-import type { Dataset, Property, Query, Resolution } from "./trends.js";
+import {
+  TRENDING_CATEGORIES,
+  type Dataset,
+  type Property,
+  type Query,
+  type Resolution,
+} from "./trends.js";
 
 /** Raw actor input, as defined in .actor/input_schema.json. */
 export interface RawInput {
@@ -19,6 +25,7 @@ export interface RawInput {
   trendingHours?: number | string;
   maxTrendingSearches?: number | string;
   onlyNew?: boolean;
+  trendingCategories?: (string | number | null)[];
   proxyConfiguration?: Record<string, unknown>;
 }
 
@@ -53,6 +60,8 @@ export interface TrendingInput {
   maxResults: number;
   /** Skip trending searches returned by earlier runs (monitoring). */
   onlyNew: boolean;
+  /** Keep only searches in any of these categories (names); empty = all. */
+  categories: string[];
 }
 
 export type NormalizedInput = ExploreInput | TrendingInput;
@@ -96,6 +105,28 @@ export const DEFAULT_INPUT = {
 } satisfies RawInput;
 
 export class InputError extends Error {}
+
+/**
+ * Trending now category filter: names (case-insensitive) or Google's numeric
+ * ids (as in trends.google.com/trending?category=17), deduped, as names.
+ */
+export function parseTrendingCategories(list: unknown): string[] {
+  const names = Object.values(TRENDING_CATEGORIES);
+  const out = new Set<string>();
+  for (const v of Array.isArray(list) ? (list as unknown[]) : []) {
+    const s = String(v ?? "").trim();
+    if (!s) continue;
+    const name = /^\d+$/.test(s)
+      ? TRENDING_CATEGORIES[Number(s)]
+      : names.find((n) => n.toLowerCase() === s.toLowerCase());
+    if (!name)
+      throw new InputError(
+        `Unknown trending category "${s}"; use ${names.join(", ")}.`,
+      );
+    out.add(name);
+  }
+  return [...out];
+}
 
 const DATE = /^\d{4}-\d{2}-\d{2}(T\d{2})?$/;
 
@@ -296,7 +327,15 @@ export function normalizeInput(
     const maxResults = toInt(r.maxTrendingSearches, "maxTrendingSearches", 50);
     if (maxResults < 1)
       throw new InputError("maxTrendingSearches must be >= 1.");
-    return { mode, geos, hours, hl, maxResults, onlyNew: r.onlyNew === true };
+    return {
+      mode,
+      geos,
+      hours,
+      hl,
+      maxResults,
+      onlyNew: r.onlyNew === true,
+      categories: parseTrendingCategories(r.trendingCategories),
+    };
   }
   if (mode !== "explore")
     throw new InputError('mode must be "explore" or "trendingNow".');

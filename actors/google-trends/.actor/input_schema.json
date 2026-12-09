@@ -184,6 +184,36 @@
       "maximum": 1000,
       "default": 50
     },
+    "trendingCategories": {
+      "title": "Trending now: categories",
+      "type": "array",
+      "description": "Optional. Keep only trending searches in any of these categories, like the category filter on trends.google.com/trending. Empty = all categories. Google tags each search with one or more categories (returned in categories); max results counts matching searches only.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Autos and Vehicles",
+          "Beauty and Fashion",
+          "Business and Finance",
+          "Climate",
+          "Entertainment",
+          "Food and Drink",
+          "Games",
+          "Health",
+          "Hobbies and Leisure",
+          "Jobs and Education",
+          "Law and Government",
+          "Other",
+          "Pets and Animals",
+          "Politics",
+          "Science",
+          "Shopping",
+          "Sports",
+          "Technology",
+          "Travel and Transportation"
+        ]
+      }
+    },
     "onlyNew": {
       "title": "Only new trending searches (monitoring)",
       "type": "boolean",
