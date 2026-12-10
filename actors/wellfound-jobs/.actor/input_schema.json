@@ -24,16 +24,25 @@
       "description": "Optional Wellfound listing pages, e.g. <code>https://wellfound.com/role/l/software-engineer/san-francisco</code>, <code>https://wellfound.com/role/r/data-analyst</code> (remote), <code>https://wellfound.com/role/product-manager</code> or <code>https://wellfound.com/location/new-york</code>. A <code>?page=N</code> parameter sets the first page.",
       "editor": "stringList"
     },
+    "outputMode": {
+      "title": "Output",
+      "type": "string",
+      "description": "<b>Jobs</b>: one item per job. <b>Companies</b>: one item per hiring company (lead list), deduplicated across pages and searches, with company size, stage, badges, one-liner, the number of matching jobs, a few job titles and links, and job locations. Filters apply to jobs first, so a company is returned only if at least one of its jobs matches. Each item (job or company) is billed as one event.",
+      "editor": "select",
+      "enum": ["jobs", "companies"],
+      "enumTitles": ["Jobs", "Companies (one per company)"],
+      "default": "jobs",
+      "sectionCaption": "Output and limits"
+    },
     "maxJobs": {
-      "title": "Max jobs",
+      "title": "Max jobs (or companies)",
       "type": "integer",
-      "description": "Stop after this many jobs in total, across all searches. With filters, only matching jobs count. Each job is billed as one event.",
+      "description": "Stop after this many items in total, across all searches: jobs, or companies when Output is Companies. With filters, only matching jobs (and companies with a matching job) count. Each item is billed as one event.",
       "editor": "number",
       "minimum": 1,
       "maximum": 10000,
       "default": 20,
-      "prefill": 20,
-      "sectionCaption": "Limits"
+      "prefill": 20
     },
     "maxPages": {
       "title": "Max pages per search",

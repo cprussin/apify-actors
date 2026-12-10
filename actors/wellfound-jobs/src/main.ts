@@ -30,8 +30,11 @@ try {
     throw e;
   }
   for (const w of input.warnings) log.warning(w);
+  const companies = input.outputMode === "companies";
+  const unit = companies ? "companies" : "jobs";
   log.info(
-    `${input.searches.length} search(es), up to ${input.maxJobs} jobs in total, ${input.maxPages} page(s) per search` +
+    `${input.searches.length} search(es), up to ${input.maxJobs} ${unit} in total, ${input.maxPages} page(s) per search` +
+      (companies ? ", one item per company" : "") +
       (input.onlyNew ? ", only new" : "") +
       ".",
   );
@@ -62,6 +65,8 @@ try {
       searches: input.searches
         .map((s) => `${s.role ?? ""}@${s.location ?? ""}`)
         .sort(),
+      // Separate state per mode; jobs mode keeps its original keys.
+      ...(companies ? { outputMode: "companies" } : {}),
     });
     const s = new Seen(await store.getValue(key));
     seen = s;
@@ -77,11 +82,13 @@ try {
     const affordable =
       charging.calculateMaxEventChargeCountWithinLimit(CHARGE_EVENT);
     if (affordable <= 0) {
-      log.warning("Max charge per run is too low for a single job.");
+      log.warning(
+        `Max charge per run is too low for a single ${companies ? "company" : "job"}.`,
+      );
       await Actor.exit();
     }
     if (affordable < input.maxJobs)
-      log.info(`Budget allows ${affordable} jobs.`);
+      log.info(`Budget allows ${affordable} ${unit}.`);
   }
 
   let proxy;
@@ -121,7 +128,12 @@ try {
     get: (url) => client.get(url),
     log: (m) => log.warning(m),
     seen,
+    // One "job" event per item: a job, or a company in "companies" mode.
     emit: async (item) => {
+      const res = await Actor.pushData(item, CHARGE_EVENT);
+      return !res.eventChargeLimitReached;
+    },
+    emitCompany: async (item) => {
       const res = await Actor.pushData(item, CHARGE_EVENT);
       return !res.eventChargeLimitReached;
     },
@@ -138,9 +150,12 @@ try {
   // no job was pushed, none was charged.
   const message =
     stats.stopReason === "blocked"
-      ? `${BLOCKED_MESSAGE} on every request (tried ${routes.map((r) => r.name).join(", then ")}, with retries). 0 jobs returned, nothing charged for jobs. Blocks depend on the IP a run gets, so running again often works.`
+      ? `${BLOCKED_MESSAGE} on every request (tried ${routes.map((r) => r.name).join(", then ")}, with retries). 0 ${unit} returned, nothing charged for ${unit}. Blocks depend on the IP a run gets, so running again often works.`
       : (client.blockedRequests ? `${BLOCKED_MESSAGE}. ` : "") +
-        `${stats.emitted} jobs from ${stats.searches.length} search(es), ${stats.pages} page(s)` +
+        (companies
+          ? `${stats.emitted} companies (${stats.matchedJobs ?? 0} matching jobs)`
+          : `${stats.emitted} jobs`) +
+        ` from ${stats.searches.length} search(es), ${stats.pages} page(s)` +
         (failed ? `, ${failed} failed` : "") +
         (stats.skippedSeen
           ? `, skipped ${stats.skippedSeen} seen before`

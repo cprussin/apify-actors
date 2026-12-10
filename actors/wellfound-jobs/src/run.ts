@@ -60,11 +60,47 @@ export interface JobResult {
   scrapedAt: string;
 }
 
+/** One company with matching jobs ("companies" output mode). */
+export interface CompanyResult {
+  companyId: string;
+  companyName: string | null;
+  companySlug: string | null;
+  companyUrl: string | null;
+  companyLogoUrl: string | null;
+  companySize: string | null;
+  companyStage: string | null;
+  companyOneLiner: string | null;
+  companyBadges: string[];
+  /** Matching open jobs found in this run (after filters and dedupe). */
+  matchingJobs: number;
+  /** Up to MAX_COMPANY_JOBS of the matching jobs' titles and URLs. */
+  jobTitles: string[];
+  jobUrls: string[];
+  /** Locations of the matching jobs (Wellfound shows no company HQ). */
+  jobLocations: string[];
+  /** Whether any matching job is remote. */
+  hasRemoteJobs: boolean;
+  /** Newest matching job's posted date (ISO 8601 UTC). */
+  latestJobPostedAt: string | null;
+  /** Highest salary (`salaryMax`, else `salaryMin`) among matching jobs, in `salaryCurrency`. */
+  maxSalary: number | null;
+  salaryCurrency: string | null;
+  /** Searches (role @ location) whose pages listed the matching jobs. */
+  searches: string[];
+  /** Listing page where the company was first found. */
+  searchUrl: string;
+  scrapedAt: string;
+}
+
+export const MAX_COMPANY_JOBS = 5;
+
 export interface RunDeps {
   /** GET a URL (throws on HTTP errors/blocks). */
   get: (url: string) => Promise<Page>;
   /** Push one item and charge for it. Return `false` to stop (budget). */
   emit: (item: JobResult) => Promise<boolean>;
+  /** "companies" mode: push one company and charge for it (default: emit nothing). */
+  emitCompany?: (item: CompanyResult) => Promise<boolean>;
   log?: (msg: string) => void;
   now?: () => Date;
   /** onlyNew mode: skip previously returned jobs (by jobId), record new ones. */
@@ -85,7 +121,10 @@ export interface SearchStats {
 
 export interface RunStats {
   pages: number;
+  /** Items pushed (and charged): jobs, or companies in "companies" mode. */
   emitted: number;
+  /** "companies" mode: matching jobs behind the emitted companies. */
+  matchedJobs?: number;
   duplicates: number;
   /** onlyNew: jobs already returned by an earlier run (not charged). */
   skippedSeen: number;
@@ -155,6 +194,65 @@ export function toResult(
   };
   if (includeDescription) result.description = str(job.description);
   return result;
+}
+
+/** Start a company item from its first matching job. */
+function newCompany(item: JobResult): CompanyResult {
+  return {
+    companyId: item.companyId,
+    companyName: item.companyName,
+    companySlug: item.companySlug,
+    companyUrl: item.companyUrl,
+    companyLogoUrl: item.companyLogoUrl,
+    companySize: item.companySize,
+    companyStage: item.companyStage,
+    companyOneLiner: item.companyOneLiner,
+    companyBadges: item.companyBadges,
+    matchingJobs: 0,
+    jobTitles: [],
+    jobUrls: [],
+    jobLocations: [],
+    hasRemoteJobs: false,
+    latestJobPostedAt: null,
+    maxSalary: null,
+    salaryCurrency: null,
+    searches: [],
+    searchUrl: item.searchUrl,
+    scrapedAt: item.scrapedAt,
+  };
+}
+
+/** Add one matching job to its company's item. */
+export function addJob(c: CompanyResult, item: JobResult): void {
+  c.matchingJobs += 1;
+  if (c.jobUrls.length < MAX_COMPANY_JOBS) {
+    c.jobUrls.push(item.jobUrl);
+    if (item.title && !c.jobTitles.includes(item.title))
+      c.jobTitles.push(item.title);
+  }
+  for (const l of item.locations)
+    if (!c.jobLocations.includes(l)) c.jobLocations.push(l);
+  if (item.remote) c.hasRemoteJobs = true;
+  if (
+    item.postedAt &&
+    (!c.latestJobPostedAt || item.postedAt > c.latestJobPostedAt)
+  )
+    c.latestJobPostedAt = item.postedAt;
+  const top = item.salaryMax ?? item.salaryMin;
+  // Compare salaries only in one currency (the first one seen).
+  if (
+    top !== null &&
+    (c.salaryCurrency === null || c.salaryCurrency === item.salaryCurrency) &&
+    (c.maxSalary === null || top > c.maxSalary)
+  ) {
+    c.maxSalary = top;
+    c.salaryCurrency = item.salaryCurrency;
+  }
+  const search = describeSearch({
+    role: item.searchRole,
+    location: item.searchLocation,
+  });
+  if (!c.searches.includes(search)) c.searches.push(search);
 }
 
 const DAY_MS = 86_400_000;
@@ -235,6 +333,12 @@ export async function runJobs(
     stopReason: "done",
   };
   const seen = new Set<string>();
+  const companiesMode = input.outputMode === "companies";
+  /** "companies" mode: companies by id, in the order found, with their job ids. */
+  const companies = new Map<
+    string,
+    { item: CompanyResult; jobIds: string[] }
+  >();
 
   const runSearch = async (s: SearchPlan, st: SearchStats) => {
     const last = s.startPage + input.maxPages - 1;
@@ -281,6 +385,20 @@ export async function runJobs(
           st.filtered += 1;
           continue;
         }
+        if (companiesMode) {
+          let c = companies.get(item.companyId);
+          if (!c) {
+            // Past maxJobs companies: finish the page (so the found
+            // companies' counts include all of it) without adding more.
+            if (companies.size >= input.maxJobs) continue;
+            c = { item: newCompany(item), jobIds: [] };
+            companies.set(item.companyId, c);
+          }
+          addJob(c.item, item);
+          c.jobIds.push(jobId);
+          st.jobs += 1;
+          continue;
+        }
         const more = await deps.emit(item);
         deps.seen?.add(jobId);
         stats.emitted += 1;
@@ -293,6 +411,10 @@ export async function runJobs(
           stats.stopReason = "maxJobs";
           return;
         }
+      }
+      if (companiesMode && companies.size >= input.maxJobs) {
+        stats.stopReason = "maxJobs";
+        return;
       }
       if (!page.jobs.length) return;
       if (page.pageCount !== null && p >= page.pageCount) return;
@@ -338,6 +460,22 @@ export async function runJobs(
       );
     }
     if (stats.stopReason !== "done") break;
+  }
+  // "companies" mode: emit (and charge for) each company once, after every
+  // search, so counts cover all pages. Jobs are remembered for onlyNew only
+  // when their company was returned.
+  if (companiesMode) {
+    stats.matchedJobs = 0;
+    for (const { item, jobIds } of companies.values()) {
+      const more = deps.emitCompany ? await deps.emitCompany(item) : true;
+      for (const id of jobIds) deps.seen?.add(id);
+      stats.emitted += 1;
+      stats.matchedJobs += item.matchingJobs;
+      if (!more) {
+        stats.stopReason = "budget";
+        break;
+      }
+    }
   }
   // Partial results are fine, but never report success when every search
   // failed for a reason the user can fix (e.g. a wrong slug). A run that got

@@ -206,6 +206,54 @@
         "title": "Scraped at",
         "description": "When the job was scraped (ISO 8601 UTC).",
         "example": "2026-10-01T00:00:00.000Z"
+      },
+      "matchingJobs": {
+        "type": ["number", "null"],
+        "title": "Matching jobs",
+        "description": "Companies output: matching jobs found for the company in this run (listing pages show up to about 3 per company per search).",
+        "example": 3
+      },
+      "jobTitles": {
+        "type": ["array", "null"],
+        "title": "Job titles",
+        "description": "Companies output: up to 5 matching job titles.",
+        "example": ["Senior Software Engineer", "Staff Engineer"]
+      },
+      "jobUrls": {
+        "type": ["array", "null"],
+        "title": "Job URLs",
+        "description": "Companies output: up to 5 matching job pages.",
+        "example": ["https://wellfound.com/jobs/4639821-software-engineer"]
+      },
+      "jobLocations": {
+        "type": ["array", "null"],
+        "title": "Job locations",
+        "description": "Companies output: locations of the matching jobs.",
+        "example": ["San Francisco", "Remote"]
+      },
+      "hasRemoteJobs": {
+        "type": ["boolean", "null"],
+        "title": "Has remote jobs",
+        "description": "Companies output: whether any matching job is remote.",
+        "example": true
+      },
+      "latestJobPostedAt": {
+        "type": ["string", "null"],
+        "title": "Latest job posted",
+        "description": "Companies output: newest matching job's posted date (ISO 8601 UTC).",
+        "example": "2026-09-30T18:00:00.000Z"
+      },
+      "maxSalary": {
+        "type": ["number", "null"],
+        "title": "Max salary",
+        "description": "Companies output: highest salary among matching jobs, in salaryCurrency.",
+        "example": 200000
+      },
+      "searches": {
+        "type": ["array", "null"],
+        "title": "Searches",
+        "description": "Companies output: searches (role @ location) that found the matching jobs.",
+        "example": ["software-engineer @ san-francisco"]
       }
     }
   },
@@ -302,6 +350,83 @@
           },
           "scrapedAt": {
             "label": "Scraped at",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "companies": {
+      "title": "Companies",
+      "transformation": {
+        "fields": [
+          "companyName",
+          "companyStage",
+          "companySize",
+          "matchingJobs",
+          "jobTitles",
+          "jobLocations",
+          "hasRemoteJobs",
+          "maxSalary",
+          "salaryCurrency",
+          "companyBadges",
+          "companyOneLiner",
+          "companyUrl",
+          "latestJobPostedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "companyName": {
+            "label": "Company",
+            "format": "text"
+          },
+          "companyStage": {
+            "label": "Stage",
+            "format": "text"
+          },
+          "companySize": {
+            "label": "Employees",
+            "format": "text"
+          },
+          "matchingJobs": {
+            "label": "Matching jobs",
+            "format": "number"
+          },
+          "jobTitles": {
+            "label": "Job titles",
+            "format": "array"
+          },
+          "jobLocations": {
+            "label": "Job locations",
+            "format": "array"
+          },
+          "hasRemoteJobs": {
+            "label": "Remote jobs",
+            "format": "boolean"
+          },
+          "maxSalary": {
+            "label": "Max salary",
+            "format": "number"
+          },
+          "salaryCurrency": {
+            "label": "Currency",
+            "format": "text"
+          },
+          "companyBadges": {
+            "label": "Badges",
+            "format": "array"
+          },
+          "companyOneLiner": {
+            "label": "One-liner",
+            "format": "text"
+          },
+          "companyUrl": {
+            "label": "Company page",
+            "format": "link"
+          },
+          "latestJobPostedAt": {
+            "label": "Latest job",
             "format": "date"
           }
         }

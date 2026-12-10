@@ -6,6 +6,7 @@
 - ✅ **Salary and equity**: parsed min/max salary with currency (USD, CAD, EUR, GBP, INR, ...), and equity range in percent, plus the raw text.
 - ✅ **Job details**: title, role, job type, posted date, locations, remote flag and accepted remote regions, years of experience, full description.
 - ✅ **Company data**: name, Wellfound page, logo, company size, funding stage, one-liner and badges (YC, Top Investors, Growing Fast, ...).
+- ✅ **Company leads mode**: `outputMode: "companies"` returns one row per hiring startup (size, stage, badges, one-liner, number of matching jobs, sample job titles), deduplicated across pages and searches.
 - ✅ **Start URLs**: paste any Wellfound role or location listing page.
 - ✅ **Filters**: remote only, job type, minimum salary, keywords and **exclude keywords**, **include or exclude companies**, posted date, **startup stage** (Early, Growth, Scale, Public) and **company badges** (YC Funded, Top Investors, Recently funded, Valuation $1B+, ...). Non-matching jobs are skipped before they are saved, so you pay only for jobs you want.
 - ✅ Deduplicated across searches, so a job that matches two searches is returned (and billed) once.
@@ -73,16 +74,16 @@ Remote software engineer jobs at Early or Growth Stage startups that are YC-fund
 }
 ```
 
-### Startups hiring in a city
+### Startups hiring in a city (company leads)
 
-Jobs in every role in New York; group by `companyName` for hiring leads.
+One row per startup hiring in New York, any role, with how many jobs each has open.
 
 ```json
 {
   "locations": ["new-york"],
+  "outputMode": "companies",
   "maxJobs": 50,
-  "maxPages": 2,
-  "includeDescription": false
+  "maxPages": 3
 }
 ```
 
@@ -132,7 +133,8 @@ Schedule it daily: after the first run you get (and pay for) only jobs not retur
 | `roles`              | Role slugs or names. Each role is searched in every location                | `["software-engineer", "Product Manager"]`      |
 | `locations`          | Location slugs or names, or `remote`                                        | `["san-francisco", "new-york", "remote"]`       |
 | `startUrls`          | Wellfound listing pages (optional)                                          | `["https://wellfound.com/role/r/data-analyst"]` |
-| `maxJobs`            | Max jobs in total, across all searches                                      | `500`                                           |
+| `outputMode`         | `jobs` (one item per job, default) or `companies` (one item per company)    | `"companies"`                                   |
+| `maxJobs`            | Max jobs in total, across all searches (companies in `companies` mode)      | `500`                                           |
 | `maxPages`           | Max listing pages per search (20 companies, usually 30–50 jobs per page)    | `10`                                            |
 | `includeDescription` | Add the full job description (Markdown)                                     | `false`                                         |
 | `remoteOnly`         | Only jobs marked remote (`remote: true`)                                    | `true`                                          |
@@ -207,6 +209,56 @@ Schedule it daily: after the first run you get (and pay for) only jobs not retur
 - `workplace` is `onsite`, `remote` or `onsiteOrRemote`. `remoteLocations` lists the regions a remote job accepts.
 - `companyStage` is Wellfound's stage badge (Early, Growth, Scale or Public Stage); `null` when Wellfound shows none.
 
+## Company leads: one row per hiring company
+
+Set `outputMode` to `companies` to turn the same searches into a lead list of startups that are hiring. Every filter (role, location, salary, keywords, stage, badges, companies, ...) still applies to jobs first; a company is returned once, with the jobs that matched, no matter how many pages or searches it appears on.
+
+```json
+{
+  "companyId": "395014",
+  "companyName": "Checkr",
+  "companySlug": "checkr",
+  "companyUrl": "https://wellfound.com/company/checkr",
+  "companyLogoUrl": "https://photos.wellfound.com/startups/i/395014-2a2164ef6a8cd5954eb970228e62ce15-medium_jpg.jpg?buster=1692326450",
+  "companySize": "501-1000",
+  "companyStage": "Scale Stage",
+  "companyOneLiner": "The only background check company using artificial intelligence and machine learning",
+  "companyBadges": [
+    "Actively Hiring",
+    "B2B",
+    "Top Investors",
+    "YC Funded",
+    "Valuation $1B+"
+  ],
+  "matchingJobs": 3,
+  "jobTitles": [
+    "Software Engineer",
+    "Senior Software Engineer, Trust",
+    "Senior Software Engineer, Data"
+  ],
+  "jobUrls": [
+    "https://wellfound.com/jobs/4639821-software-engineer",
+    "https://wellfound.com/jobs/4656937-senior-software-engineer-trust",
+    "https://wellfound.com/jobs/4049834-senior-software-engineer-data"
+  ],
+  "jobLocations": ["Denver", "San Francisco"],
+  "hasRemoteJobs": false,
+  "latestJobPostedAt": "2026-08-31T20:06:26.000Z",
+  "maxSalary": 218000,
+  "salaryCurrency": "USD",
+  "searches": ["software-engineer @ san-francisco"],
+  "searchUrl": "https://wellfound.com/role/l/software-engineer/san-francisco",
+  "scrapedAt": "2026-10-01T00:00:00.000Z"
+}
+```
+
+- `matchingJobs` counts the matching jobs found in this run, not every job the company has open: Wellfound's listing pages show up to about 3 jobs per company per search, so a company found by several searches (roles or cities) can show more. `jobTitles` (unique) and `jobUrls` hold up to 5 of them.
+- `jobLocations` are the matching jobs' locations; Wellfound's listing pages show no company headquarters or website, so neither is included. Open `companyUrl` for those.
+- `maxSalary` is the highest `salaryMax` (or `salaryMin`) among matching jobs in `salaryCurrency`.
+- `maxJobs` caps companies. Once it is reached, the actor finishes the current page (so counts include it) and stops. Companies are written at the end of the run.
+- `onlyNew` works too: a company is returned when it has a matching job not returned before (state is kept apart from jobs mode).
+- The **Companies** view in the dataset shows these fields as a table.
+
 ## How much does it cost to scrape Wellfound jobs?
 
 Pay-per-event, only for jobs written to your dataset:
@@ -215,12 +267,12 @@ Pay-per-event, only for jobs written to your dataset:
 | ----- | ---------- |
 | Job   | **$0.002** |
 
-That's **$2 per 1,000 jobs**. The default input (20 software engineer jobs in San Francisco) costs $0.04. All ~775 software engineer jobs in San Francisco cost about $1.55. If you set a **maximum cost per run**, the actor stops cleanly when it reaches it.
+In `companies` mode each company is one Job event ($0.002), however many jobs it has. That's **$2 per 1,000 jobs** (or companies). The default input (20 software engineer jobs in San Francisco) costs $0.04. All ~775 software engineer jobs in San Francisco cost about $1.55. If you set a **maximum cost per run**, the actor stops cleanly when it reaches it.
 
 ## Tips for scraping Wellfound startup jobs
 
 - **Daily new jobs:** schedule the actor and filter on `postedAt`, or dedupe on `jobId` downstream. Send new jobs to Google Sheets, Slack or a webhook with Apify integrations.
-- **Hiring leads:** run a role across several cities with `includeDescription: false`, then group by `companySlug` to get a list of hiring startups with size and stage.
+- **Hiring leads:** run a role across several cities with `outputMode: "companies"` to get one row per hiring startup with size, stage and open-job count.
 - **Salary benchmarks:** filter `salaryCurrency` and aggregate `salaryMin`/`salaryMax` by role, city or `companyStage`.
 - **Find the right slug:** open the role or city on wellfound.com and copy it from the URL, or paste the URL into `startUrls`.
 

@@ -19,6 +19,7 @@ export interface RawInput {
   postedWithinDays?: number | string | null;
   companyStages?: (string | null)[] | string;
   companyBadges?: (string | null)[] | string;
+  outputMode?: string | null;
   proxyConfiguration?: Record<string, unknown>;
 }
 
@@ -99,9 +100,18 @@ function choices(
   return [...new Set(out)];
 }
 
+/**
+ * "jobs": one item per job. "companies": one item per company with matching
+ * jobs (lead lists), built from the same listing pages.
+ */
+export type OutputMode = "jobs" | "companies";
+
+export const OUTPUT_MODES: OutputMode[] = ["jobs", "companies"];
+
 export interface NormalizedInput {
   searches: SearchPlan[];
-  /** Total jobs to output across all searches. */
+  outputMode: OutputMode;
+  /** Total items (jobs, or companies in "companies" mode) across all searches. */
   maxJobs: number;
   /** Max pages per search. */
   maxPages: number;
@@ -254,8 +264,18 @@ export function normalizeInput(
   if (maxPages < 1 || maxPages > MAX_PAGES)
     throw new InputError(`maxPages must be between 1 and ${MAX_PAGES}.`);
 
+  const mode = slugify(typeof r.outputMode === "string" ? r.outputMode : "");
+  const outputMode = (
+    mode === "" ? "jobs" : mode === "company" ? "companies" : mode
+  ) as OutputMode;
+  if (!OUTPUT_MODES.includes(outputMode))
+    throw new InputError(
+      `outputMode: "${r.outputMode}" is not supported. Use ${OUTPUT_MODES.join(" or ")}.`,
+    );
+
   return {
     searches,
+    outputMode,
     maxJobs,
     maxPages,
     includeDescription: r.includeDescription !== false,

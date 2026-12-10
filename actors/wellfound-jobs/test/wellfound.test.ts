@@ -9,8 +9,13 @@ import {
   WellfoundClient,
   type FetchLike,
 } from "../src/http.js";
-import { InputError, normalizeInput } from "../src/input.js";
-import { runJobs, toResult, type JobResult } from "../src/run.js";
+import { InputError, normalizeInput, type RawInput } from "../src/input.js";
+import {
+  runJobs,
+  toResult,
+  type CompanyResult,
+  type JobResult,
+} from "../src/run.js";
 import { Seen } from "../src/state.js";
 import {
   companySize,
@@ -282,6 +287,7 @@ describe("input", () => {
       searches: [
         { role: "software-engineer", location: "san-francisco", startPage: 1 },
       ],
+      outputMode: "jobs",
       maxJobs: 20,
       maxPages: 5,
       includeDescription: true,
@@ -414,6 +420,20 @@ describe("input", () => {
     ).toThrow(InputError);
     expect(() => normalizeInput({ maxJobs: 0 })).toThrow(InputError);
     expect(() => normalizeInput({ maxPages: 101 })).toThrow(InputError);
+    expect(() => normalizeInput({ outputMode: "people" })).toThrow(
+      /outputMode: "people" is not supported/,
+    );
+  });
+
+  it("normalizes the output mode", () => {
+    expect(normalizeInput({}).outputMode).toBe("jobs");
+    expect(normalizeInput({ outputMode: null }).outputMode).toBe("jobs");
+    expect(normalizeInput({ outputMode: "Companies" }).outputMode).toBe(
+      "companies",
+    );
+    expect(normalizeInput({ outputMode: "company" }).outputMode).toBe(
+      "companies",
+    );
   });
 });
 
@@ -767,6 +787,152 @@ describe("run", () => {
     expect(out.length).toBe(32);
     expect(stats.searches.map((s) => s.status)).toEqual(["failed", "done"]);
     expect(logs[0]).toMatch(/HTTP 404/);
+  });
+
+  describe("companies mode", () => {
+    const companiesRun = async (raw: RawInput, more = () => true) => {
+      const jobs: JobResult[] = [];
+      const out: CompanyResult[] = [];
+      const stats = await runJobs(
+        normalizeInput({ ...raw, outputMode: "companies" }),
+        {
+          get,
+          emit: async (r) => (jobs.push(r), true),
+          emitCompany: async (c) => (out.push(c), more()),
+        },
+      );
+      expect(jobs).toEqual([]);
+      return { out, stats };
+    };
+
+    it("emits one item per company, counting its matching jobs across pages", async () => {
+      const raw: RawInput = {
+        roles: ["software-engineer"],
+        locations: ["san-francisco"],
+        maxJobs: 1000,
+      };
+      const jobs: JobResult[] = [];
+      await runJobs(normalizeInput(raw), {
+        get,
+        emit: async (r) => (jobs.push(r), true),
+      });
+      const { out, stats } = await companiesRun(raw);
+
+      const byCompany = new Map<string, JobResult[]>();
+      for (const j of jobs)
+        byCompany.set(j.companyId, [...(byCompany.get(j.companyId) ?? []), j]);
+      expect(out.map((c) => c.companyId)).toEqual([...byCompany.keys()]);
+      expect(stats).toMatchObject({
+        pages: 2,
+        emitted: byCompany.size,
+        matchedJobs: jobs.length,
+        stopReason: "done",
+      });
+      for (const c of out) {
+        const cj = byCompany.get(c.companyId)!;
+        expect(c.matchingJobs).toBe(cj.length);
+        expect(c.jobUrls).toEqual(cj.slice(0, 5).map((j) => j.jobUrl));
+        expect(c.jobTitles.length).toBeGreaterThan(0);
+        expect(c.jobTitles.length).toBeLessThanOrEqual(5);
+        expect(c.companyName).toBe(cj[0]!.companyName);
+        expect(c.companyUrl).toBe(cj[0]!.companyUrl);
+        expect(c.companySize).toBe(cj[0]!.companySize);
+        expect(c.companyStage).toBe(cj[0]!.companyStage);
+        expect(c.companyBadges).toEqual(cj[0]!.companyBadges);
+        expect(c.hasRemoteJobs).toBe(cj.some((j) => j.remote));
+        expect(new Set(c.jobLocations)).toEqual(
+          new Set(cj.flatMap((j) => j.locations)),
+        );
+        expect(c.searches).toEqual(["software-engineer @ san-francisco"]);
+        expect(c).not.toHaveProperty("description");
+      }
+    });
+
+    it("caps companies at maxJobs, finishing the current page", async () => {
+      const { out, stats } = await companiesRun({
+        roles: ["software-engineer"],
+        locations: ["san-francisco"],
+        maxJobs: 5,
+      });
+      expect(out).toHaveLength(5);
+      expect(stats).toMatchObject({
+        pages: 1,
+        emitted: 5,
+        stopReason: "maxJobs",
+      });
+      const page1 = parseListingPage(fixture(SF))!;
+      for (const c of out)
+        expect(c.matchingJobs).toBe(
+          page1.jobs.filter((j) => String(j.startup.id) === c.companyId).length,
+        );
+    });
+
+    it("applies job filters before grouping", async () => {
+      const { out, stats } = await companiesRun({
+        roles: ["software-engineer"],
+        locations: ["san-francisco"],
+        remoteOnly: true,
+        maxPages: 1,
+        maxJobs: 1000,
+      });
+      expect(out.length).toBeGreaterThan(0);
+      expect(stats.filtered).toBeGreaterThan(0);
+      for (const c of out) expect(c.hasRemoteJobs).toBe(true);
+    });
+
+    it("stops when the charge limit is reached", async () => {
+      let n = 0;
+      const { out, stats } = await companiesRun(
+        { roles: ["data-analyst"], locations: ["remote"], maxJobs: 1000 },
+        () => ++n < 2,
+      );
+      expect(out).toHaveLength(2);
+      expect(stats).toMatchObject({ emitted: 2, stopReason: "budget" });
+    });
+
+    it("onlyNew: returns companies only for jobs not returned before", async () => {
+      const seen = new Seen(undefined);
+      const go = async () => {
+        const out: CompanyResult[] = [];
+        await runJobs(
+          normalizeInput({
+            roles: ["data-analyst"],
+            locations: ["remote"],
+            outputMode: "companies",
+            maxJobs: 1000,
+            onlyNew: true,
+          }),
+          {
+            get,
+            seen,
+            emit: async () => true,
+            emitCompany: async (c) => (out.push(c), true),
+          },
+        );
+        return out;
+      };
+      expect((await go()).length).toBeGreaterThan(0);
+      expect(await go()).toEqual([]);
+    });
+
+    it("emits and charges nothing when blocked", async () => {
+      const out: CompanyResult[] = [];
+      const stats = await runJobs(
+        normalizeInput({
+          startUrls: ["https://wellfound.com/role/r/designer"],
+          outputMode: "companies",
+        }),
+        {
+          get: async (url) => {
+            throw new BlockedError(403, "", url);
+          },
+          emit: async () => true,
+          emitCompany: async (c) => (out.push(c), true),
+        },
+      );
+      expect(out).toEqual([]);
+      expect(stats).toMatchObject({ emitted: 0, stopReason: "blocked" });
+    });
   });
 });
 
