@@ -6,7 +6,7 @@
     "roles": {
       "title": "Roles",
       "type": "array",
-      "description": "Job roles as Wellfound slugs or plain names, e.g. <code>software-engineer</code>, <code>product-manager</code>, <code>Data Analyst</code>. Each role is searched in every location below. Leave empty to list all jobs in the locations.",
+      "description": "Job roles as Wellfound slugs or plain names, e.g. <code>software-engineer</code>, <code>product-manager</code>, <code>Data Analyst</code>. Each role is searched in every location below. A Wellfound listing URL here is read as a start URL. Leave empty to list all jobs in the locations.",
       "editor": "stringList",
       "prefill": ["software-engineer"],
       "sectionCaption": "What to search"
@@ -14,14 +14,14 @@
     "locations": {
       "title": "Locations",
       "type": "array",
-      "description": "Locations as Wellfound slugs or plain names, e.g. <code>san-francisco</code>, <code>new-york</code>, <code>london</code>, or <code>remote</code> for remote jobs. Leave empty to search a role in all locations.",
+      "description": "Locations as Wellfound slugs or plain names, e.g. <code>san-francisco</code>, <code>new-york</code>, <code>london</code>, or <code>remote</code> for remote jobs (with no role: all remote jobs). Common names are mapped, e.g. <code>NYC</code> to <code>new-york</code>, <code>San Francisco, CA</code> to <code>san-francisco</code>, <code>USA</code> to <code>united-states</code>. Leave empty to search a role in all locations.",
       "editor": "stringList",
       "prefill": ["san-francisco"]
     },
     "startUrls": {
       "title": "Start URLs",
       "type": "array",
-      "description": "Optional Wellfound listing pages, e.g. <code>https://wellfound.com/role/l/software-engineer/san-francisco</code>, <code>https://wellfound.com/role/r/data-analyst</code> (remote), <code>https://wellfound.com/role/product-manager</code> or <code>https://wellfound.com/location/new-york</code>. A <code>?page=N</code> parameter sets the first page.",
+      "description": "Optional Wellfound listing pages, e.g. <code>https://wellfound.com/role/l/software-engineer/san-francisco</code>, <code>https://wellfound.com/role/r/data-analyst</code> (remote), <code>https://wellfound.com/role/product-manager</code>, <code>https://wellfound.com/location/new-york</code> or <code>https://wellfound.com/remote</code>. A <code>?page=N</code> parameter sets the first page.",
       "editor": "stringList"
     },
     "outputMode": {

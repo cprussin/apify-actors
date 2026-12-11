@@ -1,4 +1,4 @@
-import { BlockedError, type Page } from "./http.js";
+import { BlockedError, HttpError, type Page } from "./http.js";
 import {
   COMPANY_BADGES,
   COMPANY_STAGES,
@@ -136,7 +136,7 @@ export interface RunStats {
 }
 
 const errMsg = (e: unknown) =>
-  (e instanceof Error ? e.message : String(e)).slice(0, 300);
+  (e instanceof Error ? e.message : String(e)).slice(0, 600);
 
 export const describeSearch = (s: Search) =>
   [s.role, s.location].filter(Boolean).join(" @ ");
@@ -309,6 +309,32 @@ export function matchesFilters(
   return true;
 }
 
+/**
+ * Why a search has no listing page: Wellfound 404s unknown slugs or
+ * redirects to the broader page it has (an unknown location in
+ * /role/l/{role}/{location} redirects to /role/{role}).
+ */
+export function noListingMessage(s: Search, redirectedTo: string | null) {
+  let path = "";
+  try {
+    path = redirectedTo ? new URL(redirectedTo).pathname : "";
+  } catch {
+    // Not a URL; say nothing about it.
+  }
+  const role = `role "${s.role}"`;
+  const location = `location "${s.location}"`;
+  let what: string;
+  if (!s.role) what = location;
+  else if (!s.location || s.location === REMOTE) what = role;
+  else if (path === `/role/${s.role}`) what = location;
+  else if (path === `/location/${s.location}`) what = role;
+  else what = `${role} or ${location}`;
+  return (
+    `Wellfound has no listing page for ${what} (${redirectedTo ? `redirected to ${redirectedTo}` : "HTTP 404"}). ` +
+    "Use slugs from wellfound.com/role/... and /location/... URLs, e.g. roles software-engineer, product-manager, data-analyst, designer; locations san-francisco, new-york, london, united-states, remote."
+  );
+}
+
 /** Did Wellfound answer the search we asked for (unknown slugs redirect)? */
 function matches(s: Search, page: ReturnType<typeof parseListingPage>) {
   if (!page) return false;
@@ -344,7 +370,14 @@ export async function runJobs(
     const last = s.startPage + input.maxPages - 1;
     for (let p = s.startPage; p <= last; p++) {
       const url = listingUrl(s, p);
-      const res = await deps.get(url);
+      let res: Page;
+      try {
+        res = await deps.get(url);
+      } catch (e) {
+        if (p === s.startPage && e instanceof HttpError && e.status === 404)
+          throw new Error(noListingMessage(s, null), { cause: e });
+        throw e;
+      }
       stats.pages += 1;
       st.pages += 1;
       const page = parseListingPage(res.html);
@@ -352,10 +385,14 @@ export async function runJobs(
         if (isBlockPage(res.html)) throw new BlockedError(200, "", res.url);
         throw new Error(`Unexpected page (no job data) at ${res.url}`);
       }
-      if (!matches(s, page))
-        throw new Error(
-          `Wellfound has no listing page for ${describeSearch(s)} (redirected to ${res.url}). Check the role/location slug.`,
+      if (!matches(s, page)) throw new Error(noListingMessage(s, res.url));
+      // Past the last page, Wellfound redirects to page 1.
+      if (p > 1 && res.url !== url && page.page < p) {
+        log(
+          `${describeSearch(s)}: page ${p} is past the last page${page.pageCount ? ` (${page.pageCount})` : ""}.`,
         );
+        return;
+      }
       st.totalJobs ??= page.totalJobCount;
       const time = now();
       const scrapedAt = time.toISOString();

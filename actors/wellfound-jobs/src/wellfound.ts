@@ -25,16 +25,17 @@ export function slugify(s: string): string {
 
 /**
  * Listing page URL. Wellfound's public SEO pages:
- * /role/l/{role}/{location}, /role/r/{role} (remote), /role/{role} and
- * /location/{location}. Page 1 has no `page` parameter.
+ * /role/l/{role}/{location}, /role/r/{role} (remote), /role/{role},
+ * /location/{location} and /remote (all remote jobs). Page 1 has no `page`
+ * parameter.
  */
 export function listingUrl(s: Search, page = 1): string {
   let path: string;
   if (s.role && s.location === REMOTE) path = `/role/r/${s.role}`;
   else if (s.role && s.location) path = `/role/l/${s.role}/${s.location}`;
   else if (s.role) path = `/role/${s.role}`;
-  else if (s.location && s.location !== REMOTE)
-    path = `/location/${s.location}`;
+  else if (s.location === REMOTE) path = "/remote";
+  else if (s.location) path = `/location/${s.location}`;
   else throw new Error("A search needs a role, a location, or both.");
   return `${BASE_URL}${path}${page > 1 ? `?page=${page}` : ""}`;
 }
@@ -54,6 +55,7 @@ const URL_PATTERNS: [RegExp, (m: RegExpExecArray) => Search][] = [
     new RegExp(`^/location/${SLUG}/?$`),
     (m) => ({ role: null, location: m[1]! }),
   ],
+  [/^\/remote\/?$/, () => ({ role: null, location: REMOTE })],
 ];
 
 /** Parse a Wellfound listing URL into a search and its start page. */

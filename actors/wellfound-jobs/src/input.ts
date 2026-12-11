@@ -172,22 +172,112 @@ const companyList = (v: unknown): string[] => [
   ...new Set(list(v).map(normalizeCompany).filter(Boolean)),
 ];
 
-const REMOTE_ALIASES = new Set(["remote", "anywhere", "worldwide", "r"]);
+const REMOTE_ALIASES = new Set([
+  "remote",
+  "anywhere",
+  "worldwide",
+  "r",
+  "work-from-home",
+  "wfh",
+]);
 
-/** "Software Engineer", "software-engineer" or a /role/... URL -> slug. */
+/**
+ * Common names that are not Wellfound slugs (Wellfound redirects or 404s
+ * them), checked live against wellfound.com.
+ */
+const LOCATION_ALIASES: Record<string, string> = {
+  nyc: "new-york",
+  "new-york-city": "new-york",
+  "new-york-ny": "new-york",
+  sf: "san-francisco",
+  "san-francisco-ca": "san-francisco",
+  "bay-area": "san-francisco-bay-area",
+  "sf-bay-area": "san-francisco-bay-area",
+  us: "united-states",
+  usa: "united-states",
+  "u-s": "united-states",
+  "u-s-a": "united-states",
+  "united-states-of-america": "united-states",
+  uk: "united-kingdom",
+  "u-k": "united-kingdom",
+  "great-britain": "united-kingdom",
+  bengaluru: "bangalore",
+  la: "los-angeles",
+  dc: "washington-dc",
+  "washington-d-c": "washington-dc",
+  // Kept whole (not cut at the comma like "City, Region").
+  "washington-dc": "washington-dc",
+};
+
+const ROLE_ALIASES: Record<string, string> = {
+  "frontend-developer": "frontend-engineer",
+  "fullstack-engineer": "full-stack-engineer",
+  "fullstack-developer": "full-stack-developer",
+  "back-end-engineer": "backend-engineer",
+  "back-end-developer": "backend-developer",
+  "ml-engineer": "machine-learning-engineer",
+  swe: "software-engineer",
+};
+
+/** Does a role/location entry look like a URL (to read as a start URL)? */
+const isUrl = (v: string) => /^https?:\/\/|(^|\.)wellfound\.com\//i.test(v);
+
+/** "Software Engineer", "software-engineer" -> slug. */
 export function normalizeRole(v: string): string {
-  const fromUrl = parseListingUrl(v);
-  if (fromUrl?.search.role) return fromUrl.search.role;
   const slug = slugify(v);
   if (!slug) throw new InputError(`Role "${v}" is not a valid role.`);
-  return slug;
+  return ROLE_ALIASES[slug] ?? slug;
 }
 
-/** "San Francisco", "new-york", "Remote" -> slug ("remote" for remote). */
+/**
+ * "San Francisco", "new-york", "Remote" -> slug ("remote" for remote).
+ * "City, Region" is searched as the city ("San Francisco, CA" ->
+ * "san-francisco"), and regional remote ("Remote (US)") as remote.
+ */
 export function normalizeLocation(v: string): string {
   const slug = slugify(v);
   if (!slug) throw new InputError(`Location "${v}" is not a valid location.`);
-  return REMOTE_ALIASES.has(slug) ? REMOTE : slug;
+  const known = (x: string) =>
+    REMOTE_ALIASES.has(x) ? REMOTE : LOCATION_ALIASES[x];
+  const city = v.includes(",") ? slugify(v.split(",")[0]!) : "";
+  return (
+    known(slug) ??
+    (city ? (known(city) ?? city) : null) ??
+    (/^remote-|-remote$/.test(slug) ? REMOTE : slug)
+  );
+}
+
+/**
+ * Normalize each entry, skipping (with a warning) ones that cannot be used,
+ * and reading URLs as start URLs.
+ */
+function slugs(
+  v: unknown,
+  what: "Role" | "Location",
+  normalize: (v: string) => string,
+  urls: string[],
+  notes: string[],
+  skipped: string[],
+): string[] {
+  const out: string[] = [];
+  for (const x of list(v)) {
+    if (isUrl(x)) {
+      urls.push(x);
+      continue;
+    }
+    let slug: string;
+    try {
+      slug = normalize(x);
+    } catch (e) {
+      if (!(e instanceof InputError)) throw e;
+      skipped.push(e.message);
+      continue;
+    }
+    if (slug !== slugify(x))
+      notes.push(`${what} "${x}" is searched as "${slug}".`);
+    if (!out.includes(slug)) out.push(slug);
+  }
+  return out;
 }
 
 const key = (s: Search) => `${s.role ?? ""}|${s.location ?? ""}`;
@@ -210,8 +300,25 @@ export function normalizeInput(
     ? { ...DEFAULT_INPUT, roles: [], locations: [], ...given }
     : { ...DEFAULT_INPUT, ...given };
 
-  const roles = [...new Set(list(r.roles).map(normalizeRole))];
-  const locations = [...new Set(list(r.locations).map(normalizeLocation))];
+  // Unusable entries are skipped (with a warning) when other searches remain.
+  const notes: string[] = [];
+  const warnings: string[] = [];
+  const roles = slugs(
+    r.roles,
+    "Role",
+    normalizeRole,
+    startUrls,
+    notes,
+    warnings,
+  );
+  const locations = slugs(
+    r.locations,
+    "Location",
+    normalizeLocation,
+    startUrls,
+    notes,
+    warnings,
+  );
 
   const searches: SearchPlan[] = [];
   const seen = new Set<string>();
@@ -221,13 +328,11 @@ export function normalizeInput(
     searches.push(s);
   };
 
-  // Unsupported start URLs are skipped when other searches remain.
-  const warnings: string[] = [];
   for (const u of startUrls) {
     const parsed = parseListingUrl(u);
     if (!parsed)
       warnings.push(
-        `Start URL "${u}" is not a Wellfound job listing page. Use URLs like https://wellfound.com/role/l/software-engineer/san-francisco, /role/r/data-analyst (remote), /role/product-manager or /location/new-york.`,
+        `Start URL "${u}" is not a Wellfound job listing page. Use URLs like https://wellfound.com/role/l/software-engineer/san-francisco, /role/r/data-analyst (remote), /role/product-manager, /location/new-york or /remote.`,
       );
     else add({ ...parsed.search, startPage: parsed.page });
   }
@@ -238,13 +343,8 @@ export function normalizeInput(
       for (const location of locations) add({ role, location, startPage: 1 });
     }
   } else {
-    for (const location of locations) {
-      if (location === REMOTE)
-        throw new InputError(
-          'Remote search needs a role, e.g. roles: ["software-engineer"], locations: ["remote"].',
-        );
+    for (const location of locations)
       add({ role: null, location, startPage: 1 });
-    }
   }
 
   if (!searches.length)
@@ -292,6 +392,6 @@ export function normalizeInput(
       companyStages: choices(r.companyStages, "companyStages", COMPANY_STAGES),
       companyBadges: choices(r.companyBadges, "companyBadges", COMPANY_BADGES),
     },
-    warnings: warnings.map((w) => `${w} Skipped.`),
+    warnings: [...notes, ...warnings.map((w) => `${w} Skipped.`)],
   };
 }

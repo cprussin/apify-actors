@@ -150,13 +150,13 @@ Schedule it daily: after the first run you get (and pay for) only jobs not retur
 | `onlyNew`            | Monitoring: only jobs not returned by an earlier run with the same searches | `true`                                          |
 | `proxyConfiguration` | Apify Proxy (off by default; Cloudflare blocks datacenter proxy IPs)        | `{ "useApifyProxy": false }`                    |
 
-- **Roles only**: all locations (`/role/software-engineer`). **Locations only**: all roles (`/location/new-york`). Remote needs a role.
-- Slugs are what you see in Wellfound URLs. Plain names work too: `"Data Analyst"` becomes `data-analyst`, `"New York"` becomes `new-york`.
+- **Roles only**: all locations (`/role/software-engineer`). **Locations only**: all roles (`/location/new-york`), or all remote jobs for `remote` (`/remote`).
+- Slugs are what you see in Wellfound URLs. Plain names work too: `"Data Analyst"` becomes `data-analyst`, `"New York"` becomes `new-york`. Common names Wellfound has no page for are mapped and logged: `"NYC"` and `"New York City"` become `new-york`, `"San Francisco, CA"` becomes `san-francisco` (the part before the comma), `"USA"` becomes `united-states`, `"Remote (US)"` becomes `remote`, `"Frontend Developer"` becomes `frontend-engineer`. A Wellfound URL in `roles` or `locations` is read as a start URL.
 - **Filters** are all off by default and combine with AND (`keywords` match if any one keyword is found; `excludeKeywords` drop a job if any one is found, even when it also matches `keywords`). They run before a job is saved, so filtered-out jobs are never charged, and `maxJobs` counts only matching jobs: the actor keeps paging until it has `maxJobs` matches or reaches `maxPages`. Raise `maxPages` for narrow filters.
 - `minSalary` compares `salaryMax` (or `salaryMin` when only a minimum is listed) in the job's own `salaryCurrency`, so pair it with a location of one currency. Jobs that show no salary are dropped; `postedWithinDays` likewise drops jobs with no posted date. `keywords` and `excludeKeywords` search the description even when `includeDescription` is off.
 - `companies` and `excludeCompanies` match a company's exact name (`companyName`) or Wellfound slug (`companySlug`, as in `wellfound.com/company/<slug>`), ignoring case; a name is also tried as a slug, so `"Virta Health"` matches `virta-health`. Use them to watch target companies or to hide your current employer. `companies` filters the jobs on the listing pages you search (it does not fetch company pages), so pick roles and locations where those companies hire.
 - `companyStages` matches Wellfound's stage badge (`companyStage`); companies without one are dropped. `companyBadges` keeps a job if its company has any of the chosen badges (`companyBadges`): `yc` (YC Funded), `top-investors`, `recently-funded`, `growing-fast`, `valuation-1b` (Valuation $1B+), `valuation-500m` (Valuation $500M+ or $1B+), `b2b`, `b2c`. These are the badges Wellfound shows on its listing pages, not funding-round data.
-- Supported start URLs: `/role/l/{role}/{location}`, `/role/r/{role}` (remote), `/role/{role}` and `/location/{location}`. `?page=N` sets the first page. Other URLs (e.g. company pages) are skipped with a warning when other searches remain.
+- Supported start URLs: `/role/l/{role}/{location}`, `/role/r/{role}` (remote), `/role/{role}`, `/location/{location}` and `/remote`. `?page=N` sets the first page. Other URLs (e.g. company pages) are skipped with a warning when other searches remain.
 
 ## What data do you get for each Wellfound job?
 
@@ -291,7 +291,7 @@ Turn on `onlyNew` and run the actor on an [Apify schedule](https://docs.apify.co
 
 **Why are some jobs outside my role or city?** Wellfound's listing pages group jobs by company and include related roles and multi-location jobs. Filter on `role` or `locations` if you need exact matches.
 
-**Why does a search fail with "no listing page"?** Wellfound redirects unknown role or location slugs to another page. The actor detects this instead of returning unrelated jobs. Check the slug on wellfound.com.
+**Why does a search fail with "no listing page"?** Wellfound redirects unknown role or location slugs to another page (or answers 404). The actor detects this instead of returning unrelated jobs, and the message says whether the role or the location is unknown. Check the slug on wellfound.com. Other searches in the same run still return their jobs; the run fails only when every search has an unknown slug.
 
 **Do I need a proxy?** No. The proxy is off by default because Wellfound's Cloudflare often blocks Apify datacenter proxy IPs. If you turn it on and the proxy is blocked or unreachable, the actor switches to a direct connection for the rest of the run (and, if that is blocked too, tries one new proxy session).
 

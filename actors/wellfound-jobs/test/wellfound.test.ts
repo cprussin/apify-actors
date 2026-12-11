@@ -54,7 +54,10 @@ describe("URLs", () => {
     expect(listingUrl({ role: null, location: "new-york" }, 2)).toBe(
       "https://wellfound.com/location/new-york?page=2",
     );
-    expect(() => listingUrl({ role: null, location: "remote" })).toThrow();
+    expect(listingUrl({ role: null, location: "remote" }, 2)).toBe(
+      "https://wellfound.com/remote?page=2",
+    );
+    expect(() => listingUrl({ role: null, location: null })).toThrow();
   });
 
   it("parses listing URLs", () => {
@@ -77,6 +80,10 @@ describe("URLs", () => {
     expect(parseListingUrl("https://wellfound.com/location/london")).toEqual({
       search: { role: null, location: "london" },
       page: 1,
+    });
+    expect(parseListingUrl("https://wellfound.com/remote?page=3")).toEqual({
+      search: { role: null, location: "remote" },
+      page: 3,
     });
     expect(parseListingUrl("https://wellfound.com/jobs/123-x")).toBeNull();
     expect(parseListingUrl("https://example.com/role/x")).toBeNull();
@@ -413,8 +420,73 @@ describe("input", () => {
     ]);
   });
 
+  it("searches all remote jobs for a remote location without a role", () => {
+    expect(normalizeInput({ locations: ["Remote"] }).searches).toEqual([
+      { role: null, location: "remote", startPage: 1 },
+    ]);
+  });
+
+  it("maps common names to Wellfound slugs", () => {
+    const input = normalizeInput({
+      roles: ["Frontend Developer", "data-analyst"],
+      locations: [
+        "NYC",
+        "New York City",
+        "San Francisco, CA",
+        "Washington, DC",
+        "London, UK",
+        "Remote (US)",
+        "USA",
+      ],
+    });
+    expect(input.searches.filter((s) => s.role === "data-analyst")).toEqual(
+      [
+        "new-york",
+        "san-francisco",
+        "washington-dc",
+        "london",
+        "remote",
+        "united-states",
+      ].map((location) => ({ role: "data-analyst", location, startPage: 1 })),
+    );
+    expect(input.searches[0]!.role).toBe("frontend-engineer");
+    expect(input.warnings).toContain(
+      'Location "San Francisco, CA" is searched as "san-francisco".',
+    );
+    expect(input.warnings).toContain(
+      'Role "Frontend Developer" is searched as "frontend-engineer".',
+    );
+  });
+
+  it("reads URLs given as roles or locations as start URLs", () => {
+    const input = normalizeInput({
+      roles: ["https://wellfound.com/role/l/designer/london"],
+      locations: ["wellfound.com/remote"],
+    });
+    expect(input.searches).toEqual([
+      { role: "designer", location: "london", startPage: 1 },
+      { role: null, location: "remote", startPage: 1 },
+    ]);
+  });
+
+  it("skips unusable roles and locations when other searches remain", () => {
+    const input = normalizeInput({
+      roles: ["designer", "???"],
+      locations: ["東京", "austin"],
+    });
+    expect(input.searches).toEqual([
+      { role: "designer", location: "austin", startPage: 1 },
+    ]);
+    expect(input.warnings).toEqual([
+      'Role "???" is not a valid role. Skipped.',
+      'Location "東京" is not a valid location. Skipped.',
+    ]);
+    expect(() => normalizeInput({ locations: ["東京"] })).toThrow(
+      'Location "東京" is not a valid location.',
+    );
+  });
+
   it("rejects bad input", () => {
-    expect(() => normalizeInput({ locations: ["remote"] })).toThrow(InputError);
     expect(() =>
       normalizeInput({ startUrls: ["https://wellfound.com/jobs/1"] }),
     ).toThrow(InputError);
@@ -706,12 +778,83 @@ describe("run", () => {
       html: fixture(NY),
     });
     await expect(
-      runJobs(normalizeInput({ roles: ["nope"], locations: ["x"] }), {
-        get: redirect,
+      runJobs(
+        normalizeInput({ roles: ["nope"], locations: ["san-francisco"] }),
+        {
+          get: redirect,
+          emit: async () => true,
+          log: (m) => logs.push(m),
+        },
+      ),
+    ).rejects.toThrow(
+      /All searches failed: Wellfound has no listing page for role "nope" \(redirected to .*location\/san-francisco\)/,
+    );
+  });
+
+  it("names the unknown slug in the error", async () => {
+    const redirect = async (_url: string) => ({
+      url: "https://wellfound.com/role/software-engineer",
+      html: fixture(NY),
+    });
+    await expect(
+      runJobs(
+        normalizeInput({
+          roles: ["software-engineer"],
+          locations: ["atlantis"],
+        }),
+        { get: redirect, emit: async () => true },
+      ),
+    ).rejects.toThrow(/no listing page for location "atlantis"/);
+    await expect(
+      runJobs(normalizeInput({ roles: ["sales-ninja"] }), {
+        get,
         emit: async () => true,
-        log: (m) => logs.push(m),
       }),
-    ).rejects.toThrow(/All searches failed: .*no listing page for nope @ x/);
+    ).rejects.toThrow(
+      /no listing page for role "sales-ninja" \(HTTP 404\)\. Use slugs/,
+    );
+  });
+
+  it("stops at a start page past the last page (redirected to page 1)", async () => {
+    const out: JobResult[] = [];
+    const logs: string[] = [];
+    const stats = await runJobs(
+      normalizeInput({
+        startUrls: [
+          "https://wellfound.com/role/l/software-engineer/san-francisco?page=99",
+        ],
+      }),
+      {
+        get: async () => ({
+          url: "https://wellfound.com/role/l/software-engineer/san-francisco",
+          html: fixture(SF),
+        }),
+        emit: async (r) => (out.push(r), true),
+        log: (m) => logs.push(m),
+      },
+    );
+    expect(out).toEqual([]);
+    expect(stats.searches[0]!.status).toBe("empty");
+    expect(logs[0]).toMatch(/page 99 is past the last page \(15\)/);
+  });
+
+  it("scrapes all remote jobs (/remote)", async () => {
+    const html = fixture(REMOTE).replace(
+      '\\"remote\\":true,\\"role\\":\\"data-analyst\\"',
+      '\\"remote\\":true',
+    );
+    const urls: string[] = [];
+    const out: JobResult[] = [];
+    await runJobs(normalizeInput({ locations: ["remote"], maxPages: 1 }), {
+      get: async (url) => (urls.push(url), { url, html }),
+      emit: async (r) => (out.push(r), true),
+    });
+    expect(urls).toEqual(["https://wellfound.com/remote"]);
+    expect(out.length).toBe(20);
+    expect(out[0]).toMatchObject({
+      searchRole: null,
+      searchLocation: "remote",
+    });
   });
 
   it("ends a run that was only blocked without failing it", async () => {
