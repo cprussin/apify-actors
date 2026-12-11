@@ -1,0 +1,273 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "venueId": {
+        "type": ["string", "null"],
+        "title": "Venue ID",
+        "description": "Fresha location ID.",
+        "example": "998"
+      },
+      "name": {
+        "type": ["string", "null"],
+        "title": "Venue",
+        "description": "Venue name.",
+        "example": "The Floating Spa"
+      },
+      "url": {
+        "type": "string",
+        "title": "Fresha page",
+        "description": "Fresha venue page (booking page).",
+        "example": "https://www.fresha.com/a/the-floating-spa-birmingham-23-24-hall-street-sn4l8c7f"
+      },
+      "businessTypes": {
+        "type": "array",
+        "title": "Type",
+        "description": "schema.org business types (HairSalon, BeautySalon, NailSalon, DaySpa, MedicalClinic, ...).",
+        "example": ["DaySpa"]
+      },
+      "description": {
+        "type": ["string", "null"],
+        "title": "Description",
+        "description": "Venue description.",
+        "example": "From the moment you arrive, The Floating Spa creates a sense of serenity..."
+      },
+      "phone": {
+        "type": ["string", "null"],
+        "title": "Phone",
+        "description": "Business phone number as published by the venue.",
+        "example": "+44 121 448 7977"
+      },
+      "address": {
+        "type": ["string", "null"],
+        "title": "Street",
+        "description": "Street address.",
+        "example": "23-24 Hall Street"
+      },
+      "city": {
+        "type": ["string", "null"],
+        "title": "City",
+        "description": "City / locality.",
+        "example": "Birmingham"
+      },
+      "region": {
+        "type": ["string", "null"],
+        "title": "Region",
+        "description": "Region / state.",
+        "example": "England"
+      },
+      "postalCode": {
+        "type": ["string", "null"],
+        "title": "Postal code",
+        "description": "Postal code.",
+        "example": "B18 6BS"
+      },
+      "country": {
+        "type": ["string", "null"],
+        "title": "Country",
+        "description": "ISO country code.",
+        "example": "GB"
+      },
+      "latitude": {
+        "type": ["number", "null"],
+        "title": "Latitude",
+        "description": "Latitude.",
+        "example": 52.4877
+      },
+      "longitude": {
+        "type": ["number", "null"],
+        "title": "Longitude",
+        "description": "Longitude.",
+        "example": -1.9086
+      },
+      "rating": {
+        "type": ["number", "null"],
+        "title": "Rating",
+        "description": "Average rating, 1-5.",
+        "example": 5
+      },
+      "reviewCount": {
+        "type": ["number", "null"],
+        "title": "Reviews",
+        "description": "Number of reviews.",
+        "example": 637
+      },
+      "priceRange": {
+        "type": ["string", "null"],
+        "title": "Price range",
+        "description": "Price range as published.",
+        "example": "GBP 75-400"
+      },
+      "currency": {
+        "type": ["string", "null"],
+        "title": "Currency",
+        "description": "Currency of prices.",
+        "example": "GBP"
+      },
+      "openingHours": {
+        "type": "array",
+        "title": "Opening hours",
+        "description": "Opening hours per weekday: day, open, close (closed days are omitted).",
+        "example": [
+          {
+            "day": "Monday",
+            "open": "10:00",
+            "close": "19:00"
+          }
+        ]
+      },
+      "services": {
+        "type": "array",
+        "title": "Services",
+        "description": "Services: name, category, price, priceFrom, priceTo, currency, durationMinutes, description.",
+        "example": [
+          {
+            "name": "Float 1 hour - Room 1",
+            "category": "Float",
+            "price": 75,
+            "priceFrom": null,
+            "priceTo": null,
+            "currency": "GBP",
+            "durationMinutes": 60,
+            "description": "Full induction will be provided for your first visit"
+          }
+        ]
+      },
+      "serviceCount": {
+        "type": "number",
+        "title": "Service count",
+        "description": "Number of services.",
+        "example": 5
+      },
+      "website": {
+        "type": ["string", "null"],
+        "title": "Website",
+        "description": "Venue website.",
+        "example": "http://www.thefloatingspa.com/"
+      },
+      "instagramUrl": {
+        "type": ["string", "null"],
+        "title": "Instagram",
+        "description": "Instagram profile.",
+        "example": "https://www.instagram.com/thefloatingspa/"
+      },
+      "facebookUrl": {
+        "type": ["string", "null"],
+        "title": "Facebook",
+        "description": "Facebook page.",
+        "example": "https://www.facebook.com/thefloatingspa/"
+      },
+      "otherLinks": {
+        "type": "array",
+        "title": "Other links",
+        "description": "Other profiles listed by the venue (TikTok, X, ...).",
+        "example": []
+      },
+      "imageUrl": {
+        "type": ["string", "null"],
+        "title": "Image",
+        "description": "First venue photo.",
+        "example": "https://images.fresha.com/locations/location-profile-images/901/112004/623776c2-27ad-4015-81ba-15439ad3138f.jpg?class=venue-gallery-small"
+      },
+      "amenities": {
+        "type": "array",
+        "title": "Amenities",
+        "description": "Amenities and features (e.g. Instant confirmation, Parking).",
+        "example": ["Instant confirmation"]
+      },
+      "neighborhoods": {
+        "type": "array",
+        "title": "Areas served",
+        "description": "Neighbourhoods the venue serves.",
+        "example": ["Jewellery Quarter", "Hockley"]
+      },
+      "isBookable": {
+        "type": ["boolean", "null"],
+        "title": "Bookable",
+        "description": "Can be booked online on Fresha.",
+        "example": true
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped at",
+        "description": "When the venue was scraped (ISO 8601).",
+        "example": "2026-10-29T15:30:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Venues",
+      "transformation": {
+        "fields": [
+          "imageUrl",
+          "name",
+          "businessTypes",
+          "address",
+          "city",
+          "postalCode",
+          "phone",
+          "rating",
+          "reviewCount",
+          "serviceCount",
+          "priceRange",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "imageUrl": {
+            "label": "Image",
+            "format": "image"
+          },
+          "name": {
+            "label": "Venue",
+            "format": "text"
+          },
+          "businessTypes": {
+            "label": "Type",
+            "format": "array"
+          },
+          "address": {
+            "label": "Street",
+            "format": "text"
+          },
+          "city": {
+            "label": "City",
+            "format": "text"
+          },
+          "postalCode": {
+            "label": "Postal code",
+            "format": "text"
+          },
+          "phone": {
+            "label": "Phone",
+            "format": "text"
+          },
+          "rating": {
+            "label": "Rating",
+            "format": "number"
+          },
+          "reviewCount": {
+            "label": "Reviews",
+            "format": "number"
+          },
+          "serviceCount": {
+            "label": "Service count",
+            "format": "number"
+          },
+          "priceRange": {
+            "label": "Price range",
+            "format": "text"
+          },
+          "url": {
+            "label": "Fresha page",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

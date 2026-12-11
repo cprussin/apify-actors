@@ -1,0 +1,196 @@
+{
+  "took": 38,
+  "timed_out": false,
+  "_shards": {
+    "total": 50,
+    "successful": 50,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 6,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": [
+      {
+        "_index": "edgar_file",
+        "_id": "0002105965-26-000040:wccb-20261027.htm",
+        "_score": null,
+        "_source": {
+          "ciks": ["0002105965"],
+          "period_ending": "2026-10-27",
+          "file_num": ["001-43470"],
+          "display_names": [
+            "West Coast Community Bancorp  (WCCB)  (CIK 0002105965)"
+          ],
+          "xsl": null,
+          "sequence": 1,
+          "root_forms": ["8-K"],
+          "file_date": "2026-10-27",
+          "biz_states": ["CA"],
+          "sics": ["6022"],
+          "form": "8-K",
+          "adsh": "0002105965-26-000040",
+          "film_num": ["261490419"],
+          "biz_locations": ["Santa Cruz, CA"],
+          "file_type": "8-K",
+          "ma_i_individual": null,
+          "file_description": "8-K",
+          "inc_states": ["CA"],
+          "items": ["2.02", "7.01", "9.01"]
+        },
+        "sort": [1793059200000, "0002105965-26-000040:wccb-20261027.htm"]
+      },
+      {
+        "_index": "edgar_file",
+        "_id": "0002065337-26-000050:cpep-20261023.htm",
+        "_score": null,
+        "_source": {
+          "ciks": ["0002065337"],
+          "period_ending": "2026-10-23",
+          "file_num": ["000-56746"],
+          "display_names": [
+            "Carlyle Private Equity Partners Fund, L.P.  (CIK 0002065337)"
+          ],
+          "xsl": null,
+          "sequence": 1,
+          "root_forms": ["8-K"],
+          "file_date": "2026-10-27",
+          "biz_states": ["DC"],
+          "sics": ["6282"],
+          "form": "8-K",
+          "adsh": "0002065337-26-000050",
+          "film_num": ["261490822"],
+          "biz_locations": ["Washington, DC"],
+          "file_type": "8-K",
+          "ma_i_individual": null,
+          "file_description": "8-K",
+          "inc_states": ["DE"],
+          "items": ["3.02", "8.01"]
+        },
+        "sort": [1793059200000, "0002065337-26-000050:cpep-20261023.htm"]
+      },
+      {
+        "_index": "edgar_file",
+        "_id": "0002019804-26-000030:tmb-20261021x8k.htm",
+        "_score": null,
+        "_source": {
+          "ciks": ["0002019804"],
+          "period_ending": "2026-10-21",
+          "file_num": ["001-42252"],
+          "display_names": [
+            "Terrestrial Energy Inc. /DE/  (IMSR, IMSRW)  (CIK 0002019804)"
+          ],
+          "xsl": null,
+          "sequence": 1,
+          "root_forms": ["8-K"],
+          "file_date": "2026-10-27",
+          "biz_states": ["NC"],
+          "sics": ["3443"],
+          "form": "8-K",
+          "adsh": "0002019804-26-000030",
+          "film_num": ["261487353"],
+          "biz_locations": ["Charlotte, NC"],
+          "file_type": "8-K",
+          "ma_i_individual": null,
+          "file_description": "8-K",
+          "inc_states": ["DE"],
+          "items": ["8.01"]
+        },
+        "sort": [1793059200000, "0002019804-26-000030:tmb-20261021x8k.htm"]
+      },
+      {
+        "_index": "edgar_file",
+        "_id": "0001999371-26-023653:wneb-8k_102726.htm",
+        "_score": null,
+        "_source": {
+          "ciks": ["0001157647"],
+          "period_ending": "2026-10-27",
+          "file_num": ["001-16767"],
+          "display_names": [
+            "Western New England Bancorp, Inc.  (WNEB)  (CIK 0001157647)"
+          ],
+          "xsl": null,
+          "sequence": 1,
+          "root_forms": ["8-K"],
+          "file_date": "2026-10-27",
+          "biz_states": ["MA"],
+          "sics": ["6035"],
+          "form": "8-K",
+          "adsh": "0001999371-26-023653",
+          "film_num": ["261490902"],
+          "biz_locations": ["Westfield, MA"],
+          "file_type": "8-K",
+          "ma_i_individual": null,
+          "file_description": "CURRENT REPORT",
+          "inc_states": ["MA"],
+          "items": ["2.02", "7.01", "8.01", "9.01"]
+        },
+        "sort": [1793059200000, "0001999371-26-023653:wneb-8k_102726.htm"]
+      },
+      {
+        "_index": "edgar_file",
+        "_id": "0001952670-26-000020:skyi-20261021_8k.htm",
+        "_score": null,
+        "_source": {
+          "ciks": ["0001952670"],
+          "period_ending": "2026-10-21",
+          "file_num": ["333-286926"],
+          "display_names": [
+            "TV Channels Network Inc.  (TVCN)  (CIK 0001952670)"
+          ],
+          "xsl": null,
+          "sequence": 1,
+          "root_forms": ["8-K"],
+          "file_date": "2026-10-27",
+          "biz_states": ["NV"],
+          "sics": ["4899"],
+          "form": "8-K",
+          "adsh": "0001952670-26-000020",
+          "film_num": ["261490014"],
+          "biz_locations": ["Las Vegas, NV"],
+          "file_type": "8-K",
+          "ma_i_individual": null,
+          "file_description": "CURRENT REPORT",
+          "inc_states": ["NV"],
+          "items": ["5.02", "9.01"]
+        },
+        "sort": [1793059200000, "0001952670-26-000020:skyi-20261021_8k.htm"]
+      },
+      {
+        "_index": "edgar_file",
+        "_id": "0001213900-26-112970:ea0309760-8ka1425_bold.htm",
+        "_score": null,
+        "_source": {
+          "ciks": ["0001852207"],
+          "period_ending": "2026-10-20",
+          "file_num": ["001-42385"],
+          "display_names": [
+            "Bold Eagle Acquisition Corp.  (BEAG, BEAGR, BEAGU)  (CIK 0001852207)"
+          ],
+          "xsl": null,
+          "sequence": 1,
+          "root_forms": ["8-K"],
+          "file_date": "2026-10-27",
+          "biz_states": ["NY"],
+          "sics": ["7372"],
+          "form": "8-K/A",
+          "adsh": "0001213900-26-112970",
+          "film_num": ["261491478"],
+          "biz_locations": ["New York, NY"],
+          "file_type": "8-K/A",
+          "ma_i_individual": null,
+          "file_description": "AMENDMENT NO. 1 TO FORM 8-K",
+          "inc_states": ["E9"],
+          "items": ["8.01"]
+        },
+        "sort": [
+          1793059200000,
+          "0001213900-26-112970:ea0309760-8ka1425_bold.htm"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "glovo-stores-menus",
+  "title": "Glovo Scraper: Restaurants, Stores & Menus with Prices",
+  "description": "Scrape Glovo stores and restaurants by city and category (Spain, Italy, Portugal, Poland, Romania, Africa ...): rating, votes, delivery fee, ETA, promotions, plus full menus with prices, descriptions and images. No login. $3 per 1,000 stores + $0.50 per 1,000 menu items.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "defaultMemoryMbytes": 512,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

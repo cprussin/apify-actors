@@ -1,0 +1,112 @@
+{
+  "took": 179,
+  "timed_out": false,
+  "_shards": {
+    "total": 50,
+    "successful": 50,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 3,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": [
+      {
+        "_index": "edgar_file",
+        "_id": "0002159752-26-000007:primary_doc.xml",
+        "_score": null,
+        "_source": {
+          "ciks": ["0002159752", "0001548309"],
+          "period_ending": "2026-10-26",
+          "file_num": ["001-35641"],
+          "display_names": [
+            "Smith James (Edmond) SR  (CIK 0002159752)",
+            "Sears Hometown Stores, Inc.  (CIK 0001548309)"
+          ],
+          "xsl": "xslF345X06",
+          "schema_version": "X0609",
+          "sequence": 1,
+          "root_forms": ["4"],
+          "file_date": "2026-10-27",
+          "biz_states": ["IL"],
+          "sics": ["5311"],
+          "form": "4/A",
+          "adsh": "0002159752-26-000007",
+          "film_num": ["261491985"],
+          "biz_locations": ["", "Hoffman Estates, IL"],
+          "file_type": "4/A",
+          "ma_i_individual": null,
+          "file_description": "PRIMARY DOCUMENT",
+          "inc_states": ["", "DE"],
+          "items": []
+        },
+        "sort": [1793059200000, "0002159752-26-000007:primary_doc.xml"]
+      },
+      {
+        "_index": "edgar_file",
+        "_id": "0002159752-26-000006:primary_doc.xml",
+        "_score": null,
+        "_source": {
+          "ciks": ["0002159752", "0001548309"],
+          "period_ending": "2026-10-26",
+          "file_num": ["001-35641"],
+          "display_names": [
+            "Smith James (Edmond) SR  (CIK 0002159752)",
+            "Sears Hometown Stores, Inc.  (CIK 0001548309)"
+          ],
+          "xsl": "xslF345X06",
+          "schema_version": "X0609",
+          "sequence": 1,
+          "root_forms": ["4"],
+          "file_date": "2026-10-27",
+          "biz_states": ["IL"],
+          "sics": ["5311"],
+          "form": "4",
+          "adsh": "0002159752-26-000006",
+          "film_num": ["261491924"],
+          "biz_locations": ["", "Hoffman Estates, IL"],
+          "file_type": "4",
+          "ma_i_individual": null,
+          "file_description": "PRIMARY DOCUMENT",
+          "inc_states": ["", "DE"],
+          "items": []
+        },
+        "sort": [1793059200000, "0002159752-26-000006:primary_doc.xml"]
+      },
+      {
+        "_index": "edgar_file",
+        "_id": "0002148390-26-000013:wk-form4_1793131341.xml",
+        "_score": null,
+        "_source": {
+          "ciks": ["0002148390", "0001576427"],
+          "period_ending": "2026-10-26",
+          "file_num": ["001-36153"],
+          "display_names": [
+            "McGogney Connor  (CIK 0002148390)",
+            "Criteo S.A.  (CIK 0001576427)"
+          ],
+          "xsl": "xslF345X06",
+          "schema_version": "X0609",
+          "sequence": 1,
+          "root_forms": ["4"],
+          "file_date": "2026-10-27",
+          "biz_states": [],
+          "sics": ["7311"],
+          "form": "4",
+          "adsh": "0002148390-26-000013",
+          "film_num": ["261490342"],
+          "biz_locations": ["", "Luxembourg"],
+          "file_type": "4",
+          "ma_i_individual": null,
+          "file_description": "FORM 4",
+          "inc_states": ["", "N4"],
+          "items": []
+        },
+        "sort": [1793059200000, "0002148390-26-000013:wk-form4_1793131341.xml"]
+      }
+    ]
+  }
+}

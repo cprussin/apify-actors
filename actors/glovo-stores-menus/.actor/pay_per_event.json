@@ -1,0 +1,18 @@
+{
+  "store": {
+    "eventTitle": "Store",
+    "eventDescription": "One Glovo store or restaurant written to the dataset.",
+    "eventPriceUsd": 0.003,
+    "isPrimaryEvent": true
+  },
+  "menu-item": {
+    "eventTitle": "Menu item",
+    "eventDescription": "One menu item (product with price) in a store's menu. Only with Include menus on.",
+    "eventPriceUsd": 0.0005
+  },
+  "apify-actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Synthetic start event (covers the first 5 s of compute).",
+    "eventPriceUsd": 5e-5
+  }
+}

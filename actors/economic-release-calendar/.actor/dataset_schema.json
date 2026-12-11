@@ -1,0 +1,188 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "title": "Row type",
+        "description": "release (calendar mode) or change (changes mode).",
+        "example": "release"
+      },
+      "eventId": {
+        "type": "string",
+        "title": "Event ID",
+        "description": "Stable release identity (country:indicator:reference period), independent of the date, so a moved release keeps its ID.",
+        "example": "us:cpi:2026-10"
+      },
+      "country": {
+        "type": "string",
+        "title": "Country",
+        "description": "ISO 3166-1 alpha-2 (US, GB, CA, AU), or the Eurostat aggregates EA (euro area, euro indicators) and EU (other Eurostat releases).",
+        "example": "US"
+      },
+      "agency": {
+        "type": "string",
+        "title": "Agency",
+        "description": "BLS, CENSUS, BEA, FED, ONS, STATCAN, ABS or EUROSTAT.",
+        "example": "BLS"
+      },
+      "agencyName": {
+        "type": "string",
+        "title": "Agency name",
+        "description": "Full agency name.",
+        "example": "Bureau of Labor Statistics"
+      },
+      "releaseName": {
+        "type": "string",
+        "title": "Release",
+        "description": "Release name as published by the source.",
+        "example": "Consumer Price Index"
+      },
+      "indicator": {
+        "type": ["string", "null"],
+        "title": "Indicator",
+        "description": "Normalized indicator key (cpi, employment-situation, gdp, retail-sales, fomc-decision...); null for other releases.",
+        "example": "cpi"
+      },
+      "referencePeriod": {
+        "type": ["string", "null"],
+        "title": "Reference period",
+        "description": "Period the data covers: 2026-10 (month), 2026-Q3 (quarter), 2026-H1, 2025 (year), or the published text when it has another form.",
+        "example": "2026-10"
+      },
+      "scheduledDate": {
+        "type": "string",
+        "title": "Date",
+        "description": "Local release date (YYYY-MM-DD) in the agency's timezone.",
+        "example": "2026-11-10"
+      },
+      "scheduledTime": {
+        "type": ["string", "null"],
+        "title": "Time",
+        "description": "Local release time (HH:MM, 24h), or null when the source gives none.",
+        "example": "08:30"
+      },
+      "timezone": {
+        "type": "string",
+        "title": "Timezone",
+        "description": "IANA timezone of the release time.",
+        "example": "America/New_York"
+      },
+      "scheduledAt": {
+        "type": "string",
+        "title": "Scheduled at",
+        "description": "ISO 8601 with the local UTC offset (the date alone when there is no time).",
+        "example": "2026-11-10T08:30:00-05:00"
+      },
+      "scheduledAtUtc": {
+        "type": ["string", "null"],
+        "title": "Scheduled at (UTC)",
+        "description": "ISO 8601 UTC instant, or null when there is no time.",
+        "example": "2026-11-10T13:30:00.000Z"
+      },
+      "timeSource": {
+        "type": ["string", "null"],
+        "title": "Time source",
+        "description": "published (time printed by the source), omb-default (OMB schedule date with the 8:30 a.m. ET PFEI default, all BLS rows) or agency-standard (the agency's standard time: FOMC 2:00 p.m. ET, StatCan 8:30 a.m. ET, Eurostat 11:00 Luxembourg time...).",
+        "example": "omb-default"
+      },
+      "status": {
+        "type": "string",
+        "title": "Status",
+        "description": "confirmed, provisional, postponed or cancelled (ONS gives all four; other sources list confirmed dates).",
+        "example": "confirmed"
+      },
+      "source": {
+        "type": "string",
+        "title": "Source",
+        "description": "omb, census, bea, fomc, ons, statcan, abs or eurostat.",
+        "example": "omb"
+      },
+      "sourceUrl": {
+        "type": "string",
+        "title": "Source URL",
+        "description": "Official page, API record or PDF the row was read from.",
+        "example": "https://www.whitehouse.gov/wp-content/uploads/2025/09/pfei_schedule_release_dates_cy2026.pdf"
+      },
+      "sourceName": {
+        "type": ["string", "null"],
+        "title": "Attribution",
+        "description": "Attribution required by the source's reuse terms: \"Source: Eurostat\" on Eurostat rows. Absent on other rows.",
+        "example": "Source: Eurostat"
+      },
+      "sourceRecordId": {
+        "type": ["string", "null"],
+        "title": "Source record ID",
+        "description": "The source's own record ID (Eurostat release-calendar recordid). Absent on other rows.",
+        "example": "22494589"
+      },
+      "datasetCodes": {
+        "type": ["array", "null"],
+        "title": "Dataset codes",
+        "description": "Eurostat datasets the release updates (e.g. prc_hicp_manr). Absent on other rows.",
+        "example": ["prc_hicp_fp", "prc_hicp_manr"]
+      },
+      "fetchedAt": {
+        "type": "string",
+        "title": "Fetched at",
+        "description": "When the source was read (ISO 8601 UTC).",
+        "example": "2026-11-06T13:13:26.040Z"
+      },
+      "changeType": {
+        "type": ["string", "null"],
+        "title": "Change",
+        "description": "Changes mode: added, removed, rescheduled or status-changed. Absent on release rows.",
+        "example": "rescheduled"
+      },
+      "previousScheduledAt": {
+        "type": ["string", "null"],
+        "title": "Previous time",
+        "description": "Changes mode: scheduledAt in the previous run (null for added releases).",
+        "example": "2026-11-12T08:30:00-05:00"
+      },
+      "previousStatus": {
+        "type": ["string", "null"],
+        "title": "Previous status",
+        "description": "Changes mode: status in the previous run (null for added releases).",
+        "example": "confirmed"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Releases",
+      "transformation": {
+        "fields": [
+          "scheduledAt",
+          "country",
+          "agency",
+          "releaseName",
+          "indicator",
+          "referencePeriod",
+          "timeSource",
+          "status",
+          "changeType",
+          "previousScheduledAt",
+          "sourceUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "scheduledAt": { "label": "Scheduled", "format": "text" },
+          "country": { "label": "Country", "format": "text" },
+          "agency": { "label": "Agency", "format": "text" },
+          "releaseName": { "label": "Release", "format": "text" },
+          "indicator": { "label": "Indicator", "format": "text" },
+          "referencePeriod": { "label": "Period", "format": "text" },
+          "timeSource": { "label": "Time source", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "changeType": { "label": "Change", "format": "text" },
+          "previousScheduledAt": { "label": "Was", "format": "text" },
+          "sourceUrl": { "label": "Source", "format": "link" }
+        }
+      }
+    }
+  }
+}

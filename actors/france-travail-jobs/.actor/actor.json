@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "france-travail-jobs",
+  "title": "France Travail Jobs Scraper: French Job Offers by Department",
+  "description": "Scrape job offers from France Travail (ex Pôle emploi) by department or region: title, employer, contract type, salary, weekly hours, location, postcode, sector and publication date. No login, no API key. $2 per 1,000 offers.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "defaultMemoryMbytes": 512,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

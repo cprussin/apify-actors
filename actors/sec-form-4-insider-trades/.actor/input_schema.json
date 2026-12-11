@@ -1,0 +1,134 @@
+{
+  "title": "SEC Form 4 Insider Trades",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "tickers": {
+      "title": "Tickers or CIKs",
+      "type": "array",
+      "description": "Only insider trades in these companies (stock tickers such as AAPL or numeric SEC CIKs). Leave empty for the daily feed of every Form 4 filed.",
+      "editor": "stringList",
+      "sectionCaption": "Companies"
+    },
+    "lastNDays": {
+      "title": "Filed in the last N days",
+      "type": "integer",
+      "description": "Filings from the last N calendar days, including today (UTC). Ignored when a start date is set.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 3660,
+      "default": 3,
+      "prefill": 3,
+      "sectionCaption": "Filing date"
+    },
+    "startDate": {
+      "title": "Start date",
+      "type": "string",
+      "description": "Filed on or after this date (YYYY-MM-DD). Overrides 'last N days'.",
+      "editor": "datepicker"
+    },
+    "endDate": {
+      "title": "End date",
+      "type": "string",
+      "description": "Filed on or before this date (YYYY-MM-DD). Defaults to today.",
+      "editor": "datepicker"
+    },
+    "transactionCodes": {
+      "title": "Transaction codes",
+      "type": "array",
+      "description": "Only filings with at least one transaction of these types. P = open-market purchase, S = open-market sale, A = grant or award, M = option exercise, F = tax withholding, G = gift. Empty = all.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "P",
+          "S",
+          "A",
+          "M",
+          "F",
+          "G",
+          "D",
+          "C",
+          "X",
+          "O",
+          "E",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "U",
+          "V",
+          "W",
+          "Z"
+        ],
+        "enumTitles": [
+          "P: Open market or private purchase",
+          "S: Open market or private sale",
+          "A: Grant or award from the issuer",
+          "M: Exercise or conversion of derivative (exempt)",
+          "F: Tax or exercise price paid in securities",
+          "G: Gift",
+          "D: Disposition to the issuer",
+          "C: Conversion of derivative",
+          "X: Exercise of in-the-money derivative",
+          "O: Exercise of out-of-the-money derivative",
+          "E: Expiration of short derivative",
+          "H: Expiration of long derivative",
+          "I: Discretionary transaction",
+          "J: Other acquisition or disposition",
+          "K: Equity swap",
+          "L: Small acquisition",
+          "U: Tender of shares in change of control",
+          "V: Voluntarily reported",
+          "W: Will or laws of descent",
+          "Z: Voting trust deposit or withdrawal"
+        ]
+      },
+      "prefill": ["P"],
+      "sectionCaption": "Filters"
+    },
+    "insiderRoles": {
+      "title": "Insider roles",
+      "type": "array",
+      "description": "Only filings by insiders with one of these relationships to the company. Empty = all.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["director", "officer", "tenPercentOwner", "other"],
+        "enumTitles": ["Director", "Officer", "10% owner", "Other"]
+      }
+    },
+    "minTransactionValue": {
+      "title": "Min transaction value (USD)",
+      "type": "integer",
+      "description": "Only filings whose transactions (of the selected codes, if any) add up to at least this many dollars (shares × price).",
+      "editor": "number",
+      "minimum": 0
+    },
+    "includeAmendments": {
+      "title": "Include amendments (4/A)",
+      "type": "boolean",
+      "description": "Also return Form 4/A amendments that correct earlier filings.",
+      "default": true
+    },
+    "maxResults": {
+      "title": "Max results",
+      "type": "integer",
+      "description": "Maximum number of filings to return. Each filing is billed as one event.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 100,
+      "prefill": 20,
+      "sectionCaption": "Output"
+    },
+    "onlyNew": {
+      "title": "Only new filings (delta mode)",
+      "type": "boolean",
+      "description": "Skip filings already returned by earlier runs with the same filters (dates excluded). Ideal for scheduled daily runs.",
+      "default": false
+    }
+  },
+  "required": []
+}

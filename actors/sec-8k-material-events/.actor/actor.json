@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-8k-material-events",
+  "title": "SEC 8-K Scraper: Material Events (Earnings, M&A, Exec Changes)",
+  "description": "Every SEC 8-K current report from EDGAR as a daily feed or per ticker, coded by item: earnings (2.02), executive changes (5.02), material agreements (1.01), M&A, cybersecurity incidents (1.05). Optional item text and exhibit links. $3 per 1,000 filings.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "defaultMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

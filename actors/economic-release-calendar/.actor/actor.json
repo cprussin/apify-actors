@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "economic-release-calendar",
+  "title": "Economic Release Calendar: Official US, UK, CA, AU, EA Dates",
+  "description": "Official macro release dates and times from OMB (BLS), Census, BEA, the Fed (FOMC), ONS, Statistics Canada, ABS and Eurostat (euro area): CPI, HICP, jobs, GDP, retail sales, rate decisions. Timezone-aware, filters, change alerts and ICS. No forecasts. $3 per 1,000 releases.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "defaultMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

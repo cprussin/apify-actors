@@ -1,0 +1,23 @@
+{
+  "name": "spain-borme-acts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Spanish company register acts from the official BORME (Section A) via BOE open data: incorporations, appointment and resignation counts, address, object and capital changes, dissolutions and insolvency, with daily delta, filters and a company timeline.",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "node dist/main.js",
+    "start:dev": "tsx src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "apify": "^3.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.4",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

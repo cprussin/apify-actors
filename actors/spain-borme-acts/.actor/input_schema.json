@@ -1,0 +1,169 @@
+{
+  "title": "Spain BORME Company Acts input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "<b>Daily</b>: every act published in the BORME on the given days (default: the latest BORME). <b>Since last run</b>: only acts published since the previous run with the same state key (schedule it daily for a delta feed). <b>Company</b>: the timeline of the named companies over a date range.",
+      "editor": "select",
+      "enum": ["daily", "sinceLastRun", "company"],
+      "enumTitles": [
+        "Daily (date range)",
+        "Since last run (delta)",
+        "Company timeline"
+      ],
+      "default": "daily",
+      "prefill": "daily"
+    },
+    "dateFrom": {
+      "title": "Date from",
+      "type": "string",
+      "description": "First BORME day (YYYY-MM-DD). Empty: the latest published BORME (daily mode) or the last 7 days (company mode). BORME is published Monday to Friday.",
+      "editor": "textfield",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+    },
+    "dateTo": {
+      "title": "Date to",
+      "type": "string",
+      "description": "Last BORME day, inclusive. Defaults to today. At most 92 days per run.",
+      "editor": "textfield",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+    },
+    "companyNames": {
+      "title": "Company names",
+      "type": "array",
+      "description": "Company mode: names to follow, e.g. <code>TELEFONICA</code>. Accents, punctuation and legal-form suffixes (SL, SA...) are ignored; matches whole words of the registered or new name.",
+      "editor": "stringList",
+      "sectionCaption": "Company timeline"
+    },
+    "actTypes": {
+      "title": "Act types",
+      "type": "array",
+      "description": "Keep only entries containing at least one of these acts. Empty: all acts.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "constitution",
+          "appointments",
+          "resignations",
+          "reelections",
+          "revocations",
+          "bylawAmendments",
+          "addressChange",
+          "nameChange",
+          "objectChange",
+          "capitalIncrease",
+          "capitalReduction",
+          "dissolution",
+          "extinction",
+          "soleShareholderDeclaration",
+          "soleShareholderLoss",
+          "soleShareholderChange",
+          "soleShareholderCompany",
+          "insolvency",
+          "merger",
+          "spinOff",
+          "transformation",
+          "globalTransfer",
+          "accountsNotApproved",
+          "registryClosure",
+          "registryReopening",
+          "exOfficioCancellation",
+          "website",
+          "durationChange",
+          "powersModification",
+          "reactivation",
+          "capitalPayment",
+          "bondIssue",
+          "branch",
+          "adaptation",
+          "firstRegistration",
+          "uncollectibleCredit",
+          "correction",
+          "otherConcepts"
+        ],
+        "enumTitles": [
+          "Constitución",
+          "Nombramientos",
+          "Ceses/Dimisiones",
+          "Reelecciones",
+          "Revocaciones",
+          "Modificaciones estatutarias",
+          "Cambio de domicilio social",
+          "Cambio de denominación social",
+          "Cambio de objeto social",
+          "Ampliación de capital",
+          "Reducción de capital",
+          "Disolución",
+          "Extinción",
+          "Declaración de unipersonalidad",
+          "Pérdida del caracter de unipersonalidad",
+          "Cambio de identidad del socio único",
+          "Sociedad unipersonal",
+          "Situación concursal",
+          "Fusión",
+          "Escisión",
+          "Transformación de sociedad",
+          "Cesión global de activo y pasivo",
+          "Artículo 378.5 RRM (cuentas no aprobadas)",
+          "Cierre provisional hoja registral",
+          "Reapertura hoja registral",
+          "Cancelaciones de oficio de nombramientos",
+          "Página web de la sociedad",
+          "Modificación de duración",
+          "Modificación de poderes",
+          "Reactivación de la sociedad",
+          "Desembolso de dividendos pasivos",
+          "Emisión de obligaciones",
+          "Sucursal",
+          "Adaptación",
+          "Primera inscripción",
+          "Crédito incobrable",
+          "Fe de erratas",
+          "Otros conceptos"
+        ]
+      },
+      "sectionCaption": "Filters"
+    },
+    "cnaePrefixes": {
+      "title": "CNAE prefixes",
+      "type": "array",
+      "description": "Keep only entries whose company object mentions a CNAE code starting with one of these, e.g. <code>62</code> (IT services) or <code>6831</code>. Many incorporations state no CNAE code, so this filter is strict.",
+      "editor": "stringList"
+    },
+    "provinces": {
+      "title": "Provinces",
+      "type": "array",
+      "description": "Keep only these registry provinces, e.g. <code>MADRID</code>, <code>BARCELONA</code>, <code>VALENCIA</code>. Other provinces are not downloaded.",
+      "editor": "stringList"
+    },
+    "minCapital": {
+      "title": "Min capital (EUR)",
+      "type": "integer",
+      "description": "Keep only entries with a share capital (new companies) or resulting capital (capital changes) of at least this many euros.",
+      "editor": "number",
+      "minimum": 0
+    },
+    "stateKey": {
+      "title": "State key",
+      "type": "string",
+      "description": "Since-last-run mode: name of the saved position. Use a different key for each schedule or filter set.",
+      "editor": "textfield",
+      "default": "default",
+      "sectionCaption": "Output"
+    },
+    "maxItems": {
+      "title": "Max records",
+      "type": "integer",
+      "description": "Stop after this many act records. Each record is billed once.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 1000,
+      "prefill": 50
+    }
+  }
+}

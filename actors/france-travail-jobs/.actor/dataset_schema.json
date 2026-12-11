@@ -1,0 +1,215 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": ["string", "null"],
+        "title": "Offer ID",
+        "description": "France Travail offer number.",
+        "example": "215WKYS"
+      },
+      "title": {
+        "type": ["string", "null"],
+        "title": "Title",
+        "description": "Job title.",
+        "example": "Travailleur Social (H/F)"
+      },
+      "employer": {
+        "type": ["string", "null"],
+        "title": "Employer",
+        "description": "Employer name, when the offer shows it.",
+        "example": "ALFI"
+      },
+      "contractType": {
+        "type": ["string", "null"],
+        "title": "Contract",
+        "description": "Contract type: CDI, CDD, Intérim, Saisonnier, Libéral, Franchise, ...",
+        "example": "CDI"
+      },
+      "workTime": {
+        "type": ["string", "null"],
+        "title": "Full or part time",
+        "description": "Temps plein or Temps partiel.",
+        "example": "Temps plein"
+      },
+      "workingHours": {
+        "type": ["string", "null"],
+        "title": "Weekly hours",
+        "description": "Weekly hours as shown, e.g. 35H/semaine (needs Include offer details).",
+        "example": "37H30/semaine"
+      },
+      "salary": {
+        "type": ["string", "null"],
+        "title": "Salary",
+        "description": "Salary as shown, e.g. Mensuel de 2300.0 Euros (needs Include offer details; null when not given).",
+        "example": "Annuel de 31000.0 Euros à 34000.0 Euros"
+      },
+      "salaryMin": {
+        "type": ["number", "null"],
+        "title": "Salary from (EUR)",
+        "description": "Lower (or only) salary amount in euro, gross, per salaryPeriod.",
+        "example": 31000
+      },
+      "salaryMax": {
+        "type": ["number", "null"],
+        "title": "Salary to (EUR)",
+        "description": "Upper salary amount in euro, when a range is given.",
+        "example": 34000
+      },
+      "salaryPeriod": {
+        "type": ["string", "null"],
+        "title": "Salary period",
+        "description": "hour, day, week, month or year.",
+        "example": "year"
+      },
+      "location": {
+        "type": ["string", "null"],
+        "title": "Location",
+        "description": "Department and town, e.g. 75 - Paris 18e Arrondissement.",
+        "example": "75 - Paris 18e Arrondissement"
+      },
+      "department": {
+        "type": ["string", "null"],
+        "title": "Department",
+        "description": "Department code.",
+        "example": "75"
+      },
+      "postalCode": {
+        "type": ["string", "null"],
+        "title": "Postcode",
+        "description": "Workplace postcode (needs Include offer details).",
+        "example": "75018"
+      },
+      "communeCode": {
+        "type": ["string", "null"],
+        "title": "INSEE commune code",
+        "description": "INSEE code of the workplace commune (needs Include offer details).",
+        "example": "75118"
+      },
+      "sector": {
+        "type": ["string", "null"],
+        "title": "Sector",
+        "description": "Sector, e.g. Hôtellerie - Restauration (needs Include offer details).",
+        "example": "Social"
+      },
+      "occupation": {
+        "type": ["string", "null"],
+        "title": "Occupation",
+        "description": "Occupation (ROME job family), e.g. Serveur (needs Include offer details).",
+        "example": "Médiateur familial"
+      },
+      "descriptionSnippet": {
+        "type": ["string", "null"],
+        "title": "Description (start)",
+        "description": "First ~200 characters of the job description, as on the search page.",
+        "example": "Rattaché(e) à la Coordinatrice Sociale du Secteur Paris, vous accompagnez les résidents dans leur parcours résidentiel..."
+      },
+      "publishedText": {
+        "type": ["string", "null"],
+        "title": "Published (text)",
+        "description": "Publication as shown, e.g. Publié il y a 3 jours.",
+        "example": "Publié aujourd'hui"
+      },
+      "publishedDate": {
+        "type": ["string", "null"],
+        "title": "Published",
+        "description": "Publication date (YYYY-MM-DD, Paris time); null for offers older than 30 days.",
+        "example": "2026-10-30"
+      },
+      "source": {
+        "type": ["string", "null"],
+        "title": "Source",
+        "description": "Who published the offer: France Travail or a partner job board.",
+        "example": "France Travail"
+      },
+      "url": {
+        "type": ["string", "null"],
+        "title": "Offer page",
+        "description": "Offer page on candidat.francetravail.fr.",
+        "example": "https://candidat.francetravail.fr/offres/recherche/detail/215WKYS"
+      },
+      "searchLocation": {
+        "type": ["string", "null"],
+        "title": "Searched location",
+        "description": "Location code the offer was found under (75D = department 75, 11R = region 11).",
+        "example": "75D"
+      },
+      "scrapedAt": {
+        "type": ["string", "null"],
+        "title": "Scraped at",
+        "description": "When the offer was scraped (ISO 8601 UTC).",
+        "example": "2026-10-30T13:50:03.036Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Job offers",
+      "transformation": {
+        "fields": [
+          "title",
+          "employer",
+          "contractType",
+          "workTime",
+          "salary",
+          "location",
+          "postalCode",
+          "sector",
+          "publishedDate",
+          "url",
+          "scrapedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "employer": {
+            "label": "Employer",
+            "format": "text"
+          },
+          "contractType": {
+            "label": "Contract",
+            "format": "text"
+          },
+          "workTime": {
+            "label": "Full or part time",
+            "format": "text"
+          },
+          "salary": {
+            "label": "Salary",
+            "format": "text"
+          },
+          "location": {
+            "label": "Location",
+            "format": "text"
+          },
+          "postalCode": {
+            "label": "Postcode",
+            "format": "text"
+          },
+          "sector": {
+            "label": "Sector",
+            "format": "text"
+          },
+          "publishedDate": {
+            "label": "Published",
+            "format": "date"
+          },
+          "url": {
+            "label": "Offer page",
+            "format": "link"
+          },
+          "scrapedAt": {
+            "label": "Scraped at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

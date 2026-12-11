@@ -1,0 +1,23 @@
+{
+  "name": "uk-visa-sponsors",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "UK Home Office register of licensed visa sponsors (workers) from GOV.UK (OGL v3): search by name, town, county, route, rating, plus a daily diff of new, removed and re-rated sponsors.",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "node dist/main.js",
+    "start:dev": "tsx src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "apify": "^3.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.4",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

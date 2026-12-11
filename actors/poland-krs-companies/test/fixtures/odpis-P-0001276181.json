@@ -1,0 +1,192 @@
+{
+  "odpis": {
+    "rodzaj": "Aktualny",
+    "naglowekA": {
+      "rejestr": "RejP",
+      "numerKRS": "0001276181",
+      "dataCzasOdpisu": "01.11.2026 14:07:51",
+      "stanZDnia": "30.10.2026",
+      "dataRejestracjiWKRS": "29.10.2026",
+      "numerOstatniegoWpisu": 4,
+      "dataOstatniegoWpisu": "30.10.2026",
+      "sygnaturaAktSprawyDotyczacejOstatniegoWpisu": "LU.VI NS-REJ.KRS/32397/26/182/REGON",
+      "stanPozycji": 1
+    },
+    "dane": {
+      "dzial1": {
+        "danePodmiotu": {
+          "formaPrawna": "SPÓŁKA JAWNA",
+          "identyfikatory": {
+            "regon": "54606458900000",
+            "nip": "8111780005"
+          },
+          "nazwa": "IMPRESSJA JACH SPÓŁKA JAWNA",
+          "daneOWczesniejszejRejestracji": {},
+          "czyProwadziDzialalnoscZInnymiPodmiotami": false,
+          "czyPosiadaStatusOPP": false
+        },
+        "siedzibaIAdres": {
+          "siedziba": {
+            "kraj": "POLSKA",
+            "wojewodztwo": "MAZOWIECKIE",
+            "powiat": "ZWOLEŃSKI",
+            "gmina": "PRZYŁĘK",
+            "miejscowosc": "ZAŁAZY"
+          },
+          "adres": {
+            "nrDomu": "19",
+            "miejscowosc": "ZAŁAZY",
+            "kodPocztowy": "26-704",
+            "poczta": "PRZYŁĘK",
+            "kraj": "POLSKA"
+          },
+          "adresPocztyElektronicznej": "IMPRESSJASPJ@IMPRESSJA.PL",
+          "adresDoDoreczenElektronicznychWpisanyDoBAE": "AE:PL-48455-29659-VGUHA-29"
+        },
+        "umowaStatut": {
+          "informacjaOZawarciuZmianieUmowyStatutu": [
+            {
+              "zawarcieZmianaUmowyStatutu": "01.10.2026"
+            }
+          ]
+        },
+        "pozostaleInformacje": {
+          "czasNaJakiUtworzonyZostalPodmiot": "NIEOZNACZONY"
+        },
+        "wspolnicyPartnerzy": [
+          {
+            "nazwisko": {
+              "nazwiskoICzlon": "J***"
+            },
+            "imiona": {
+              "imie": "P****",
+              "imieDrugie": "J****"
+            },
+            "identyfikator": {
+              "pesel": "8**********"
+            },
+            "czyPozostajeWZwiazkuMalzenskim": true,
+            "czyZawartaMalzenskaUmowaMajatkowa": false,
+            "czyPowstalaRozdzielnoscMajatkowa": false,
+            "czyMaOgraniczonaZdolnoscDoCzynnosciPrawnych": false
+          },
+          {
+            "nazwisko": {
+              "nazwiskoICzlon": "J***"
+            },
+            "imiona": {
+              "imie": "J****",
+              "imieDrugie": "S********"
+            },
+            "identyfikator": {
+              "pesel": "5**********"
+            },
+            "czyPozostajeWZwiazkuMalzenskim": true,
+            "czyZawartaMalzenskaUmowaMajatkowa": false,
+            "czyPowstalaRozdzielnoscMajatkowa": false,
+            "czyMaOgraniczonaZdolnoscDoCzynnosciPrawnych": false
+          }
+        ]
+      },
+      "dzial2": {
+        "reprezentacja": {
+          "nazwaOrganu": "WSPÓLNICY REPREZENTUJĄCY SPÓŁKĘ",
+          "sposobReprezentacji": "KAŻDY WSPÓLNIK MA PRAWO REPREZENTOWAĆ SPÓŁKĘ. DO SKŁADANIA OŚWIADCZEŃ WOLI I PODPISÓW W IMIENIU SPÓŁKI UPRAWNIENI SĄ DWAJ WSPÓLNICY LUB JEDEN WSPÓLNIK ŁĄCZNIE Z PROKURENTEM.",
+          "sklad": [
+            {
+              "nazwisko": {
+                "nazwiskoICzlon": "J***"
+              },
+              "imiona": {
+                "imie": "P****",
+                "imieDrugie": "J****"
+              },
+              "identyfikator": {
+                "pesel": "8**********"
+              }
+            },
+            {
+              "nazwisko": {
+                "nazwiskoICzlon": "J***"
+              },
+              "imiona": {
+                "imie": "J****",
+                "imieDrugie": "S********"
+              },
+              "identyfikator": {
+                "pesel": "5**********"
+              }
+            }
+          ]
+        }
+      },
+      "dzial3": {
+        "przedmiotDzialalnosci": {
+          "przedmiotPrzewazajacejDzialalnosci": [
+            {
+              "opis": "SPRZEDAŻ DETALICZNA ODZIEŻY",
+              "kodDzial": "47",
+              "kodKlasa": "71",
+              "kodPodklasa": "Z"
+            }
+          ],
+          "przedmiotPozostalejDzialalnosci": [
+            {
+              "opis": "PRODUKCJA ODZIEŻY WIERZCHNIEJ",
+              "kodDzial": "14",
+              "kodKlasa": "21",
+              "kodPodklasa": "Z"
+            },
+            {
+              "opis": "PRODUKCJA BIELIZNY",
+              "kodDzial": "14",
+              "kodKlasa": "22",
+              "kodPodklasa": "Z"
+            },
+            {
+              "opis": "PRODUKCJA POZOSTAŁEJ ODZIEŻY I DODATKÓW DO ODZIEŻY, GDZIE INDZIEJ NIESKLASYFIKOWANA",
+              "kodDzial": "14",
+              "kodKlasa": "29",
+              "kodPodklasa": "Z"
+            },
+            {
+              "opis": "SPRZEDAŻ HURTOWA WYROBÓW TEKSTYLNYCH",
+              "kodDzial": "46",
+              "kodKlasa": "41"
+            },
+            {
+              "opis": "SPRZEDAŻ HURTOWA ODZIEŻY I OBUWIA",
+              "kodDzial": "46",
+              "kodKlasa": "42",
+              "kodPodklasa": "Z"
+            },
+            {
+              "opis": "SPRZEDAŻ DETALICZNA WYROBÓW TEKSTYLNYCH",
+              "kodDzial": "47",
+              "kodKlasa": "51",
+              "kodPodklasa": "Z"
+            },
+            {
+              "opis": "SPRZEDAŻ DETALICZNA ZEGARKÓW I BIŻUTERII",
+              "kodDzial": "47",
+              "kodKlasa": "77",
+              "kodPodklasa": "Z"
+            },
+            {
+              "opis": "SPRZEDAŻ DETALICZNA OBUWIA I WYROBÓW SKÓRZANYCH",
+              "kodDzial": "47",
+              "kodKlasa": "72",
+              "kodPodklasa": "Z"
+            }
+          ]
+        },
+        "informacjaODniuKonczacymRokObrotowy": {
+          "dzienKonczacyPierwszyRokObrotowy": "31.12.2026"
+        }
+      },
+      "dzial4": {},
+      "dzial5": {},
+      "dzial6": {}
+    }
+  }
+}

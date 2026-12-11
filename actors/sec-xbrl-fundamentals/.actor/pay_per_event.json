@@ -1,0 +1,18 @@
+{
+  "company-period": {
+    "eventTitle": "Company period",
+    "eventDescription": "One company's normalized financials for one fiscal year, quarter or TTM period written to the dataset.",
+    "eventPriceUsd": 0.003,
+    "isPrimaryEvent": true
+  },
+  "frame-row": {
+    "eventTitle": "Screener row",
+    "eventDescription": "One filer's value for the screened metric and period written to the dataset.",
+    "eventPriceUsd": 0.001
+  },
+  "apify-actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Synthetic start event (covers the first 5 s of compute).",
+    "eventPriceUsd": 5e-5
+  }
+}

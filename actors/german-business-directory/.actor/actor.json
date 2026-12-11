@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "german-business-directory",
+  "title": "German Business Directory Scraper: Gelbe Seiten & Das Örtliche",
+  "description": "Scrape German businesses from Gelbe Seiten and Das Örtliche by category and city: name, category, address, coordinates, phone, website, email, rating, review count and opening hours. No login. $2 per 1,000 rows, $4 with detail pages.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "defaultMemoryMbytes": 512,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

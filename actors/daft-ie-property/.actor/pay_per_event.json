@@ -1,0 +1,18 @@
+{
+  "listing": {
+    "eventTitle": "Listing",
+    "eventDescription": "One Daft.ie listing written to the dataset.",
+    "eventPriceUsd": 0.0025,
+    "isPrimaryEvent": true
+  },
+  "listing-details": {
+    "eventTitle": "Listing details",
+    "eventDescription": "Listing page opened for description, features, all photos and views (Include listing details, or listing URLs).",
+    "eventPriceUsd": 0.0015
+  },
+  "apify-actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Synthetic start event (covers the first 5 s of compute).",
+    "eventPriceUsd": 5e-5
+  }
+}

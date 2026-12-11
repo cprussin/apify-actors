@@ -1,0 +1,202 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "accessionNumber": {
+        "type": "string",
+        "title": "Accession number",
+        "description": "Unique EDGAR filing ID.",
+        "example": "0002105965-26-000040"
+      },
+      "formType": {
+        "type": "string",
+        "title": "Form",
+        "description": "8-K or 8-K/A (amendment).",
+        "example": "8-K"
+      },
+      "isAmendment": {
+        "type": "boolean",
+        "title": "Amendment",
+        "description": "True for an 8-K/A.",
+        "example": false
+      },
+      "filingDate": {
+        "type": ["string", "null"],
+        "title": "Filed",
+        "description": "Date EDGAR accepted the filing (YYYY-MM-DD).",
+        "example": "2026-10-27"
+      },
+      "acceptedAt": {
+        "type": ["string", "null"],
+        "title": "Accepted at",
+        "description": "EDGAR acceptance timestamp (UTC); per-ticker queries only.",
+        "example": null
+      },
+      "eventDate": {
+        "type": ["string", "null"],
+        "title": "Event date",
+        "description": "Date of the earliest event reported.",
+        "example": "2026-10-27"
+      },
+      "cik": {
+        "type": "string",
+        "title": "CIK",
+        "description": "SEC Central Index Key of the company (no leading zeros).",
+        "example": "2105965"
+      },
+      "companyName": {
+        "type": ["string", "null"],
+        "title": "Company",
+        "description": "Company name as filed.",
+        "example": "West Coast Community Bancorp"
+      },
+      "tickers": {
+        "type": "array",
+        "title": "Tickers",
+        "description": "Trading symbols of the company.",
+        "example": ["WCCB"]
+      },
+      "items": {
+        "type": "array",
+        "title": "Items",
+        "description": "8-K item codes reported, e.g. 2.02, 5.02, 9.01.",
+        "example": ["2.02", "7.01", "9.01"]
+      },
+      "itemTitles": {
+        "type": "array",
+        "title": "Item titles",
+        "description": "Official titles of the reported items.",
+        "example": [
+          "Results of Operations and Financial Condition",
+          "Regulation FD Disclosure",
+          "Financial Statements and Exhibits"
+        ]
+      },
+      "state": {
+        "type": ["string", "null"],
+        "title": "State",
+        "description": "Business-address state (or EDGAR country code).",
+        "example": "CA"
+      },
+      "location": {
+        "type": ["string", "null"],
+        "title": "Location",
+        "description": "Business-address city and state.",
+        "example": "Santa Cruz, CA"
+      },
+      "stateOfIncorporation": {
+        "type": ["string", "null"],
+        "title": "Incorporated in",
+        "description": "State of incorporation code.",
+        "example": "CA"
+      },
+      "sic": {
+        "type": ["string", "null"],
+        "title": "SIC",
+        "description": "Standard Industrial Classification code.",
+        "example": "6022"
+      },
+      "fileNumber": {
+        "type": ["string", "null"],
+        "title": "File number",
+        "description": "SEC file number.",
+        "example": "001-43470"
+      },
+      "text": {
+        "type": ["string", "null"],
+        "title": "Text",
+        "description": "Item text from the main document (with includeDetails; up to 20,000 characters).",
+        "example": "Item 2.02 Results of Operations and Financial Condition\nOn October 27, 2026, the Company issued a press release announcing its results for the third quarter..."
+      },
+      "exhibits": {
+        "type": ["array", "null"],
+        "title": "Exhibits",
+        "description": "Exhibits linked from the main document: number, description, url (with includeDetails).",
+        "example": [
+          {
+            "number": "99.1",
+            "description": "Press Release, dated October 27, 2026",
+            "url": "https://www.sec.gov/Archives/edgar/data/2105965/000210596526000040/q32026earningsrelease-ex991.htm"
+          }
+        ]
+      },
+      "filingUrl": {
+        "type": "string",
+        "title": "Filing",
+        "description": "EDGAR filing index page.",
+        "example": "https://www.sec.gov/Archives/edgar/data/2105965/000210596526000040/0002105965-26-000040-index.htm"
+      },
+      "documentUrl": {
+        "type": ["string", "null"],
+        "title": "Document",
+        "description": "Main 8-K document.",
+        "example": "https://www.sec.gov/Archives/edgar/data/2105965/000210596526000040/wccb-20261027.htm"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "8-K material events",
+      "transformation": {
+        "fields": [
+          "filingDate",
+          "tickers",
+          "companyName",
+          "items",
+          "itemTitles",
+          "eventDate",
+          "formType",
+          "location",
+          "documentUrl",
+          "filingUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "filingDate": {
+            "label": "Filed",
+            "format": "date"
+          },
+          "tickers": {
+            "label": "Tickers",
+            "format": "array"
+          },
+          "companyName": {
+            "label": "Company",
+            "format": "text"
+          },
+          "items": {
+            "label": "Items",
+            "format": "array"
+          },
+          "itemTitles": {
+            "label": "Events",
+            "format": "array"
+          },
+          "eventDate": {
+            "label": "Event date",
+            "format": "date"
+          },
+          "formType": {
+            "label": "Form",
+            "format": "text"
+          },
+          "location": {
+            "label": "Location",
+            "format": "text"
+          },
+          "documentUrl": {
+            "label": "Document",
+            "format": "link"
+          },
+          "filingUrl": {
+            "label": "Filing",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "poland-krs-companies",
+  "title": "Poland KRS Companies: Polish Company Register (KRS) Data",
+  "description": "Polish company data from the official KRS (National Court Register) open API: NIP, REGON, address, email, website, PKD codes, share capital, board, representation rules, filed financial statements. Look up KRS numbers or get companies changed or newly registered by date. $3 per 1,000.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "defaultMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

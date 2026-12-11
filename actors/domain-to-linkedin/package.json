@@ -1,0 +1,25 @@
+{
+  "name": "domain-to-linkedin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Domain to LinkedIn company URL resolver: reads each company's own home, about and contact pages (anchors and JSON-LD sameAs) and returns the LinkedIn company URL plus X, Facebook, Instagram, YouTube, GitHub and TikTok links with the evidence page. Never requests LinkedIn or a search engine.",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "node dist/main.js",
+    "start:dev": "tsx src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "apify": "^3.7.2",
+    "cheerio": "^1.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.4",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "undici": "^7.30.0"
+  }
+}

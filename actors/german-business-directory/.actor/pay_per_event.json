@@ -1,0 +1,18 @@
+{
+  "listing": {
+    "eventTitle": "Business row",
+    "eventDescription": "One business from a directory list page written to the dataset.",
+    "eventPriceUsd": 0.002,
+    "isPrimaryEvent": true
+  },
+  "listing-with-details": {
+    "eventTitle": "Business row with details",
+    "eventDescription": "One business written to the dataset after also reading its detail page (opening hours, email, website, keywords, description).",
+    "eventPriceUsd": 0.004
+  },
+  "apify-actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Synthetic start event (covers the first 5 s of compute).",
+    "eventPriceUsd": 5e-5
+  }
+}

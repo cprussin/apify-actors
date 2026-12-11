@@ -1,0 +1,278 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "auctionId": {
+        "type": ["string", "null"],
+        "title": "Auction ID",
+        "description": "Yahoo! Auctions auction ID.",
+        "example": "w1249333440"
+      },
+      "title": {
+        "type": ["string", "null"],
+        "title": "Title",
+        "description": "Listing title as shown on Yahoo! Auctions (usually Japanese).",
+        "example": "Ft650631 任天堂 ゲームハード ニンテンドースイッチ スプラトゥーン3 エディション HEG-S-KCAAA マルチカラー Nintendo 中古"
+      },
+      "url": {
+        "type": ["string", "null"],
+        "title": "Auction page",
+        "description": "Yahoo! Auctions item page URL.",
+        "example": "https://auctions.yahoo.co.jp/jp/auction/w1249333440"
+      },
+      "currentPrice": {
+        "type": ["number", "null"],
+        "title": "Current price (JPY)",
+        "description": "Current bid price in yen, tax included.",
+        "example": 23001
+      },
+      "buyNowPrice": {
+        "type": ["number", "null"],
+        "title": "Buy-now price (JPY)",
+        "description": "Buy-it-now (即決) price in yen, tax included; null if none.",
+        "example": 64800
+      },
+      "startPrice": {
+        "type": ["number", "null"],
+        "title": "Start price (JPY)",
+        "description": "Starting price in yen (needs Include item details).",
+        "example": 23001
+      },
+      "currency": {
+        "type": ["string", "null"],
+        "title": "Currency",
+        "description": "Always JPY.",
+        "example": "JPY"
+      },
+      "shippingFee": {
+        "type": ["number", "null"],
+        "title": "Shipping fee (JPY)",
+        "description": "Shipping fee in yen shown in search results, when the seller set a flat fee.",
+        "example": 800
+      },
+      "isFreeShipping": {
+        "type": ["boolean", "null"],
+        "title": "Free shipping",
+        "description": "Whether shipping is free.",
+        "example": false
+      },
+      "bids": {
+        "type": ["number", "null"],
+        "title": "Bids",
+        "description": "Number of bids so far.",
+        "example": 1
+      },
+      "watchCount": {
+        "type": ["number", "null"],
+        "title": "Watchers",
+        "description": "Number of users watching the auction.",
+        "example": 2
+      },
+      "startTime": {
+        "type": ["string", "null"],
+        "title": "Starts",
+        "description": "Auction start time (ISO 8601, Japan time).",
+        "example": "2026-10-22T18:40:54+09:00"
+      },
+      "endTime": {
+        "type": ["string", "null"],
+        "title": "Ends",
+        "description": "Auction end time (ISO 8601, Japan time).",
+        "example": "2026-10-29T23:37:48+09:00"
+      },
+      "isFixedPrice": {
+        "type": ["boolean", "null"],
+        "title": "Fixed price",
+        "description": "Whether the listing is fixed-price (no bidding).",
+        "example": false
+      },
+      "condition": {
+        "type": ["string", "null"],
+        "title": "Condition code",
+        "description": "Yahoo item condition code: NEW, USED10 (like new), USED20, USED40, USED60, USED80 (poor) or JUNK.",
+        "example": "USED40"
+      },
+      "conditionLabel": {
+        "type": ["string", "null"],
+        "title": "Condition",
+        "description": "Item condition in English.",
+        "example": "Some scratches or stains"
+      },
+      "categoryId": {
+        "type": ["string", "null"],
+        "title": "Category ID",
+        "description": "Yahoo! Auctions category ID.",
+        "example": "2084315794"
+      },
+      "categoryName": {
+        "type": ["string", "null"],
+        "title": "Category",
+        "description": "Leaf category name.",
+        "example": "ニンテンドースイッチ本体"
+      },
+      "categoryPath": {
+        "type": ["string", "null"],
+        "title": "Category path",
+        "description": "Full category path, top level first.",
+        "example": "おもちゃ、ゲーム > ゲーム > テレビゲーム > ニンテンドースイッチ > ニンテンドースイッチ本体"
+      },
+      "brand": {
+        "type": ["string", "null"],
+        "title": "Brand",
+        "description": "Brand assigned by Yahoo (needs Include item details).",
+        "example": "Nintendo Switch"
+      },
+      "sellerId": {
+        "type": ["string", "null"],
+        "title": "Seller ID",
+        "description": "Seller's Yahoo! Auctions user ID.",
+        "example": "4sYV79fRqU8RozMKKLkAkd6XoMnQ5"
+      },
+      "sellerName": {
+        "type": ["string", "null"],
+        "title": "Seller name",
+        "description": "Seller display name; Yahoo masks most of it for individual sellers (needs Include item details).",
+        "example": "質みなみ"
+      },
+      "sellerIsStore": {
+        "type": ["boolean", "null"],
+        "title": "Store seller",
+        "description": "Whether the seller is a registered store (business).",
+        "example": true
+      },
+      "sellerRating": {
+        "type": ["string", "null"],
+        "title": "Seller rating",
+        "description": "Share of good ratings, e.g. 99.5%.",
+        "example": "99.5%"
+      },
+      "sellerRatingCount": {
+        "type": ["number", "null"],
+        "title": "Seller ratings",
+        "description": "Seller's total rating score (needs Include item details).",
+        "example": 39208
+      },
+      "sellerLocation": {
+        "type": ["string", "null"],
+        "title": "Seller location",
+        "description": "Prefecture the item ships from (needs Include item details).",
+        "example": "福岡県"
+      },
+      "quantity": {
+        "type": ["number", "null"],
+        "title": "Quantity",
+        "description": "Number of units for sale (needs Include item details).",
+        "example": 1
+      },
+      "imageUrl": {
+        "type": ["string", "null"],
+        "title": "Image",
+        "description": "Main image URL (full size).",
+        "example": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0210/user/d40fb44b259200ac1495eb54b217e8263fa9d34ff3cd78be3af27d6a6c47656b/i-img1000x1000-17926620522924kqid0u34.jpg"
+      },
+      "images": {
+        "type": ["array", "null"],
+        "title": "Images",
+        "description": "All image URLs (needs Include item details).",
+        "example": [
+          "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0210/user/d40fb44b259200ac1495eb54b217e8263fa9d34ff3cd78be3af27d6a6c47656b/i-img1000x1000-17926620522924kqid0u34.jpg",
+          "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0210/user/d40fb44b259200ac1495eb54b217e8263fa9d34ff3cd78be3af27d6a6c47656b/i-img1000x1000-17926620524543cuovpd34.jpg",
+          "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0210/user/d40fb44b259200ac1495eb54b217e8263fa9d34ff3cd78be3af27d6a6c47656b/i-img1000x1000-179266205258654pf1hv36.jpg"
+        ]
+      },
+      "description": {
+        "type": ["string", "null"],
+        "title": "Description",
+        "description": "Item description as plain text (needs Include item details).",
+        "example": "商品詳細\n管理番号Ft650631\nブランドNintendo/任天堂\nタイプニンテンドースイッチ\n型番HEG-S-KCAAA\nカラーマルチカラー\nモデルスプラトゥーン3 エディション\n付属品保存箱　ジョイコン（L R）、ストラップ（L R）、HDMIケーブル、電源アダプター、ジョイコングリップ、ドッグ\n商品説明中古の商品です。..."
+      },
+      "searchUrl": {
+        "type": ["string", "null"],
+        "title": "Search URL",
+        "description": "Search page the item was found on.",
+        "example": "https://auctions.yahoo.co.jp/search/search?p=nintendo"
+      },
+      "scrapedAt": {
+        "type": ["string", "null"],
+        "title": "Scraped at",
+        "description": "When the item was scraped (ISO 8601 UTC).",
+        "example": "2026-10-29T14:30:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Auctions",
+      "transformation": {
+        "fields": [
+          "title",
+          "currentPrice",
+          "buyNowPrice",
+          "bids",
+          "endTime",
+          "conditionLabel",
+          "categoryName",
+          "sellerId",
+          "sellerRating",
+          "url",
+          "imageUrl",
+          "scrapedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "currentPrice": {
+            "label": "Current price (JPY)",
+            "format": "number"
+          },
+          "buyNowPrice": {
+            "label": "Buy-now price (JPY)",
+            "format": "number"
+          },
+          "bids": {
+            "label": "Bids",
+            "format": "number"
+          },
+          "endTime": {
+            "label": "Ends",
+            "format": "text"
+          },
+          "conditionLabel": {
+            "label": "Condition",
+            "format": "text"
+          },
+          "categoryName": {
+            "label": "Category",
+            "format": "text"
+          },
+          "sellerId": {
+            "label": "Seller ID",
+            "format": "text"
+          },
+          "sellerRating": {
+            "label": "Seller rating",
+            "format": "text"
+          },
+          "url": {
+            "label": "Auction page",
+            "format": "link"
+          },
+          "imageUrl": {
+            "label": "Image",
+            "format": "image"
+          },
+          "scrapedAt": {
+            "label": "Scraped at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

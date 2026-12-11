@@ -1,0 +1,156 @@
+{
+  "title": "Platsbanken Jobs Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Search text",
+      "type": "string",
+      "description": "Free text searched in the ad headline, description and employer name, e.g. <code>python</code>, <code>sjuksköterska</code>, <code>lagerarbetare</code>. Leave empty for all ads.",
+      "editor": "textfield",
+      "prefill": "utvecklare",
+      "sectionCaption": "What to search"
+    },
+    "municipalities": {
+      "title": "Municipalities (kommuner)",
+      "type": "array",
+      "description": "Swedish municipality names or codes, e.g. <code>Stockholm</code>, <code>Göteborg</code>, <code>Malmö</code>, <code>1480</code>. Ads matching any listed municipality or region are returned.",
+      "editor": "stringList"
+    },
+    "regions": {
+      "title": "Regions (län)",
+      "type": "array",
+      "description": "Swedish counties (län). Leave empty for all of Sweden.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "01",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "12",
+          "13",
+          "14",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25"
+        ],
+        "enumTitles": [
+          "Stockholms län",
+          "Uppsala län",
+          "Södermanlands län",
+          "Östergötlands län",
+          "Jönköpings län",
+          "Kronobergs län",
+          "Kalmar län",
+          "Gotlands län",
+          "Blekinge län",
+          "Skåne län",
+          "Hallands län",
+          "Västra Götalands län",
+          "Värmlands län",
+          "Örebro län",
+          "Västmanlands län",
+          "Dalarnas län",
+          "Gävleborgs län",
+          "Västernorrlands län",
+          "Jämtlands län",
+          "Västerbottens län",
+          "Norrbottens län"
+        ]
+      }
+    },
+    "occupationFields": {
+      "title": "Occupation fields (yrkesområden)",
+      "type": "array",
+      "description": "Occupation fields from the JobTech taxonomy. Leave empty for all occupations.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "X82t_awd_Qyc",
+          "j7Cq_ZJe_GkT",
+          "bh3H_Y3h_5eD",
+          "apaJ_2ja_LuF",
+          "RPTn_bxG_ExZ",
+          "PaxQ_o1G_wWH",
+          "ScKy_FHB_7wT",
+          "NYW6_mP6_vwf",
+          "wTEr_CBC_bqh",
+          "yhCP_AqT_tns",
+          "Uuf1_GMh_Uvw",
+          "9puE_nYg_crq",
+          "bH5L_uXD_ZAX",
+          "VuuL_7CH_adj",
+          "kJeN_wmw_9wX",
+          "MVqp_eS8_kDZ",
+          "whao_Q6A_ScE",
+          "E7hm_BLq_fqZ",
+          "ASGV_zcE_bWf",
+          "GazW_2TU_kJw",
+          "6Hq3_tKo_V57"
+        ],
+        "enumTitles": [
+          "Administration, ekonomi, juridik (Administration, finance, law)",
+          "Bygg och anläggning (Construction)",
+          "Chefer och verksamhetsledare (Managers)",
+          "Data/IT (IT)",
+          "Försäljning, inköp, marknadsföring (Sales, purchasing, marketing)",
+          "Hantverk (Crafts)",
+          "Hotell, restaurang, storhushåll (Hotels, restaurants, catering)",
+          "Hälso- och sjukvård (Healthcare)",
+          "Industriell tillverkning (Manufacturing)",
+          "Installation, drift, underhåll (Installation, operations, maintenance)",
+          "Kropps- och skönhetsvård (Beauty and body care)",
+          "Kultur, media, design (Culture, media, design)",
+          "Militära yrken (Military)",
+          "Naturbruk (Agriculture, forestry, fishing)",
+          "Naturvetenskap (Natural sciences)",
+          "Pedagogik (Education)",
+          "Sanering och renhållning (Cleaning and sanitation)",
+          "Säkerhet och bevakning (Security)",
+          "Transport, distribution, lager (Transport, logistics, warehouse)",
+          "Yrken med social inriktning (Social work)",
+          "Yrken med teknisk inriktning (Engineering and technical)"
+        ]
+      }
+    },
+    "publishedAfter": {
+      "title": "Published after",
+      "type": "string",
+      "description": "Only ads published on or after this date or time (Swedish time), e.g. <code>2026-10-30</code> or <code>2026-10-30T08:00:00</code>. Set it to your last run's time for a daily delta feed.",
+      "editor": "textfield",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2}([T ]\\d{2}:\\d{2}(:\\d{2})?)?)?$"
+    },
+    "maxItems": {
+      "title": "Max ads",
+      "type": "integer",
+      "description": "Stop after this many ads (newest first). Each ad is billed once.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 50000,
+      "default": 100,
+      "prefill": 20,
+      "sectionCaption": "Output"
+    },
+    "includeDescription": {
+      "title": "Include full description",
+      "type": "boolean",
+      "description": "Add the full ad text as <code>description</code> (plain text, often 2-5 KB per ad). No extra charge.",
+      "editor": "checkbox",
+      "default": false
+    }
+  }
+}

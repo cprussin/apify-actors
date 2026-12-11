@@ -1,0 +1,23 @@
+{
+  "name": "sec-xbrl-fundamentals",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SEC XBRL fundamentals: normalized annual, quarterly and TTM financials per company from data.sec.gov companyfacts, plus a frames screener across every filer.",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "node dist/main.js",
+    "start:dev": "tsx src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "apify": "^3.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.4",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

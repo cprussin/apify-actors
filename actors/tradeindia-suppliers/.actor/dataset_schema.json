@@ -1,0 +1,326 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "recordType": {
+        "type": ["string", "null"],
+        "title": "Type",
+        "description": "product, or supplier for a supplier-only listing.",
+        "example": "product"
+      },
+      "productId": {
+        "type": ["string", "null"],
+        "title": "Product ID",
+        "description": "TradeIndia product ID.",
+        "example": "13453344"
+      },
+      "productName": {
+        "type": ["string", "null"],
+        "title": "Product",
+        "description": "Product name.",
+        "example": "Tahini Paste"
+      },
+      "productTitle": {
+        "type": ["string", "null"],
+        "title": "Product title",
+        "description": "Long product title with key specs.",
+        "example": "Tahini Paste - Cuisine: Middle Eastern"
+      },
+      "description": {
+        "type": ["string", "null"],
+        "title": "Description",
+        "description": "Product description.",
+        "example": "Tahini Paste"
+      },
+      "price": {
+        "type": ["number", "null"],
+        "title": "Price",
+        "description": "Price in currency (approximate, as listed).",
+        "example": 441
+      },
+      "priceText": {
+        "type": ["string", "null"],
+        "title": "Price (as shown)",
+        "description": "Price as TradeIndia shows it.",
+        "example": "441 INR (Approx.)"
+      },
+      "currency": {
+        "type": ["string", "null"],
+        "title": "Currency",
+        "description": "Price currency.",
+        "example": "INR"
+      },
+      "priceUnit": {
+        "type": ["string", "null"],
+        "title": "Price unit",
+        "description": "Unit the price is per.",
+        "example": "Bottles"
+      },
+      "minOrderQuantity": {
+        "type": ["string", "null"],
+        "title": "Minimum order",
+        "description": "Minimum order quantity with unit.",
+        "example": "100 Bottle/Bottles"
+      },
+      "category": {
+        "type": ["string", "null"],
+        "title": "Category",
+        "description": "TradeIndia product category.",
+        "example": "Sesame Paste"
+      },
+      "dealsIn": {
+        "type": ["string", "null"],
+        "title": "Deals in",
+        "description": "Products a supplier-only listing deals in.",
+        "example": "tahina paste, Sesame paste, Tahini Paste"
+      },
+      "specifications": {
+        "type": ["object", "null"],
+        "title": "Specifications",
+        "description": "Product specifications (label: value).",
+        "example": {
+          "Ingredients": "100% roasted sesame seeds",
+          "Shelf Life": "12-24 months (unopened)"
+        }
+      },
+      "tradeInformation": {
+        "type": ["object", "null"],
+        "title": "Trade information",
+        "description": "Payment terms, supply ability, delivery time, markets (label: value).",
+        "example": {
+          "Delivery Time": "1 Days",
+          "Supply Ability": "5000 Per Day"
+        }
+      },
+      "productUrl": {
+        "type": ["string", "null"],
+        "title": "Product page",
+        "description": "TradeIndia product page.",
+        "example": "https://www.tradeindia.com/products/tahini-paste-c13453344.html"
+      },
+      "imageUrl": {
+        "type": ["string", "null"],
+        "title": "Image",
+        "description": "Product image.",
+        "example": "https://cpimg.tistatic.com/13453344/b/4/Tahini-Paste.jpeg"
+      },
+      "companyName": {
+        "type": ["string", "null"],
+        "title": "Company",
+        "description": "Seller company name.",
+        "example": "S V FOOD"
+      },
+      "companyId": {
+        "type": ["string", "null"],
+        "title": "Company ID",
+        "description": "TradeIndia seller profile ID.",
+        "example": "161606533"
+      },
+      "companyUrl": {
+        "type": ["string", "null"],
+        "title": "Company page",
+        "description": "Seller profile page on TradeIndia.",
+        "example": "https://www.tradeindia.com/s-v-food-161606533/"
+      },
+      "businessType": {
+        "type": ["string", "null"],
+        "title": "Business type",
+        "description": "Seller business type.",
+        "example": "Manufacturer | Supplier"
+      },
+      "city": {
+        "type": ["string", "null"],
+        "title": "City",
+        "description": "Seller city.",
+        "example": "Rajkot"
+      },
+      "state": {
+        "type": ["string", "null"],
+        "title": "State",
+        "description": "Seller state.",
+        "example": "Gujarat"
+      },
+      "country": {
+        "type": ["string", "null"],
+        "title": "Country",
+        "description": "Seller country.",
+        "example": "India"
+      },
+      "establishedYear": {
+        "type": ["number", "null"],
+        "title": "Established",
+        "description": "Year the company was established.",
+        "example": 2025
+      },
+      "memberSinceYears": {
+        "type": ["number", "null"],
+        "title": "Member years",
+        "description": "Years the seller has been a TradeIndia member.",
+        "example": 1
+      },
+      "isManufacturer": {
+        "type": ["boolean", "null"],
+        "title": "Manufacturer",
+        "description": "Seller is a manufacturer.",
+        "example": true
+      },
+      "isExporter": {
+        "type": ["boolean", "null"],
+        "title": "Exporter",
+        "description": "Seller is an exporter.",
+        "example": false
+      },
+      "isTrader": {
+        "type": ["boolean", "null"],
+        "title": "Trader",
+        "description": "Seller is a trader.",
+        "example": false
+      },
+      "isSupplier": {
+        "type": ["boolean", "null"],
+        "title": "Supplier",
+        "description": "Seller is a supplier.",
+        "example": true
+      },
+      "isDistributor": {
+        "type": ["boolean", "null"],
+        "title": "Distributor",
+        "description": "Seller is a distributor.",
+        "example": false
+      },
+      "isVerified": {
+        "type": ["boolean", "null"],
+        "title": "TI verified",
+        "description": "Seller has TradeIndia verification.",
+        "example": false
+      },
+      "hasTrustStamp": {
+        "type": ["boolean", "null"],
+        "title": "Trust stamp",
+        "description": "Seller has the TradeIndia trust stamp.",
+        "example": false
+      },
+      "isPremiumSeller": {
+        "type": ["boolean", "null"],
+        "title": "Premium seller",
+        "description": "Seller has a premium/super seller package.",
+        "example": false
+      },
+      "isPaidMember": {
+        "type": ["boolean", "null"],
+        "title": "Paid member",
+        "description": "Seller is a paid TradeIndia member.",
+        "example": true
+      },
+      "categoryPage": {
+        "type": ["string", "null"],
+        "title": "Category page",
+        "description": "Title of the category page the listing was on.",
+        "example": "Tahini Paste"
+      },
+      "categoryUrl": {
+        "type": ["string", "null"],
+        "title": "Category URL",
+        "description": "Category page the listing was on.",
+        "example": "https://www.tradeindia.com/manufacturers/tahini-paste.html"
+      },
+      "keyword": {
+        "type": ["string", "null"],
+        "title": "Keyword",
+        "description": "Input keyword that matched the category.",
+        "example": "tahini paste"
+      },
+      "scrapedAt": {
+        "type": ["string", "null"],
+        "title": "Scraped at",
+        "description": "When the listing was scraped (ISO 8601 UTC).",
+        "example": "2026-10-29T00:00:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Listings",
+      "transformation": {
+        "fields": [
+          "productName",
+          "price",
+          "currency",
+          "priceUnit",
+          "minOrderQuantity",
+          "companyName",
+          "businessType",
+          "city",
+          "state",
+          "establishedYear",
+          "isVerified",
+          "productUrl",
+          "imageUrl",
+          "scrapedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "productName": {
+            "label": "Product",
+            "format": "text"
+          },
+          "price": {
+            "label": "Price",
+            "format": "number"
+          },
+          "currency": {
+            "label": "Currency",
+            "format": "text"
+          },
+          "priceUnit": {
+            "label": "Price unit",
+            "format": "text"
+          },
+          "minOrderQuantity": {
+            "label": "Minimum order",
+            "format": "text"
+          },
+          "companyName": {
+            "label": "Company",
+            "format": "text"
+          },
+          "businessType": {
+            "label": "Business type",
+            "format": "text"
+          },
+          "city": {
+            "label": "City",
+            "format": "text"
+          },
+          "state": {
+            "label": "State",
+            "format": "text"
+          },
+          "establishedYear": {
+            "label": "Established",
+            "format": "number"
+          },
+          "isVerified": {
+            "label": "TI verified",
+            "format": "boolean"
+          },
+          "productUrl": {
+            "label": "Product page",
+            "format": "link"
+          },
+          "imageUrl": {
+            "label": "Image",
+            "format": "image"
+          },
+          "scrapedAt": {
+            "label": "Scraped at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

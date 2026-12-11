@@ -1,0 +1,397 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "krs": {
+        "type": "string",
+        "title": "KRS number",
+        "description": "10-digit KRS (National Court Register) number.",
+        "example": "0001276160"
+      },
+      "register": {
+        "type": "string",
+        "title": "Register",
+        "description": "P = entrepreneurs (companies), S = associations, foundations and other organisations.",
+        "example": "P"
+      },
+      "name": {
+        "type": ["string", "null"],
+        "title": "Name",
+        "description": "Registered name.",
+        "example": "PRIVATE WINE AGENCY SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ"
+      },
+      "legalForm": {
+        "type": ["string", "null"],
+        "title": "Legal form",
+        "description": "Legal form as registered, e.g. SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ (sp. z o.o.).",
+        "example": "SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ"
+      },
+      "nip": {
+        "type": ["string", "null"],
+        "title": "NIP",
+        "description": "Polish tax ID (NIP).",
+        "example": "8982339619"
+      },
+      "regon": {
+        "type": ["string", "null"],
+        "title": "REGON",
+        "description": "REGON statistical number, as published (14 digits).",
+        "example": "54606154000000"
+      },
+      "registrationDate": {
+        "type": ["string", "null"],
+        "title": "Registered",
+        "description": "Date of first KRS registration (YYYY-MM-DD).",
+        "example": "2026-10-29"
+      },
+      "voivodeship": {
+        "type": ["string", "null"],
+        "title": "Voivodeship",
+        "description": "Seat voivodeship (województwo).",
+        "example": "DOLNOŚLĄSKIE"
+      },
+      "county": {
+        "type": ["string", "null"],
+        "title": "County",
+        "description": "Seat county (powiat).",
+        "example": "WROCŁAW"
+      },
+      "municipality": {
+        "type": ["string", "null"],
+        "title": "Municipality",
+        "description": "Seat municipality (gmina).",
+        "example": "WROCŁAW"
+      },
+      "city": {
+        "type": ["string", "null"],
+        "title": "City",
+        "description": "Seat locality (miejscowość).",
+        "example": "WROCŁAW"
+      },
+      "street": {
+        "type": ["string", "null"],
+        "title": "Street",
+        "description": "Street of the registered address.",
+        "example": "UL. KSIĘCIA WITOLDA"
+      },
+      "buildingNumber": {
+        "type": ["string", "null"],
+        "title": "Building no.",
+        "description": "Building number.",
+        "example": "49"
+      },
+      "unitNumber": {
+        "type": ["string", "null"],
+        "title": "Unit no.",
+        "description": "Unit (apartment/office) number.",
+        "example": "15"
+      },
+      "postalCode": {
+        "type": ["string", "null"],
+        "title": "Postal code",
+        "description": "Postal code.",
+        "example": "50-202"
+      },
+      "postOffice": {
+        "type": ["string", "null"],
+        "title": "Post office",
+        "description": "Post office town.",
+        "example": "WROCŁAW"
+      },
+      "country": {
+        "type": ["string", "null"],
+        "title": "Country",
+        "description": "Country of the address.",
+        "example": "POLSKA"
+      },
+      "address": {
+        "type": ["string", "null"],
+        "title": "Address",
+        "description": "Full registered address on one line.",
+        "example": "UL. KSIĘCIA WITOLDA 49/15, 50-202 WROCŁAW, POLSKA"
+      },
+      "email": {
+        "type": ["string", "null"],
+        "title": "Email",
+        "description": "Company email address, when registered.",
+        "example": "BIURO@EXAMPLE.PL"
+      },
+      "www": {
+        "type": ["string", "null"],
+        "title": "Website",
+        "description": "Website, when registered.",
+        "example": "WWW.EXAMPLE.PL"
+      },
+      "eDeliveryAddress": {
+        "type": ["string", "null"],
+        "title": "e-Delivery address",
+        "description": "Address for electronic delivery (e-Doręczenia), when registered.",
+        "example": "AE:PL-48455-29659-VGUHA-29"
+      },
+      "shareCapital": {
+        "type": ["number", "null"],
+        "title": "Share capital",
+        "description": "Share capital (kapitał zakładowy) amount.",
+        "example": 6000
+      },
+      "shareCapitalCurrency": {
+        "type": ["string", "null"],
+        "title": "Capital currency",
+        "description": "Share capital currency.",
+        "example": "PLN"
+      },
+      "mainPkd": {
+        "type": ["string", "null"],
+        "title": "Main PKD",
+        "description": "Main activity PKD code.",
+        "example": "46.34.A"
+      },
+      "mainPkdDescription": {
+        "type": ["string", "null"],
+        "title": "Main activity",
+        "description": "Main activity description (Polish).",
+        "example": "SPRZEDAŻ HURTOWA NAPOJÓW ALKOHOLOWYCH"
+      },
+      "otherPkd": {
+        "type": "array",
+        "title": "Other PKD",
+        "description": "Other activities: {code, description}.",
+        "example": [
+          {
+            "code": "47.25.Z",
+            "description": "SPRZEDAŻ DETALICZNA NAPOJÓW ALKOHOLOWYCH I BEZALKOHOLOWYCH"
+          },
+          {
+            "code": "47.92.Z",
+            "description": "POŚREDNICTWO W SPRZEDAŻY DETALICZNEJ WYSPECJALIZOWANEJ"
+          }
+        ]
+      },
+      "pkdCodes": {
+        "type": "array",
+        "title": "PKD codes",
+        "description": "All PKD codes, main first.",
+        "example": ["46.34.A", "47.25.Z", "47.92.Z"]
+      },
+      "organisationPurpose": {
+        "type": ["string", "null"],
+        "title": "Purpose",
+        "description": "Statutory purpose of an organisation (register S).",
+        "example": "CELEM STOWARZYSZENIA JEST ..."
+      },
+      "publicBenefitOrganisation": {
+        "type": ["boolean", "null"],
+        "title": "Public benefit (OPP)",
+        "description": "Has public benefit organisation (OPP) status.",
+        "example": false
+      },
+      "representationBody": {
+        "type": ["string", "null"],
+        "title": "Representation body",
+        "description": "Body that represents the entity, e.g. ZARZĄD (management board).",
+        "example": "ZARZĄD"
+      },
+      "representationRules": {
+        "type": ["string", "null"],
+        "title": "Representation rules",
+        "description": "How the entity is represented (sposób reprezentacji).",
+        "example": "W PRZYPADKU ZARZĄDU JEDNOOSOBOWEGO DO REPREZENTOWANIA SPÓŁKI UPRAWNIONY JEST JEDYNY CZŁONEK ZARZĄDU SAMODZIELNIE. W PRZYPADKU ZARZĄDU WIELOOSOBOWEGO DO REPREZENTOWANIA SPÓŁKI UPRAWNIONY JEST KAŻDY Z CZŁONKÓW SAMODZIELNIE."
+      },
+      "boardMembers": {
+        "type": "array",
+        "title": "Board",
+        "description": "Representation body members: {name, function, suspended}. Names are masked by the register and kept as published.",
+        "example": [
+          {
+            "name": "V********** A*******",
+            "function": "PREZES ZARZĄDU",
+            "suspended": false
+          }
+        ]
+      },
+      "supervisoryBoard": {
+        "type": "array",
+        "title": "Supervisory board",
+        "description": "Supervisory body members: {name (masked), function = body name}.",
+        "example": [
+          {
+            "name": "L***** M*****",
+            "function": "RADA NADZORCZA",
+            "suspended": null
+          }
+        ]
+      },
+      "proxies": {
+        "type": "array",
+        "title": "Proxies",
+        "description": "Commercial proxies (prokurenci): {name (masked), function = proxy type}.",
+        "example": [
+          {
+            "name": "M***** M**** S*******",
+            "function": "ŁĄCZNA",
+            "suspended": null
+          }
+        ]
+      },
+      "filedDocuments": {
+        "type": "array",
+        "title": "Filed documents",
+        "description": "Notices of filed documents: {type, consolidated, filedOn, period}. Types: annualFinancialStatement, auditorReport, approvalResolution, managementReport.",
+        "example": [
+          {
+            "type": "annualFinancialStatement",
+            "consolidated": false,
+            "filedOn": "2026-07-09",
+            "period": "OD 01.01.2025 DO 31.12.2025"
+          }
+        ]
+      },
+      "latestFinancialStatementFiledOn": {
+        "type": ["string", "null"],
+        "title": "Last financials filed",
+        "description": "Filing date of the latest annual financial statement.",
+        "example": "2026-07-09"
+      },
+      "latestFinancialStatementPeriod": {
+        "type": ["string", "null"],
+        "title": "Last financials period",
+        "description": "Period of the latest annual financial statement, as published.",
+        "example": "OD 01.01.2025 DO 31.12.2025"
+      },
+      "section6Entries": {
+        "type": "array",
+        "title": "Section 6 entries",
+        "description": "Raw keys present in register section 6 (liquidation, bankruptcy, mergers, transformations).",
+        "example": ["polaczeniePodzialPrzeksztalcenie"]
+      },
+      "lastEntryNumber": {
+        "type": ["number", "null"],
+        "title": "Last entry no.",
+        "description": "Number of the latest register entry.",
+        "example": 3
+      },
+      "lastEntryDate": {
+        "type": ["string", "null"],
+        "title": "Last entry",
+        "description": "Date of the latest register entry.",
+        "example": "2026-10-30"
+      },
+      "lastEntryCaseNumber": {
+        "type": ["string", "null"],
+        "title": "Last entry case",
+        "description": "Court case number of the latest entry.",
+        "example": "WR.VI NS-REJ.KRS/37504/26/647/REGON"
+      },
+      "lastEntryCourt": {
+        "type": ["string", "null"],
+        "title": "Last entry court",
+        "description": "Court that made the latest entry.",
+        "example": null
+      },
+      "stateAsOf": {
+        "type": ["string", "null"],
+        "title": "State as of",
+        "description": "Date the extract reflects.",
+        "example": "2026-10-30"
+      },
+      "bulletinDates": {
+        "type": "array",
+        "title": "Changed on",
+        "description": "Biuletyn days (delta feed) on which the company had an entry.",
+        "example": ["2026-10-29"]
+      },
+      "sourceUrl": {
+        "type": "string",
+        "title": "Source",
+        "description": "Official KRS API URL of the extract.",
+        "example": "https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0001276160?rejestr=P&format=json"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped at",
+        "description": "When the record was fetched (ISO 8601 UTC).",
+        "example": "2026-11-01T12:00:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Companies",
+      "transformation": {
+        "fields": [
+          "krs",
+          "name",
+          "legalForm",
+          "nip",
+          "regon",
+          "registrationDate",
+          "city",
+          "mainPkd",
+          "shareCapital",
+          "email",
+          "www",
+          "lastEntryDate",
+          "sourceUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "krs": {
+            "label": "KRS number",
+            "format": "text"
+          },
+          "name": {
+            "label": "Name",
+            "format": "text"
+          },
+          "legalForm": {
+            "label": "Legal form",
+            "format": "text"
+          },
+          "nip": {
+            "label": "NIP",
+            "format": "text"
+          },
+          "regon": {
+            "label": "REGON",
+            "format": "text"
+          },
+          "registrationDate": {
+            "label": "Registered",
+            "format": "date"
+          },
+          "city": {
+            "label": "City",
+            "format": "text"
+          },
+          "mainPkd": {
+            "label": "Main PKD",
+            "format": "text"
+          },
+          "shareCapital": {
+            "label": "Share capital",
+            "format": "number"
+          },
+          "email": {
+            "label": "Email",
+            "format": "text"
+          },
+          "www": {
+            "label": "Website",
+            "format": "text"
+          },
+          "lastEntryDate": {
+            "label": "Last entry",
+            "format": "date"
+          },
+          "sourceUrl": {
+            "label": "Source",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

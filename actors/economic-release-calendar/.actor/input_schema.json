@@ -1,0 +1,190 @@
+{
+  "title": "Economic Release Calendar input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "<b>Calendar</b>: one row per scheduled release in the date window. <b>Changes</b>: compares with the previous run (same state key) and outputs only releases that were added, removed, rescheduled or changed status. The first changes run saves a baseline and outputs nothing.",
+      "editor": "select",
+      "enum": ["calendar", "changes"],
+      "enumTitles": ["Calendar", "Changes since last run"],
+      "default": "calendar",
+      "prefill": "calendar"
+    },
+    "countries": {
+      "title": "Countries",
+      "type": "array",
+      "description": "Keep only these countries. Empty: all. <b>EA</b> is the euro area (Eurostat euro indicators: HICP, GDP, unemployment...); <b>EU</b> holds the other Eurostat releases, output only with Include other releases.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["US", "GB", "CA", "AU", "EA", "EU"],
+        "enumTitles": [
+          "United States",
+          "United Kingdom",
+          "Canada",
+          "Australia",
+          "Euro area (Eurostat euro indicators)",
+          "European Union (other Eurostat releases)"
+        ]
+      },
+      "sectionCaption": "Filters"
+    },
+    "agencies": {
+      "title": "Agencies",
+      "type": "array",
+      "description": "Keep only these agencies. Empty: all. BLS dates come from the OMB schedule (bls.gov is not read).",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "BLS",
+          "CENSUS",
+          "BEA",
+          "FED",
+          "ONS",
+          "STATCAN",
+          "ABS",
+          "EUROSTAT"
+        ],
+        "enumTitles": [
+          "US Bureau of Labor Statistics",
+          "US Census Bureau",
+          "US Bureau of Economic Analysis",
+          "Federal Reserve (FOMC, G.17, G.19)",
+          "UK Office for National Statistics",
+          "Statistics Canada",
+          "Australian Bureau of Statistics",
+          "Eurostat (euro area and EU)"
+        ]
+      }
+    },
+    "indicators": {
+      "title": "Indicators",
+      "type": "array",
+      "description": "Keep only these normalized indicators, e.g. <code>cpi</code>, <code>employment-situation</code>, <code>gdp</code>, <code>retail-sales</code>, <code>fomc-decision</code>, <code>hicp-flash</code> (euro area). Empty: every recognized headline indicator.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "advance-indicators",
+          "balance-of-payments",
+          "building-approvals",
+          "building-permits",
+          "business-conditions",
+          "business-formation",
+          "business-indicators",
+          "business-inventories",
+          "business-investment",
+          "capex",
+          "construction-output",
+          "construction-spending",
+          "construction-work-done",
+          "consumer-credit",
+          "corporate-profits",
+          "cpi",
+          "durable-goods",
+          "eci",
+          "employment-situation",
+          "factory-orders",
+          "fomc-decision",
+          "gdp",
+          "gdp-flash",
+          "gdp-monthly",
+          "govt-bond-yields",
+          "hicp",
+          "hicp-flash",
+          "house-prices",
+          "household-spending",
+          "housing-starts",
+          "housing-vacancies",
+          "import-export-prices",
+          "import-prices",
+          "index-of-production",
+          "index-of-services",
+          "industrial-prices",
+          "industrial-production",
+          "interest-rates-3m",
+          "international-securities",
+          "international-trade",
+          "international-transactions",
+          "job-vacancies",
+          "labour-cost-index",
+          "labour-force",
+          "labour-force-detailed",
+          "labour-force-survey",
+          "labour-market",
+          "manufacturing-sales",
+          "new-home-sales",
+          "new-housing-prices",
+          "payroll-employment",
+          "personal-income",
+          "ppi",
+          "productivity",
+          "productivity-costs",
+          "public-finances",
+          "qfr-manufacturing",
+          "qfr-retail",
+          "quarterly-services",
+          "real-earnings",
+          "retail-sales",
+          "services-production",
+          "trade",
+          "unemployment",
+          "wage-price-index",
+          "wholesale-trade"
+        ]
+      }
+    },
+    "includeOtherReleases": {
+      "title": "Include other releases",
+      "type": "boolean",
+      "description": "Also output releases without a normalized indicator (ONS, Statistics Canada, ABS and Eurostat publish dozens of smaller statistical releases a week). Ignored when Indicators is set.",
+      "default": false
+    },
+    "dateFrom": {
+      "title": "Date from",
+      "type": "string",
+      "description": "First release date (YYYY-MM-DD, local date of the release). Empty: today.",
+      "editor": "textfield",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+      "sectionCaption": "Date window"
+    },
+    "dateTo": {
+      "title": "Date to",
+      "type": "string",
+      "description": "Last release date, inclusive. Empty: 30 days after Date from. At most 400 days. Statistics Canada lists two weeks ahead, Eurostat about a year, ABS about six months, the OMB schedule the current and next year.",
+      "editor": "textfield",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+    },
+    "outputFormat": {
+      "title": "Output format",
+      "type": "string",
+      "description": "<b>Dataset</b>: rows only. <b>Dataset + ICS</b>: also saves the releases as an iCalendar file (<code>calendar.ics</code>) in the run's key-value store, for Google Calendar, Outlook or Apple Calendar.",
+      "editor": "select",
+      "enum": ["dataset", "datasetAndIcs"],
+      "enumTitles": ["Dataset", "Dataset + ICS file"],
+      "default": "dataset",
+      "sectionCaption": "Output"
+    },
+    "stateKey": {
+      "title": "State key",
+      "type": "string",
+      "description": "Changes mode: name of the saved snapshot. Use one key per schedule or filter set; changing the filters under the same key starts a new baseline.",
+      "editor": "textfield",
+      "default": "default"
+    },
+    "maxItems": {
+      "title": "Max rows",
+      "type": "integer",
+      "description": "Stop after this many rows. Each row is billed once.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 20000,
+      "default": 1000,
+      "prefill": 100
+    }
+  }
+}

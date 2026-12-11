@@ -1,0 +1,321 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "doi": {
+        "type": "string",
+        "title": "DOI",
+        "description": "DOI, lower-cased.",
+        "example": "10.1007/s00339-026-10390-y"
+      },
+      "url": {
+        "type": ["string", "null"],
+        "title": "DOI link",
+        "description": "https://doi.org link.",
+        "example": "https://doi.org/10.1007/s00339-026-10390-y"
+      },
+      "title": {
+        "type": ["string", "null"],
+        "title": "Title",
+        "description": "Title as plain text (markup removed).",
+        "example": "Retraction Note: In vitro assessment of the bioactivity of borate-based bioactive glasses"
+      },
+      "subtitle": {
+        "type": ["string", "null"],
+        "title": "Subtitle",
+        "description": "Subtitle, when given.",
+        "example": null
+      },
+      "type": {
+        "type": ["string", "null"],
+        "title": "Type",
+        "description": "Crossref work type, e.g. journal-article, posted-content, book-chapter.",
+        "example": "journal-article"
+      },
+      "authors": {
+        "type": "array",
+        "title": "Authors",
+        "description": "Authors in order: given, family, name (group authors), orcid, sequence, affiliations (name, ror).",
+        "example": [
+          {
+            "given": "Mollie R.",
+            "family": "Cummins",
+            "name": null,
+            "orcid": "https://orcid.org/0000-0001-7078-8479",
+            "sequence": "additional",
+            "affiliations": [
+              {
+                "name": "Department of Biomedical Informatics, University of Utah",
+                "ror": null
+              }
+            ]
+          }
+        ],
+        "items": { "type": "object" }
+      },
+      "authorNames": {
+        "type": "array",
+        "title": "Author names",
+        "description": "Author display names in order.",
+        "example": ["Stein H. Ingebretsen", "Ram Gouripeddi"],
+        "items": { "type": "string" }
+      },
+      "containerTitle": {
+        "type": ["string", "null"],
+        "title": "Journal / container",
+        "description": "Journal, book or proceedings title.",
+        "example": "Applied Physics A"
+      },
+      "shortContainerTitle": {
+        "type": ["string", "null"],
+        "title": "Short journal title",
+        "description": "Abbreviated container title.",
+        "example": "Appl. Phys. A"
+      },
+      "issns": {
+        "type": "array",
+        "title": "ISSNs",
+        "description": "All ISSNs of the journal.",
+        "example": ["0947-8396", "1432-0630"],
+        "items": { "type": "string" }
+      },
+      "issnPrint": {
+        "type": ["string", "null"],
+        "title": "Print ISSN",
+        "description": "Print ISSN, when typed.",
+        "example": "0947-8396"
+      },
+      "issnElectronic": {
+        "type": ["string", "null"],
+        "title": "Electronic ISSN",
+        "description": "Electronic ISSN, when typed.",
+        "example": "1432-0630"
+      },
+      "isbns": {
+        "type": "array",
+        "title": "ISBNs",
+        "description": "ISBNs (books and chapters).",
+        "example": [],
+        "items": { "type": "string" }
+      },
+      "publisher": {
+        "type": ["string", "null"],
+        "title": "Publisher",
+        "description": "Publisher name.",
+        "example": "Springer Science and Business Media LLC"
+      },
+      "memberId": {
+        "type": ["string", "null"],
+        "title": "Member ID",
+        "description": "Crossref member (publisher account) ID.",
+        "example": "297"
+      },
+      "prefix": {
+        "type": ["string", "null"],
+        "title": "DOI prefix",
+        "description": "DOI prefix.",
+        "example": "10.1007"
+      },
+      "publishedDate": {
+        "type": ["string", "null"],
+        "title": "Published",
+        "description": "Earliest publication date: YYYY-MM-DD, YYYY-MM or YYYY.",
+        "example": "2026-10-28"
+      },
+      "publishedPrintDate": {
+        "type": ["string", "null"],
+        "title": "Published in print",
+        "description": "Print publication date.",
+        "example": null
+      },
+      "publishedOnlineDate": {
+        "type": ["string", "null"],
+        "title": "Published online",
+        "description": "Online publication date.",
+        "example": "2026-10-28"
+      },
+      "createdAt": {
+        "type": ["string", "null"],
+        "title": "Created",
+        "description": "When the DOI was first registered (ISO 8601).",
+        "example": "2026-10-28T06:12:40Z"
+      },
+      "depositedAt": {
+        "type": ["string", "null"],
+        "title": "Deposited",
+        "description": "When the metadata was last deposited.",
+        "example": "2026-10-28T06:12:43Z"
+      },
+      "indexedAt": {
+        "type": ["string", "null"],
+        "title": "Indexed",
+        "description": "When Crossref last indexed the work.",
+        "example": "2026-10-28T06:50:11Z"
+      },
+      "volume": {
+        "type": ["string", "null"],
+        "title": "Volume",
+        "description": "Volume.",
+        "example": "132"
+      },
+      "issue": {
+        "type": ["string", "null"],
+        "title": "Issue",
+        "description": "Issue.",
+        "example": "11"
+      },
+      "page": {
+        "type": ["string", "null"],
+        "title": "Pages",
+        "description": "Page range.",
+        "example": "219-224"
+      },
+      "articleNumber": {
+        "type": ["string", "null"],
+        "title": "Article number",
+        "description": "Article number (e-location ID).",
+        "example": "812"
+      },
+      "subjects": {
+        "type": "array",
+        "title": "Subjects",
+        "description": "Subject areas, when given.",
+        "example": [],
+        "items": { "type": "string" }
+      },
+      "referencesCount": {
+        "type": ["number", "null"],
+        "title": "References",
+        "description": "Number of references the work cites.",
+        "example": 0
+      },
+      "citedByCount": {
+        "type": ["number", "null"],
+        "title": "Cited by",
+        "description": "Times cited by other Crossref works.",
+        "example": 0
+      },
+      "funders": {
+        "type": "array",
+        "title": "Funders",
+        "description": "Funders: name, id (Funder Registry DOI or ROR) and award numbers.",
+        "example": [
+          {
+            "name": "National Science Foundation",
+            "id": "10.13039/100000001",
+            "awards": ["2112345"]
+          }
+        ],
+        "items": { "type": "object" }
+      },
+      "licenses": {
+        "type": "array",
+        "title": "Licences",
+        "description": "Licence URLs with start date, content version (vor, am, tdm) and embargo days.",
+        "example": [
+          {
+            "url": "http://creativecommons.org/licenses/by/4.0/",
+            "start": "2026-10-29",
+            "contentVersion": "vor",
+            "delayInDays": 0
+          }
+        ],
+        "items": { "type": "object" }
+      },
+      "fullTextLinks": {
+        "type": "array",
+        "title": "Full-text links",
+        "description": "Publisher full-text links (url, contentType, contentVersion, intendedApplication).",
+        "example": [
+          {
+            "url": "https://link.springer.com/content/pdf/10.1007/s00339-026-10390-y.pdf",
+            "contentType": "application/pdf",
+            "contentVersion": "vor",
+            "intendedApplication": "text-mining"
+          }
+        ],
+        "items": { "type": "object" }
+      },
+      "updateTo": {
+        "type": "array",
+        "title": "Updates",
+        "description": "Works this one updates (for notices): doi, type (retraction, correction, erratum...), label, source, date.",
+        "example": [
+          {
+            "doi": "10.1007/s00339-025-08876-2",
+            "type": "retraction",
+            "label": "Retraction",
+            "source": "publisher",
+            "date": "2026-10-26"
+          }
+        ],
+        "items": { "type": "object" }
+      },
+      "updatedBy": {
+        "type": "array",
+        "title": "Updated by",
+        "description": "Notices that update this work (retractions, corrections...).",
+        "example": [],
+        "items": { "type": "object" }
+      },
+      "retractedDois": {
+        "type": "array",
+        "title": "Retracted DOIs",
+        "description": "DOIs this notice retracts.",
+        "example": ["10.1007/s00339-025-08876-2"],
+        "items": { "type": "string" }
+      },
+      "isRetracted": {
+        "type": "boolean",
+        "title": "Retracted",
+        "description": "True when a retraction notice updates this work.",
+        "example": false
+      },
+      "updatePolicy": {
+        "type": ["string", "null"],
+        "title": "Crossmark policy",
+        "description": "Crossmark update policy link.",
+        "example": "https://doi.org/10.1007/springer_crossmark_policy"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped at",
+        "description": "When the work was fetched (ISO 8601 UTC).",
+        "example": "2026-11-02T12:00:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Works",
+      "transformation": {
+        "fields": [
+          "doi",
+          "title",
+          "type",
+          "containerTitle",
+          "publisher",
+          "publishedDate",
+          "citedByCount",
+          "retractedDois",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "doi": { "label": "DOI", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "type": { "label": "Type", "format": "text" },
+          "containerTitle": { "label": "Journal", "format": "text" },
+          "publisher": { "label": "Publisher", "format": "text" },
+          "publishedDate": { "label": "Published", "format": "text" },
+          "citedByCount": { "label": "Cited by", "format": "number" },
+          "retractedDois": { "label": "Retracts", "format": "array" },
+          "url": { "label": "Link", "format": "link" }
+        }
+      }
+    }
+  }
+}

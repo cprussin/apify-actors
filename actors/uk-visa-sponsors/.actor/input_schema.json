@@ -1,0 +1,95 @@
+{
+  "title": "UK Visa Sponsors input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "<b>Search</b>: every sponsor on today's register that matches the filters. <b>Changes</b>: only sponsors added, removed or re-rated since this actor's previous Changes run with the same filters (the first run saves a baseline and outputs nothing). Schedule Changes daily for a revocation and downgrade feed.",
+      "editor": "select",
+      "enum": ["search", "changes"],
+      "enumTitles": ["Search the register", "Changes since last run"],
+      "default": "search",
+      "prefill": "search",
+      "sectionCaption": "What to get"
+    },
+    "organisationName": {
+      "title": "Organisation name contains",
+      "type": "string",
+      "description": "Words that must all appear in the organisation name (case-insensitive), e.g. <code>google</code> or <code>care home</code>. Leave empty for all sponsors.",
+      "editor": "textfield"
+    },
+    "towns": {
+      "title": "Towns / cities",
+      "type": "array",
+      "description": "Exact town or city names as on the register (case-insensitive), e.g. <code>London</code>, <code>Manchester</code>. Sponsors in any listed town match.",
+      "editor": "stringList",
+      "prefill": ["Cambridge"]
+    },
+    "counties": {
+      "title": "Counties",
+      "type": "array",
+      "description": "Exact county names (case-insensitive), e.g. <code>Surrey</code>, <code>West Midlands</code>. Most sponsors leave the county blank, so prefer towns.",
+      "editor": "stringList"
+    },
+    "routes": {
+      "title": "Visa routes",
+      "type": "array",
+      "description": "Route names or parts of them (case-insensitive), e.g. <code>Skilled Worker</code>, <code>Global Business Mobility</code>, <code>Creative Worker</code>, <code>Scale-up</code>, <code>Seasonal Worker</code>.",
+      "editor": "stringList",
+      "prefill": ["Skilled Worker"]
+    },
+    "ratings": {
+      "title": "Ratings",
+      "type": "array",
+      "description": "Licence ratings to keep. B-rated sponsors are on an action plan and may not assign new certificates. With routes, the route and rating must be on the same licence.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "A",
+          "B",
+          "A (Premium)",
+          "A (SME+)",
+          "UK Expansion Worker: Provisional"
+        ],
+        "enumTitles": [
+          "A rating",
+          "B rating (action plan)",
+          "A (Premium)",
+          "A (SME+)",
+          "UK Expansion Worker: Provisional"
+        ]
+      }
+    },
+    "changeTypes": {
+      "title": "Change types (Changes mode)",
+      "type": "array",
+      "description": "Which changes to output in Changes mode. <b>Rating changed</b> covers A→B downgrades and upgrades back to A.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["added", "removed", "ratingChanged", "routesChanged"],
+        "enumTitles": [
+          "Newly licensed",
+          "Removed (revoked or surrendered)",
+          "Rating changed",
+          "Routes added or dropped"
+        ]
+      },
+      "default": ["added", "removed", "ratingChanged"]
+    },
+    "maxItems": {
+      "title": "Max records",
+      "type": "integer",
+      "description": "Stop after this many records. Each record is billed once. In Changes mode the snapshot only advances when every change was output.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 200000,
+      "default": 1000,
+      "prefill": 50,
+      "sectionCaption": "Output"
+    }
+  }
+}

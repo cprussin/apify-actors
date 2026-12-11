@@ -1,0 +1,238 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "ein": {
+        "type": "string",
+        "title": "EIN",
+        "description": "Employer Identification Number, 9 digits.",
+        "example": "237111782"
+      },
+      "einFormatted": {
+        "type": "string",
+        "title": "EIN (formatted)",
+        "description": "EIN as XX-XXXXXXX.",
+        "example": "23-7111782"
+      },
+      "name": {
+        "type": ["string", "null"],
+        "title": "Name",
+        "description": "Organization name.",
+        "example": "Yolo Food Bank"
+      },
+      "careOfName": {
+        "type": ["string", "null"],
+        "title": "Care of",
+        "description": "In-care-of name, if any.",
+        "example": null
+      },
+      "address": {
+        "type": ["string", "null"],
+        "title": "Address",
+        "description": "Street address (IRS master file).",
+        "example": "233 HARTER AVE"
+      },
+      "city": {
+        "type": ["string", "null"],
+        "title": "City",
+        "description": "City.",
+        "example": "Woodland"
+      },
+      "state": {
+        "type": ["string", "null"],
+        "title": "State",
+        "description": "State code.",
+        "example": "CA"
+      },
+      "zip": {
+        "type": ["string", "null"],
+        "title": "ZIP",
+        "description": "ZIP code.",
+        "example": "95776-5917"
+      },
+      "nteeCode": {
+        "type": ["string", "null"],
+        "title": "NTEE code",
+        "description": "National Taxonomy of Exempt Entities code.",
+        "example": "K31Z"
+      },
+      "nteeCategory": {
+        "type": ["string", "null"],
+        "title": "Category",
+        "description": "NTEE major group name.",
+        "example": "Food, Agriculture & Nutrition"
+      },
+      "subsectionCode": {
+        "type": ["number", "null"],
+        "title": "Subsection",
+        "description": "IRS 501(c) subsection number.",
+        "example": 3
+      },
+      "taxExemptStatus": {
+        "type": ["string", "null"],
+        "title": "Exempt status",
+        "description": "e.g. 501(c)(3).",
+        "example": "501(c)(3)"
+      },
+      "deductibleDonations": {
+        "type": ["boolean", "null"],
+        "title": "Deductible",
+        "description": "Donations are tax-deductible.",
+        "example": true
+      },
+      "rulingDate": {
+        "type": ["string", "null"],
+        "title": "Ruling date",
+        "description": "Date of the IRS exemption ruling.",
+        "example": "1971-05-01"
+      },
+      "revenueAmount": {
+        "type": ["number", "null"],
+        "title": "Revenue (BMF)",
+        "description": "Revenue from the IRS Business Master File (latest return).",
+        "example": 20328084
+      },
+      "incomeAmount": {
+        "type": ["number", "null"],
+        "title": "Income (BMF)",
+        "description": "Income from the IRS Business Master File.",
+        "example": 20430551
+      },
+      "assetAmount": {
+        "type": ["number", "null"],
+        "title": "Assets (BMF)",
+        "description": "Assets from the IRS Business Master File.",
+        "example": 18624049
+      },
+      "latestFiling": {
+        "type": ["object", "null"],
+        "title": "Latest 990",
+        "description": "Newest Form 990 with financial data: tax year, form, revenue, expenses, assets, liabilities, net assets, contributions, officer compensation, PDF link.",
+        "example": {
+          "taxYear": 2024,
+          "taxPeriod": "2025-06",
+          "formType": "990",
+          "totalRevenue": 20328084,
+          "totalExpenses": 19876543,
+          "totalAssets": 18624049,
+          "totalLiabilities": 7012345,
+          "netAssets": 11611704,
+          "contributions": 19700000,
+          "programServiceRevenue": 280000,
+          "investmentIncome": 190000,
+          "officerCompensation": 158000,
+          "otherSalaries": 2900000,
+          "fundraisingExpenses": 0,
+          "pdfUrl": "https://projects.propublica.org/nonprofits/download-filing?path=..."
+        }
+      },
+      "filings": {
+        "type": "array",
+        "title": "990 history",
+        "description": "Most recent Form 990 years with financial data (newest first).",
+        "example": [
+          {
+            "taxYear": 2024,
+            "taxPeriod": "2025-06",
+            "formType": "990",
+            "totalRevenue": 20328084,
+            "totalExpenses": 19876543,
+            "totalAssets": 18624049,
+            "totalLiabilities": 7012345,
+            "netAssets": 11611704,
+            "contributions": 19700000,
+            "programServiceRevenue": 280000,
+            "investmentIncome": 190000,
+            "officerCompensation": 158000,
+            "otherSalaries": 2900000,
+            "fundraisingExpenses": 0,
+            "pdfUrl": "https://projects.propublica.org/nonprofits/download-filing?path=..."
+          }
+        ]
+      },
+      "otherFilingYears": {
+        "type": "array",
+        "title": "Other filing years",
+        "description": "Years with a filing PDF but no extracted financials.",
+        "example": [2025]
+      },
+      "profileUrl": {
+        "type": "string",
+        "title": "Profile",
+        "description": "ProPublica Nonprofit Explorer page.",
+        "example": "https://projects.propublica.org/nonprofits/organizations/237111782"
+      },
+      "dataUpdatedAt": {
+        "type": ["string", "null"],
+        "title": "Updated",
+        "description": "When ProPublica last updated the record.",
+        "example": "2026-10-21T13:29:46.613Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Nonprofits",
+      "transformation": {
+        "fields": [
+          "name",
+          "einFormatted",
+          "city",
+          "state",
+          "nteeCategory",
+          "taxExemptStatus",
+          "revenueAmount",
+          "assetAmount",
+          "latestFiling",
+          "profileUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "name": {
+            "label": "Name",
+            "format": "text"
+          },
+          "einFormatted": {
+            "label": "EIN",
+            "format": "text"
+          },
+          "city": {
+            "label": "City",
+            "format": "text"
+          },
+          "state": {
+            "label": "State",
+            "format": "text"
+          },
+          "nteeCategory": {
+            "label": "Category",
+            "format": "text"
+          },
+          "taxExemptStatus": {
+            "label": "Status",
+            "format": "text"
+          },
+          "revenueAmount": {
+            "label": "Revenue ($)",
+            "format": "number"
+          },
+          "assetAmount": {
+            "label": "Assets ($)",
+            "format": "number"
+          },
+          "latestFiling": {
+            "label": "Latest 990",
+            "format": "object"
+          },
+          "profileUrl": {
+            "label": "Profile",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

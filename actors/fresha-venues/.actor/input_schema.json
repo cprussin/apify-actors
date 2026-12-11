@@ -1,0 +1,50 @@
+{
+  "title": "Fresha Venues Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "countryCode": {
+      "title": "Country code",
+      "type": "string",
+      "description": "Two-letter ISO country code: <code>gb</code>, <code>us</code>, <code>au</code>, <code>ca</code>, <code>ie</code>, <code>ae</code>, <code>nl</code>, <code>de</code>, <code>za</code>, ... The actor walks Fresha's venue sitemap for that country. <code>uk</code> is read as <code>gb</code>. Leave it and <code>venueUrls</code> empty to run the example search (gb, London).",
+      "editor": "textfield",
+      "prefill": "gb",
+      "pattern": "^[A-Za-z]{2}$",
+      "sectionCaption": "What to scrape"
+    },
+    "cityFilter": {
+      "title": "City",
+      "type": "string",
+      "description": "Optional city, e.g. <code>London</code>, <code>Manchester</code>, <code>Dubai</code>, <code>Sydney</code>. Matched against the venue URL and then its address (venues elsewhere are skipped and not billed). Empty: the whole country.",
+      "editor": "textfield",
+      "prefill": "London"
+    },
+    "venueUrls": {
+      "title": "Venue URLs",
+      "type": "array",
+      "description": "Optional Fresha venue pages, e.g. <code>https://www.fresha.com/a/the-floating-spa-birmingham-23-24-hall-street-sn4l8c7f</code>.",
+      "editor": "stringList"
+    },
+    "maxItems": {
+      "title": "Max venues",
+      "type": "integer",
+      "description": "Stop after this many venues in total. Each venue is billed as one event.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 20,
+      "prefill": 10,
+      "sectionCaption": "Limits"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "description": "Not needed: Fresha answers direct requests. With Apify Proxy, venue pages fall back to direct requests if the proxy keeps failing.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": false
+      },
+      "sectionCaption": "Advanced"
+    }
+  }
+}

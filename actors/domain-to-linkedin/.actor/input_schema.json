@@ -1,0 +1,35 @@
+{
+  "title": "Domain to LinkedIn input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Company domains or URLs",
+      "type": "array",
+      "description": "Company websites, one per line: a domain (<code>example.com</code>) or a URL (<code>https://www.example.com</code>). One output row per domain. Only rows with a LinkedIn company URL are billed.",
+      "editor": "stringList",
+      "prefill": ["stripe.com"],
+      "sectionCaption": "What to resolve"
+    },
+    "maxPagesPerDomain": {
+      "title": "Max pages per domain",
+      "type": "integer",
+      "description": "HTML pages read per domain, home page included. After the home page the actor reads its about / company / contact links, then /about and /contact, and stops at the first page with a LinkedIn company link.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 3,
+      "sectionCaption": "Advanced"
+    },
+    "maxConcurrency": {
+      "title": "Max concurrency",
+      "type": "integer",
+      "description": "Domains processed in parallel. Requests to one website are always sent one at a time, at least 1 s apart (longer when robots.txt sets a Crawl-delay).",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 5
+    }
+  },
+  "required": ["domains"]
+}

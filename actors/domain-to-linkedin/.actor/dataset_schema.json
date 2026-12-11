@@ -1,0 +1,130 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "input": {
+        "type": "string",
+        "title": "Input",
+        "description": "The domain or URL as given in the input.",
+        "example": "stripe.com"
+      },
+      "domain": {
+        "type": ["string", "null"],
+        "title": "Domain",
+        "description": "Domain without www. (null for invalid input lines).",
+        "example": "stripe.com"
+      },
+      "status": {
+        "type": "string",
+        "title": "Status",
+        "description": "found, not_found, skipped_robots (robots.txt disallows the pages, names a Claude crawler or can't be verified) or error.",
+        "example": "found"
+      },
+      "linkedinCompanyUrl": {
+        "type": ["string", "null"],
+        "title": "LinkedIn company URL",
+        "description": "Normalized LinkedIn company page: https://www.linkedin.com/company/<slug>. School and showcase pages are normalized to the same form.",
+        "example": "https://www.linkedin.com/company/stripe"
+      },
+      "slug": {
+        "type": ["string", "null"],
+        "title": "LinkedIn slug",
+        "description": "The company's LinkedIn vanity name (lower case) or numeric ID.",
+        "example": "stripe"
+      },
+      "matchMethod": {
+        "type": ["string", "null"],
+        "title": "Match method",
+        "description": "json-ld (the site's Organization JSON-LD sameAs) or anchor (a link on the page).",
+        "example": "json-ld"
+      },
+      "evidenceUrl": {
+        "type": ["string", "null"],
+        "title": "Evidence page",
+        "description": "The company page the LinkedIn URL was found on, for verification.",
+        "example": "https://stripe.com/"
+      },
+      "otherSocials": {
+        "type": "object",
+        "title": "Other socials",
+        "description": "Other official profiles found on the same pages: x, facebook, instagram, youtube, github, tiktok (each a canonical URL or null).",
+        "example": {
+          "x": "https://x.com/stripe",
+          "facebook": "https://www.facebook.com/StripeHQ",
+          "instagram": "https://www.instagram.com/stripehq",
+          "youtube": "https://www.youtube.com/@stripe",
+          "github": "https://github.com/stripe",
+          "tiktok": null
+        }
+      },
+      "pagesFetched": {
+        "type": "number",
+        "title": "Pages fetched",
+        "description": "HTML pages requested for this domain (robots.txt and redirects not counted).",
+        "example": 1
+      },
+      "error": {
+        "type": ["string", "null"],
+        "title": "Error",
+        "description": "Why the domain was skipped or failed, else null.",
+        "example": null
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped at",
+        "description": "When the domain was processed (ISO 8601).",
+        "example": "2026-11-08T12:00:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "LinkedIn companies",
+      "transformation": {
+        "fields": [
+          "domain",
+          "status",
+          "linkedinCompanyUrl",
+          "matchMethod",
+          "evidenceUrl",
+          "otherSocials",
+          "error"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": {
+            "label": "Domain",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "linkedinCompanyUrl": {
+            "label": "LinkedIn company",
+            "format": "link"
+          },
+          "matchMethod": {
+            "label": "Match",
+            "format": "text"
+          },
+          "evidenceUrl": {
+            "label": "Evidence page",
+            "format": "link"
+          },
+          "otherSocials": {
+            "label": "Other socials",
+            "format": "object"
+          },
+          "error": {
+            "label": "Error",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

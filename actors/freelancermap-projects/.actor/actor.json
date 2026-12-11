@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "freelancermap-projects",
+  "title": "freelancermap Projects Scraper: DACH IT Freelance Projects",
+  "description": "IT freelance projects from freelancermap.de, .at, .ch and .com: title, client or agency, posted and valid-through dates, remote/hybrid/onsite, location, country, skills, description. New-since-last-run mode, de-duplicated across domains. $3 per 1,000 projects.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "defaultMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

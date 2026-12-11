@@ -1,0 +1,316 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "entryNumber": {
+        "type": "number",
+        "title": "Entry no.",
+        "description": "BORME entry number (sequential within the year).",
+        "example": 488738
+      },
+      "companyName": {
+        "type": "string",
+        "title": "Company",
+        "description": "Company name as published (before any name change in this entry).",
+        "example": "ARBELIAMA SL"
+      },
+      "legalForm": {
+        "type": ["string", "null"],
+        "title": "Legal form",
+        "description": "SL, SLU, SA, SAU, SLP, SLL, SLNE, SAL, COOP, SRC, SCOM or AIE, from the name suffix.",
+        "example": "SL"
+      },
+      "inLiquidation": {
+        "type": "boolean",
+        "title": "In liquidation",
+        "description": "Name ends with EN LIQUIDACION.",
+        "example": false
+      },
+      "actKeys": {
+        "type": "array",
+        "title": "Act keys",
+        "description": "Machine keys of the acts in this entry (see input Act types).",
+        "example": [
+          "constitution",
+          "soleShareholderDeclaration",
+          "appointments"
+        ]
+      },
+      "actTypes": {
+        "type": "array",
+        "title": "Acts",
+        "description": "Acts in this entry, as titled in the BORME.",
+        "example": [
+          "Constitución",
+          "Declaración de unipersonalidad",
+          "Nombramientos"
+        ]
+      },
+      "acts": {
+        "type": "array",
+        "title": "Act details",
+        "description": "Each act: {key, label, details}. details holds the published text only for acts about the company itself (address, object, name, capital, dissolution, mergers...); null for acts that name people.",
+        "example": [
+          {
+            "key": "constitution",
+            "label": "Constitución",
+            "details": null
+          }
+        ]
+      },
+      "operationsStartDate": {
+        "type": ["string", "null"],
+        "title": "Operations start",
+        "description": "Constitución: start of operations (YYYY-MM-DD).",
+        "example": "2026-10-06"
+      },
+      "objectSocial": {
+        "type": ["string", "null"],
+        "title": "Company object",
+        "description": "Constitución: objeto social (as published, often truncated by the BORME).",
+        "example": "-CNAE 64.21-: Actividades de las sociedades holding"
+      },
+      "cnae": {
+        "type": "array",
+        "title": "CNAE",
+        "description": "4-digit CNAE codes mentioned in the object, when any.",
+        "example": ["6421"]
+      },
+      "address": {
+        "type": ["string", "null"],
+        "title": "Address",
+        "description": "Constitución: registered address (domicilio).",
+        "example": "AVDA DE ALICANTE 132 (ELCHE)"
+      },
+      "postalCode": {
+        "type": ["string", "null"],
+        "title": "Postcode",
+        "description": "5-digit postcode in the address or new address, when published.",
+        "example": "03203"
+      },
+      "municipality": {
+        "type": ["string", "null"],
+        "title": "Municipality",
+        "description": "Municipality (in brackets at the end of the address).",
+        "example": "ELCHE"
+      },
+      "capitalEur": {
+        "type": ["number", "null"],
+        "title": "Capital (EUR)",
+        "description": "Constitución: share capital in euros.",
+        "example": 4047000
+      },
+      "newAddress": {
+        "type": ["string", "null"],
+        "title": "New address",
+        "description": "Cambio de domicilio social: the new address.",
+        "example": null
+      },
+      "newName": {
+        "type": ["string", "null"],
+        "title": "New name",
+        "description": "Cambio de denominación social: the new name.",
+        "example": null
+      },
+      "newObjectSocial": {
+        "type": ["string", "null"],
+        "title": "New object",
+        "description": "Cambio de objeto social: the new or extended object.",
+        "example": null
+      },
+      "capitalIncreaseEur": {
+        "type": ["number", "null"],
+        "title": "Capital increase (EUR)",
+        "description": "Ampliación de capital: amount.",
+        "example": null
+      },
+      "capitalReductionEur": {
+        "type": ["number", "null"],
+        "title": "Capital reduction (EUR)",
+        "description": "Reducción de capital: amount.",
+        "example": null
+      },
+      "resultingCapitalEur": {
+        "type": ["number", "null"],
+        "title": "Resulting capital (EUR)",
+        "description": "Subscribed capital after the increase or reduction.",
+        "example": null
+      },
+      "dissolutionType": {
+        "type": ["string", "null"],
+        "title": "Dissolution",
+        "description": "Disolución: type, e.g. Voluntaria.",
+        "example": null
+      },
+      "appointments": {
+        "type": "number",
+        "title": "Appointments",
+        "description": "Number of people or companies appointed (Nombramientos). Names are not exported.",
+        "example": 1
+      },
+      "appointmentsByRole": {
+        "type": "object",
+        "title": "Appointments by role",
+        "description": "Appointments per role, e.g. {\"Adm. Unico\": 1, \"Consejero\": 3}.",
+        "example": {
+          "Adm. Unico": 1
+        }
+      },
+      "resignations": {
+        "type": "number",
+        "title": "Resignations",
+        "description": "Number of resignations and dismissals (Ceses/Dimisiones).",
+        "example": 0
+      },
+      "resignationsByRole": {
+        "type": "object",
+        "title": "Resignations by role",
+        "description": "Resignations per role.",
+        "example": {}
+      },
+      "reelections": {
+        "type": "number",
+        "title": "Re-elections",
+        "description": "Number of re-elections (Reelecciones).",
+        "example": 0
+      },
+      "revocations": {
+        "type": "number",
+        "title": "Revocations",
+        "description": "Number of revoked powers (Revocaciones).",
+        "example": 0
+      },
+      "insolvency": {
+        "type": "array",
+        "title": "Insolvency",
+        "description": "Situación concursal: {procedure, final, resolutionDate, resolution, court}. Judges and insolvency administrators are not exported.",
+        "example": []
+      },
+      "registry": {
+        "type": "object",
+        "title": "Registry data",
+        "description": "Datos registrales: {tomo, folio, section, sheet (hoja), inscription, date}.",
+        "example": {
+          "tomo": null,
+          "folio": null,
+          "section": "8",
+          "sheet": "A 208884",
+          "inscription": "1",
+          "date": "2026-10-26"
+        }
+      },
+      "province": {
+        "type": "string",
+        "title": "Province",
+        "description": "Mercantile registry province, as titled in the BORME.",
+        "example": "ALICANTE/ALACANT"
+      },
+      "bormeDate": {
+        "type": "string",
+        "title": "BORME date",
+        "description": "BORME publication day (YYYY-MM-DD).",
+        "example": "2026-11-03"
+      },
+      "bormeNumber": {
+        "type": ["string", "null"],
+        "title": "BORME no.",
+        "description": "BORME issue number.",
+        "example": "211"
+      },
+      "bormeId": {
+        "type": "string",
+        "title": "BORME document",
+        "description": "Section A document ID.",
+        "example": "BORME-A-2026-211-03"
+      },
+      "sourceUrl": {
+        "type": "string",
+        "title": "Source",
+        "description": "Official BOE HTML page of the province document.",
+        "example": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-211-03"
+      },
+      "pdfUrl": {
+        "type": ["string", "null"],
+        "title": "PDF",
+        "description": "Official PDF of the province document (linked, never downloaded).",
+        "example": "https://www.boe.es/borme/dias/2026/11/03/pdfs/BORME-A-2026-211-03.pdf"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped at",
+        "description": "When the page was read (ISO 8601 UTC).",
+        "example": "2026-11-03T12:00:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Company acts",
+      "transformation": {
+        "fields": [
+          "bormeDate",
+          "province",
+          "entryNumber",
+          "companyName",
+          "actTypes",
+          "cnae",
+          "municipality",
+          "capitalEur",
+          "appointments",
+          "resignations",
+          "sourceUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "bormeDate": {
+            "label": "BORME date",
+            "format": "date"
+          },
+          "province": {
+            "label": "Province",
+            "format": "text"
+          },
+          "entryNumber": {
+            "label": "Entry no.",
+            "format": "number"
+          },
+          "companyName": {
+            "label": "Company",
+            "format": "text"
+          },
+          "actTypes": {
+            "label": "Acts",
+            "format": "array"
+          },
+          "cnae": {
+            "label": "CNAE",
+            "format": "array"
+          },
+          "municipality": {
+            "label": "Municipality",
+            "format": "text"
+          },
+          "capitalEur": {
+            "label": "Capital (EUR)",
+            "format": "number"
+          },
+          "appointments": {
+            "label": "Appointments",
+            "format": "number"
+          },
+          "resignations": {
+            "label": "Resignations",
+            "format": "number"
+          },
+          "sourceUrl": {
+            "label": "Source",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

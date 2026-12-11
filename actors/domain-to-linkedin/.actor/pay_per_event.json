@@ -1,0 +1,13 @@
+{
+  "linkedin-found": {
+    "eventTitle": "LinkedIn company found",
+    "eventDescription": "One domain whose own website links to its LinkedIn company page. Not found, skipped and error rows are free.",
+    "eventPriceUsd": 0.003,
+    "isPrimaryEvent": true
+  },
+  "apify-actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Synthetic start event (covers the first 5 s of compute).",
+    "eventPriceUsd": 5e-5
+  }
+}

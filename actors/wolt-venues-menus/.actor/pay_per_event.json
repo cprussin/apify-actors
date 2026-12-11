@@ -1,0 +1,18 @@
+{
+  "venue": {
+    "eventTitle": "Venue",
+    "eventDescription": "One Wolt restaurant or store written to the dataset.",
+    "eventPriceUsd": 0.002,
+    "isPrimaryEvent": true
+  },
+  "menu-item": {
+    "eventTitle": "Menu item",
+    "eventDescription": "One menu item (product with price) in a venue's menu. Only with Include menus on.",
+    "eventPriceUsd": 0.001
+  },
+  "apify-actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Synthetic start event (covers the first 5 s of compute).",
+    "eventPriceUsd": 5e-5
+  }
+}

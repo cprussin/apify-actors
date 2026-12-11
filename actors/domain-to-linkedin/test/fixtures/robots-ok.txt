@@ -1,0 +1,10 @@
+User-agent: Googlebot
+Disallow: /
+
+User-agent: *
+Disallow: /contact
+Disallow: /search?
+Allow: /contact-us$
+Crawl-delay: 1
+
+Sitemap: https://example.com/sitemap.xml

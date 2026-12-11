@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "sikayetvar-complaints",
+  "title": "Şikayetvar Complaints Scraper: Brand Complaints & Replies",
+  "description": "Brand complaints from Şikayetvar, Turkey's largest complaint site: title, full text, date, views, resolved status, brand reply and reply time, brand rating. Daily new-since monitoring. Complainant names are never returned. $2 per 1,000 complaints.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "defaultMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

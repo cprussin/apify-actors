@@ -1,0 +1,74 @@
+{
+  "taxonomy": "us-gaap",
+  "tag": "Revenues",
+  "ccp": "CY2024",
+  "uom": "USD",
+  "label": "Revenues",
+  "description": "Amount of revenue recognized from goods sold, services rendered, insurance premiums, or other activities that constitute an earning process. Includes, but is not limited to, investment and interest income before deduction of interest expense when recognized as a component of revenue, and sales and trading gain (loss).",
+  "pts": 7,
+  "data": [
+    {
+      "accn": "0001193125-26-102079",
+      "cik": 2098,
+      "entityName": "ACME UNITED CORP",
+      "loc": "US-CT",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "val": 194489991
+    },
+    {
+      "accn": "0000002969-25-000055",
+      "cik": 2969,
+      "entityName": "AIR PRODUCTS AND CHEMICALS, INC.",
+      "loc": "US-PA",
+      "start": "2023-10-01",
+      "end": "2024-09-30",
+      "val": 12100600000
+    },
+    {
+      "accn": "0001013762-25-000774",
+      "cik": 87050,
+      "entityName": "NEONODE INC.",
+      "loc": "SE-",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "val": 3108000
+    },
+    {
+      "accn": "0001104659-26-028705",
+      "cik": 314203,
+      "entityName": "McEWEN\u00a0INC.",
+      "loc": "CA-ON",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "val": 174477000
+    },
+    {
+      "accn": "0000314808-26-000029",
+      "cik": 314808,
+      "entityName": "Valaris Limited",
+      "loc": "BM-",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "val": 2362600000
+    },
+    {
+      "accn": "0000030625-26-000003",
+      "cik": 30625,
+      "entityName": "FLOWSERVE CORP",
+      "loc": "US-TX",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "val": 0
+    },
+    {
+      "accn": "0001477932-26-002281",
+      "cik": 55234,
+      "entityName": "GLOBAL ASSET MANAGEMENT GROUP, INC.",
+      "loc": "US-MD",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "val": 5000
+    }
+  ]
+}

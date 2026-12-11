@@ -1,0 +1,24 @@
+{
+  "name": "freelancermap-projects",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "IT freelance projects from freelancermap.de, .at, .ch and .com: title, client or agency, posted and valid-through dates, remote/onsite, location, country, skills, description. New-since-last-run mode and cross-domain de-duplication. Poster names, e-mails and phone numbers dropped.",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "node dist/main.js",
+    "start:dev": "tsx src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "apify": "^3.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.4",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "undici": "^7.30.0"
+  }
+}

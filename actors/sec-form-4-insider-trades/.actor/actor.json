@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-form-4-insider-trades",
+  "title": "SEC Form 4 Insider Trading Scraper: Insider Buys & Sells",
+  "description": "Every SEC Form 4 insider trade from EDGAR, as a daily feed or per ticker: insider, role and title, transaction code (purchase, sale, grant, exercise), shares, price, value, holdings after, 10b5-1 flag. Filter by code, role and size. $5 per 1,000 filings.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "defaultMemoryMbytes": 512,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

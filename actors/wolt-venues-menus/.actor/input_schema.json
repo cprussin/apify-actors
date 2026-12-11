@@ -1,0 +1,80 @@
+{
+  "title": "Wolt Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "country": {
+      "title": "Country",
+      "type": "string",
+      "description": "Wolt country code, as in wolt.com/en/<b>fin</b>/helsinki: <code>fin</code>, <code>swe</code>, <code>nor</code>, <code>dnk</code>, <code>est</code>, <code>lva</code>, <code>ltu</code>, <code>deu</code>, <code>pol</code>, <code>cze</code>, <code>hun</code>, <code>isr</code>, <code>kaz</code>, ... Two-letter codes (<code>fi</code>, <code>de</code>) work too.",
+      "editor": "textfield",
+      "prefill": "fin",
+      "default": "fin",
+      "sectionCaption": "Where"
+    },
+    "city": {
+      "title": "City",
+      "type": "string",
+      "description": "City, as in wolt.com/en/fin/<b>helsinki</b>: <code>helsinki</code>, <code>stockholm</code>, <code>tallinn</code>, <code>berlin</code>, <code>warsaw</code>, <code>tel-aviv</code>, <code>almaty</code>, ...",
+      "editor": "textfield",
+      "prefill": "helsinki",
+      "default": "helsinki"
+    },
+    "venueTypes": {
+      "title": "Venue types",
+      "type": "string",
+      "description": "Restaurants, stores (groceries, shops, pharmacies), or both.",
+      "editor": "select",
+      "enum": ["restaurant", "venue", "all"],
+      "enumTitles": ["Restaurants", "Stores", "Restaurants and stores"],
+      "default": "restaurant"
+    },
+    "venueUrls": {
+      "title": "Venue URLs",
+      "type": "array",
+      "description": "Optional Wolt venue pages, e.g. <code>https://wolt.com/en/fin/helsinki/restaurant/sushinroll</code>. Scraped before the city's venues.",
+      "editor": "stringList"
+    },
+    "includeMenu": {
+      "title": "Include menus",
+      "type": "boolean",
+      "description": "Add each venue's menu: item name, description, price, original price, section, image, dietary tags and availability. Menu items are billed per item. Off: venue data only.",
+      "default": true,
+      "sectionCaption": "What"
+    },
+    "maxVenues": {
+      "title": "Max venues",
+      "type": "integer",
+      "description": "Stop after this many venues in total. Each venue is billed as one venue event.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 10,
+      "prefill": 5,
+      "sectionCaption": "Limits"
+    },
+    "maxMenuItemsPerVenue": {
+      "title": "Max menu items per venue",
+      "type": "integer",
+      "description": "Keep at most this many menu items per venue (0 = whole menu). Limits cost for large stores.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 10000,
+      "default": 0,
+      "prefill": 20
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "description": "Apify Proxy (datacenter is enough). The actor switches IP when a request is blocked and falls back to direct requests if the proxy keeps failing.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "sectionCaption": "Advanced"
+    }
+  }
+}

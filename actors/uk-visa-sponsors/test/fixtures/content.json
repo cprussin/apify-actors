@@ -1,0 +1,33 @@
+{
+  "base_path": "/government/publications/register-of-licensed-sponsors-workers",
+  "title": "Register of licensed sponsors: workers",
+  "public_updated_at": "2026-11-02T08:39:02+00:00",
+  "details": {
+    "attachments": [
+      {
+        "accessible": false,
+        "alternative_format_contact_email": "alternativeformats@homeoffice.gov.uk",
+        "assets": [
+          {
+            "asset_manager_id": "6ae84bbe713f8880fe54624f",
+            "filename": "SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-11-02.csv"
+          }
+        ],
+        "attachment_type": "file",
+        "command_paper_number": "",
+        "content_type": "text/csv",
+        "file_size": 10943210,
+        "filename": "SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-11-02.csv",
+        "hoc_paper_number": "",
+        "id": "9588370",
+        "isbn": "",
+        "locale": "en",
+        "title": "Register of Worker and Temporary Worker licensed sponsors",
+        "unique_reference": "",
+        "unnumbered_command_paper": false,
+        "unnumbered_hoc_paper": false,
+        "url": "https://assets.publishing.service.gov.uk/media/6ae84bbe713f8880fe54624f/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-11-02.csv"
+      }
+    ]
+  }
+}

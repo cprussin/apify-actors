@@ -1,0 +1,181 @@
+{
+  "title": "Crossref Works input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "<b>Search</b>: works matching the query and filters. <b>New since last run</b>: works registered (created) on each full UTC day since this actor's previous run with the same filters (yesterday on the first run). <b>Retractions</b>: retraction notices (<code>update-type:retraction</code>), tracked since the last run like New, or for a date range.",
+      "editor": "select",
+      "enum": ["search", "newSince", "retractions"],
+      "enumTitles": ["Search", "New since last run", "Retractions"],
+      "default": "search",
+      "prefill": "search",
+      "sectionCaption": "What to get"
+    },
+    "query": {
+      "title": "Search text",
+      "type": "string",
+      "description": "Free text matched against titles, authors, journals and other metadata, e.g. <code>large language models</code>. Results are sorted by relevance unless you set Sort.",
+      "editor": "textfield",
+      "prefill": "large language models"
+    },
+    "queryAuthor": {
+      "title": "Author name",
+      "type": "string",
+      "description": "Author name to match, e.g. <code>Jennifer Doudna</code>.",
+      "editor": "textfield"
+    },
+    "publisherName": {
+      "title": "Publisher name",
+      "type": "string",
+      "description": "Publisher name to match, e.g. <code>Elsevier</code>. For an exact publisher use Member IDs.",
+      "editor": "textfield"
+    },
+    "issns": {
+      "title": "Journal ISSNs",
+      "type": "array",
+      "description": "Print or electronic ISSNs, e.g. <code>1476-4687</code> (Nature). Works in any listed journal match.",
+      "editor": "stringList",
+      "sectionCaption": "Filters"
+    },
+    "memberIds": {
+      "title": "Crossref member IDs",
+      "type": "array",
+      "description": "Publisher member IDs, e.g. <code>78</code> (Elsevier), <code>297</code> (Springer Nature), <code>311</code> (Wiley), <code>1968</code> (MDPI). Find one at api.crossref.org/members?query=name.",
+      "editor": "stringList"
+    },
+    "types": {
+      "title": "Work types",
+      "type": "array",
+      "description": "Crossref work types. Leave empty for all.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "journal-article",
+          "book-chapter",
+          "proceedings-article",
+          "posted-content",
+          "dataset",
+          "book",
+          "monograph",
+          "edited-book",
+          "reference-entry",
+          "report",
+          "dissertation",
+          "peer-review",
+          "component",
+          "standard",
+          "journal-issue",
+          "other"
+        ],
+        "enumTitles": [
+          "Journal article",
+          "Book chapter",
+          "Conference paper",
+          "Preprint / posted content",
+          "Dataset",
+          "Book",
+          "Monograph",
+          "Edited book",
+          "Reference entry",
+          "Report",
+          "Dissertation",
+          "Peer review",
+          "Component",
+          "Standard",
+          "Journal issue",
+          "Other"
+        ]
+      },
+      "prefill": ["journal-article"]
+    },
+    "funderIds": {
+      "title": "Funder IDs",
+      "type": "array",
+      "description": "Open Funder Registry IDs, e.g. <code>100000001</code> (NSF) or <code>10.13039/501100000780</code> (European Commission).",
+      "editor": "stringList"
+    },
+    "fromDate": {
+      "title": "From date",
+      "type": "string",
+      "description": "First date (inclusive) of the Date field: <code>YYYY-MM-DD</code>, <code>YYYY-MM</code> or <code>YYYY</code>. In New and Retractions modes, setting it turns off since-last-run tracking.",
+      "editor": "textfield",
+      "pattern": "^(\\d{4}(-\\d{2}(-\\d{2})?)?)?$",
+      "prefill": "2026-10-01"
+    },
+    "untilDate": {
+      "title": "Until date",
+      "type": "string",
+      "description": "Last date (inclusive) of the Date field. Same formats.",
+      "editor": "textfield",
+      "pattern": "^(\\d{4}(-\\d{2}(-\\d{2})?)?)?$",
+      "prefill": "2026-10-31"
+    },
+    "dateField": {
+      "title": "Date field",
+      "type": "string",
+      "description": "Which date the range applies to. Default: published (Search) or created, i.e. DOI registered (New, Retractions). Deposited/indexed also catch re-deposited older works.",
+      "editor": "select",
+      "enum": ["published", "created", "deposited", "indexed"],
+      "enumTitles": [
+        "Published",
+        "Created (DOI registered)",
+        "Deposited (metadata last deposited)",
+        "Indexed (last indexed by Crossref)"
+      ]
+    },
+    "sort": {
+      "title": "Sort",
+      "type": "string",
+      "description": "Sort order. Default: relevance with search text, otherwise Crossref's order.",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "published",
+        "created",
+        "deposited",
+        "indexed",
+        "is-referenced-by-count",
+        "references-count"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Published date",
+        "Created date",
+        "Deposited date",
+        "Indexed date",
+        "Times cited",
+        "Number of references"
+      ],
+      "sectionCaption": "Output"
+    },
+    "order": {
+      "title": "Order",
+      "type": "string",
+      "description": "Sort direction.",
+      "editor": "select",
+      "enum": ["desc", "asc"],
+      "enumTitles": ["Descending", "Ascending"],
+      "default": "desc"
+    },
+    "maxItems": {
+      "title": "Max works",
+      "type": "integer",
+      "description": "Stop after this many works. Each work is billed once. In tracked modes the next run only moves on when every work was output.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 100,
+      "prefill": 20
+    },
+    "contactEmail": {
+      "title": "Your contact email (optional)",
+      "type": "string",
+      "description": "Crossref asks API users to identify themselves; with an email the requests are sent with <code>mailto=</code> and use Crossref's faster polite pool. Sent only to Crossref.",
+      "editor": "textfield"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "fresha-venues",
+  "title": "Fresha Scraper: Salons, Spas & Clinics with Prices",
+  "description": "Scrape Fresha salons, barbers, spas, nail and aesthetics clinics by country and city: address, geo, phone, rating, review count, opening hours and services with prices and durations. Only what the venue publishes. No login. $4 per 1,000 venues.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "defaultMemoryMbytes": 512,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "tradeindia-suppliers",
+  "title": "TradeIndia Scraper: B2B Suppliers, Products & Prices",
+  "description": "Scrape TradeIndia category pages by keyword or URL: product name, price in INR, unit, minimum order, specifications, company name, city, state, established year, business type and seller flags. No login. $3 per 1,000 listings.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "defaultMemoryMbytes": 512,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

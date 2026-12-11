@@ -1,0 +1,8 @@
+# Robots for example.com
+User-agent: *
+Disallow: /admin/
+Crawl-delay: 2
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+Disallow: /

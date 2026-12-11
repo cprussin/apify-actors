@@ -1,0 +1,98 @@
+{
+  "odpis": {
+    "rodzaj": "Aktualny",
+    "naglowekA": {
+      "rejestr": "RejS",
+      "numerKRS": "0000001927",
+      "dataCzasOdpisu": "01.11.2026 14:07:55",
+      "stanZDnia": "29.10.2026",
+      "dataRejestracjiWKRS": "28.02.2001",
+      "numerOstatniegoWpisu": 8,
+      "dataOstatniegoWpisu": "29.10.2026",
+      "sygnaturaAktSprawyDotyczacejOstatniegoWpisu": "KI.X NS-REJ.KRS/9257/26/273",
+      "oznaczenieSaduDokonujacegoOstatniegoWpisu": "SĄD REJONOWY W KIELCACH, X WYDZIAŁ GOSPODARCZY KRAJOWEGO REJESTRU SĄDOWEGO",
+      "stanPozycji": 3
+    },
+    "dane": {
+      "dzial1": {
+        "danePodmiotu": {
+          "formaPrawna": "SAMODZIELNY PUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ",
+          "identyfikatory": {
+            "regon": "29041581600000",
+            "nip": "9591354621"
+          },
+          "nazwa": "SP ZOZ GMINNY OŚRODEK ZDROWIA W ŁOPUSZNIE",
+          "daneOWczesniejszejRejestracji": {
+            "nazwaPoprzedniegoRejestru": "REJESTR PUBLICZNYCH ZAKŁADÓW OPIEKI ZDROWOTNEJ",
+            "numerWPoprzednimRejestrze": "PZOZ 81",
+            "sadProwadzacyRejestr": "SĄD REJONOWY W KIELCACH WYDZIAŁ V GOSPODARCZY SEKCJA REJESTROWA"
+          },
+          "czyPosiadaStatusOPP": false
+        },
+        "siedzibaIAdres": {
+          "siedziba": {
+            "kraj": "POLSKA",
+            "wojewodztwo": "ŚWIĘTOKRZYSKIE",
+            "powiat": "KIELECKI",
+            "gmina": "ŁOPUSZNO",
+            "miejscowosc": "ŁOPUSZNO"
+          },
+          "adres": {
+            "ulica": "STRAŻACKA",
+            "nrDomu": "10",
+            "miejscowosc": "ŁOPUSZNO",
+            "kodPocztowy": "26-070",
+            "poczta": "ŁOPUSZNO",
+            "kraj": "POLSKA"
+          },
+          "adresDoDoreczenElektronicznychWpisanyDoBAE": "AE:PL-82387-50656-ARRFC-26"
+        },
+        "umowaStatut": {
+          "informacjaOZawarciuZmianieUmowyStatutu": [
+            {
+              "zawarcieZmianaUmowyStatutu": "18.11.1998R"
+            },
+            {
+              "zawarcieZmianaUmowyStatutu": "06.07.2012 R. - ZMIANA STATUTU - NADANO NOWE BRZMIENIE STATUTU."
+            }
+          ]
+        },
+        "pozostaleInformacje": {
+          "czasNaJakiUtworzonyZostalPodmiot": "NIEOZNACZONY"
+        },
+        "organPodmiotZalozycielskiMinisterNadzorujacy": {
+          "nazwa": "RADA GMINY ŁOPUSZNO",
+          "identyfikator": {
+            "regon": "00054528300000"
+          }
+        },
+        "organSprawujacyNadzor": {
+          "nazwa": "RADA GMINY ŁOPUSZNO"
+        }
+      },
+      "dzial2": {
+        "reprezentacjaIBIGBPPSPZOZ": {
+          "nazwaOrganu": "KIEROWNIK PUBLICZNEGO ZAKŁADU OPIEKI ZDROWOTNEJ",
+          "nazwisko": {
+            "nazwiskoICzlon": "P*****"
+          },
+          "imiona": {
+            "imie": "Z*******"
+          },
+          "identyfikator": {
+            "pesel": "6**********"
+          },
+          "kwalifikacjeKierownika": "WYKSZTAŁCENIE WYŻSZE MAGISTERSKIE (MAGISTER TURYSTYKI I REKREACJI); STUDIA PODYPLOMOWE: ZARZĄDZANIE ZASOBAMI LUDZKIMI; STUDIA PODYPLOMOWE: MBA."
+        }
+      },
+      "dzial3": {
+        "celDzialaniaOrganizacji": {
+          "celDzialania": "CELEM OŚRODKA JEST UDZIELANIE ŚWIADCZEŃ ZDROWOTNYCH SŁUŻĄCYCH ZACHOWANIU ,RATOWANIU ,PRZYWRACANIU I POPRAWIE ZDROWIA,SPRAWOWANIE PROFILAKTYCZNEJ OPIEKI ZDROWOTNEJ NAD PRACUJĄCYMI ORAZ PODEJMOWANIE INNYCH DZIAŁAŃ MEDYCZNYCH WYNIKAJĄCYCH Z PROCESU LECZENIA LUB PRZEPISÓW ODRĘBNYCH REGULUJĄCYCH ZASADY ICH WYKONYWANIA ORAZ REALIZOWANIA ZADAŃ Z ZAKRESU PROMOCJI ZDROWIA."
+        }
+      },
+      "dzial4": {},
+      "dzial5": {},
+      "dzial6": {}
+    }
+  }
+}

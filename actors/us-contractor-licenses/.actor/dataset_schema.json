@@ -1,0 +1,246 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "type": ["string", "null"],
+        "title": "State",
+        "description": "Licensing state (USPS code).",
+        "example": "WA"
+      },
+      "businessName": {
+        "type": ["string", "null"],
+        "title": "Business name",
+        "description": "Licensed business or individual name.",
+        "example": "ANDALUSIAN FENCE & LNDSCPN LLC"
+      },
+      "licenseNumber": {
+        "type": ["string", "null"],
+        "title": "License number",
+        "description": "State license or credential number.",
+        "example": "ANDALFL748PT"
+      },
+      "licenseType": {
+        "type": ["string", "null"],
+        "title": "License type",
+        "description": "License type or endorsement as the state labels it.",
+        "example": "CONSTRUCTION CONTRACTOR"
+      },
+      "licenseTypeCode": {
+        "type": ["string", "null"],
+        "title": "Type code",
+        "description": "State code for the license type or subtype.",
+        "example": "CC"
+      },
+      "specialty": {
+        "type": ["string", "null"],
+        "title": "Specialty",
+        "description": "Specialty or sub-classification, where published (WA, CT).",
+        "example": "GENERAL"
+      },
+      "status": {
+        "type": ["string", "null"],
+        "title": "Status",
+        "description": "License status as reported by the state (TX: derived from expiration).",
+        "example": "ACTIVE"
+      },
+      "active": {
+        "type": ["boolean", "null"],
+        "title": "Active",
+        "description": "Normalized: true when the license is currently active.",
+        "example": true
+      },
+      "issueDate": {
+        "type": ["string", "null"],
+        "title": "Issued",
+        "description": "Issue date (YYYY-MM-DD). WA: start of current term; OR: registration date; TX: not published.",
+        "example": "2026-10-30"
+      },
+      "expirationDate": {
+        "type": ["string", "null"],
+        "title": "Expires",
+        "description": "Expiration date (YYYY-MM-DD).",
+        "example": "2028-10-30"
+      },
+      "address": {
+        "type": ["string", "null"],
+        "title": "Address",
+        "description": "Street address of the business.",
+        "example": "15316 77TH AVE NE"
+      },
+      "city": {
+        "type": ["string", "null"],
+        "title": "City",
+        "description": "City of the business address.",
+        "example": "ARLINGTON"
+      },
+      "addressState": {
+        "type": ["string", "null"],
+        "title": "Address state",
+        "description": "State of the business address (may differ from the licensing state).",
+        "example": "WA"
+      },
+      "zip": {
+        "type": ["string", "null"],
+        "title": "ZIP",
+        "description": "ZIP or ZIP+4 code.",
+        "example": "98223"
+      },
+      "county": {
+        "type": ["string", "null"],
+        "title": "County",
+        "description": "County, where published (OR, TX).",
+        "example": null
+      },
+      "phone": {
+        "type": ["string", "null"],
+        "title": "Phone",
+        "description": "Business phone, digits only, where published (WA, OR, TX).",
+        "example": "2067391615"
+      },
+      "principalName": {
+        "type": ["string", "null"],
+        "title": "Principal",
+        "description": "Principal, owner or responsible managing individual, where published.",
+        "example": "GUZMAN MONTES, OSCAR SAUL"
+      },
+      "bondCompany": {
+        "type": ["string", "null"],
+        "title": "Bond company",
+        "description": "Surety bond company (OR).",
+        "example": null
+      },
+      "bondAmount": {
+        "type": ["number", "null"],
+        "title": "Bond amount",
+        "description": "Surety bond amount in USD (OR).",
+        "example": null
+      },
+      "insuranceCompany": {
+        "type": ["string", "null"],
+        "title": "Insurance company",
+        "description": "Liability insurance company (OR).",
+        "example": null
+      },
+      "insuranceAmount": {
+        "type": ["number", "null"],
+        "title": "Insurance amount",
+        "description": "Liability insurance amount in USD (OR).",
+        "example": null
+      },
+      "sourceDataset": {
+        "type": ["string", "null"],
+        "title": "Source dataset",
+        "description": "Socrata domain, dataset ID and name.",
+        "example": "data.wa.gov/m8qx-ubtq (L&I Contractor License Data - General)"
+      },
+      "sourceUrl": {
+        "type": ["string", "null"],
+        "title": "Source",
+        "description": "API link returning this license's source row.",
+        "example": "https://data.wa.gov/resource/m8qx-ubtq.json?%24where=contractorlicensenumber+%3D+%27ANDALFL748PT%27"
+      },
+      "raw": {
+        "type": ["object", "null"],
+        "title": "Raw row",
+        "description": "Original dataset row (only with includeRaw).",
+        "example": null
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Contractor licenses",
+      "transformation": {
+        "fields": [
+          "state",
+          "businessName",
+          "licenseNumber",
+          "licenseType",
+          "specialty",
+          "status",
+          "issueDate",
+          "expirationDate",
+          "address",
+          "city",
+          "zip",
+          "phone",
+          "principalName",
+          "bondAmount",
+          "insuranceAmount",
+          "sourceUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "state": {
+            "label": "State",
+            "format": "text"
+          },
+          "businessName": {
+            "label": "Business name",
+            "format": "text"
+          },
+          "licenseNumber": {
+            "label": "License number",
+            "format": "text"
+          },
+          "licenseType": {
+            "label": "License type",
+            "format": "text"
+          },
+          "specialty": {
+            "label": "Specialty",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "issueDate": {
+            "label": "Issued",
+            "format": "date"
+          },
+          "expirationDate": {
+            "label": "Expires",
+            "format": "date"
+          },
+          "address": {
+            "label": "Address",
+            "format": "text"
+          },
+          "city": {
+            "label": "City",
+            "format": "text"
+          },
+          "zip": {
+            "label": "ZIP",
+            "format": "text"
+          },
+          "phone": {
+            "label": "Phone",
+            "format": "text"
+          },
+          "principalName": {
+            "label": "Principal",
+            "format": "text"
+          },
+          "bondAmount": {
+            "label": "Bond amount",
+            "format": "number"
+          },
+          "insuranceAmount": {
+            "label": "Insurance amount",
+            "format": "number"
+          },
+          "sourceUrl": {
+            "label": "Source",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

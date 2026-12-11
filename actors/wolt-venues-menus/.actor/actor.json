@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "wolt-venues-menus",
+  "title": "Wolt Scraper: Restaurants, Stores & Menus with Prices",
+  "description": "Scrape Wolt restaurants and stores by city in 30 countries (Nordics, Baltics, Germany, Poland, Israel, Kazakhstan, ...): address, coordinates, rating, price range, cuisines, fees, opening hours and full menus with prices. No login. $2/1,000 venues + $1/1,000 menu items.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "defaultMemoryMbytes": 512,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

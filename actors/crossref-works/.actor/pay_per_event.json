@@ -1,0 +1,13 @@
+{
+  "work": {
+    "eventTitle": "Work",
+    "eventDescription": "One Crossref work (article, chapter, preprint...) written to the dataset.",
+    "eventPriceUsd": 0.001,
+    "isPrimaryEvent": true
+  },
+  "apify-actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Synthetic start event (covers the first 5 s of compute).",
+    "eventPriceUsd": 5e-5
+  }
+}

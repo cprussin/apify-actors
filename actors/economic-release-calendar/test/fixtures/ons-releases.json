@@ -1,0 +1,354 @@
+{
+ "breakdown": {
+  "total": 78,
+  "provisional": 13,
+  "confirmed": 65,
+  "published": 2,
+  "cancelled": 1
+ },
+ "releases": [
+  {
+   "uri": "/releases/uktradeseptember2026timeseries",
+   "date_changes": null,
+   "description": {
+    "title": "UK trade: September 2026 time series",
+    "summary": "Total value of UK exports and imports of goods and services in current prices, chained volume measures and implied deflators.",
+    "release_date": "2026-11-12T07:00:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": true,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "Total value of UK exports and imports of goods and services in current prices, chained volume measures and implied deflators.",
+    "title": "UK trade: September 2026 time series"
+   }
+  },
+  {
+   "uri": "/releases/gdpfirstquarterlyestimateukjulytoseptember2026timeseries",
+   "date_changes": null,
+   "description": {
+    "title": "GDP first quarterly estimate, UK: July to September 2026 time series",
+    "summary": "Time series data as part of the quarterly GDP publication.",
+    "release_date": "2026-11-12T07:00:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": true,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "Time series data as part of the quarterly GDP publication.",
+    "title": "GDP first quarterly estimate, UK: July to September 2026 time series"
+   }
+  },
+  {
+   "uri": "/releases/gdpmonthlyestimateukseptember2026",
+   "date_changes": null,
+   "description": {
+    "title": "GDP monthly estimate, UK: September 2026",
+    "summary": "Gross domestic product (GDP) measures the value of goods and services produced in the UK. It estimates the size of and growth in the economy.",
+    "release_date": "2026-11-12T07:00:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": true,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "Gross domestic product (GDP) measures the value of goods and services produced in the UK. It estimates the size of and growth in the economy.",
+    "title": "GDP monthly estimate, UK: September 2026"
+   }
+  },
+  {
+   "uri": "/releases/constructionoutputingreatbritainseptember2026newordersandconstructionoutputpriceindicesjulytoseptember2026",
+   "date_changes": null,
+   "description": {
+    "title": "Construction output in Great Britain: September 2026, new orders and Construction Output Price Indices, July to September 2026",
+    "summary": "Short-term measures of output by the construction industry, contracts awarded for new construction work in Great Britain and a summary of the Construction Output Price Indices (OPIs) in the UK for Quarter 3 (July to September) 2026.",
+    "release_date": "2026-11-12T07:00:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": true,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "Short-term measures of output by the construction industry, contracts awarded for new construction work in Great Britain and a summary of the Construction Output Price Indices (OPIs) in the UK for Quarter 3 (July to September) 2026.",
+    "title": "Construction output in Great Britain: September 2026, new orders and Construction Output Price Indices, July to September 2026"
+   }
+  },
+  {
+   "uri": "/releases/gdpfirstquarterlyestimateukjulytoseptember2026",
+   "date_changes": null,
+   "description": {
+    "title": "GDP first quarterly estimate, UK: July to September 2026",
+    "summary": "First quarterly estimate of gross domestic product (GDP). Contains current and constant price data on the value of goods and services to indicate the economic performance of the UK.",
+    "release_date": "2026-11-12T07:00:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": true,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "First quarterly estimate of gross domestic product (GDP). Contains current and constant price data on the value of goods and services to indicate the economic performance of the UK.",
+    "title": "GDP first quarterly estimate, UK: July to September 2026"
+   }
+  },
+  {
+   "uri": "/releases/gdpmonthlyestimateukseptember2026timeseries",
+   "date_changes": null,
+   "description": {
+    "title": "GDP monthly estimate, UK: September 2026 time series",
+    "summary": "Time series data as part of the monthly GDP publication.",
+    "release_date": "2026-11-12T07:00:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": true,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "Time series data as part of the monthly GDP publication.",
+    "title": "GDP monthly estimate, UK: September 2026 time series"
+   }
+  },
+  {
+   "uri": "/releases/uklabourmarketnovember2026",
+   "date_changes": null,
+   "description": {
+    "title": "UK Labour Market: November 2026",
+    "summary": "Estimates of employment, unemployment, inactivity, average weekly earnings, vacancies and other labour market related statistics for the UK.",
+    "release_date": "2026-11-17T07:00:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": true,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "Estimates of employment, unemployment, inactivity, average weekly earnings, vacancies and other labour market related statistics for the UK.",
+    "title": "UK Labour Market: November 2026"
+   }
+  },
+  {
+   "uri": "/releases/consumerpriceinflationukoctober2026timeseries",
+   "date_changes": null,
+   "description": {
+    "title": "Consumer price inflation, UK: October 2026 time series",
+    "summary": "Price indices percentage changes and weights for the different measures of consumer price inflation",
+    "release_date": "2026-11-18T07:00:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": true,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "Price indices percentage changes and weights for the different measures of consumer price inflation",
+    "title": "Consumer price inflation, UK: October 2026 time series"
+   }
+  },
+  {
+   "uri": "/releases/consumerpriceinflationukoctober2026",
+   "date_changes": null,
+   "description": {
+    "title": "Consumer price inflation, UK: October 2026",
+    "summary": "Price indices percentage changes and weights for the different measures of consumer price inflation.",
+    "release_date": "2026-11-18T07:00:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": true,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "Price indices percentage changes and weights for the different measures of consumer price inflation.",
+    "title": "Consumer price inflation, UK: October 2026"
+   }
+  },
+  {
+   "uri": "/releases/publicsectorfinancesukoctober2026",
+   "date_changes": null,
+   "description": {
+    "title": "Public sector finances, UK: October 2026",
+    "summary": "A presentational framework for the headline measures of Public Sector Finance Statistics (net borrowing net cash requirement and net debt) is explained in this release. This includes the reasons for changes in net borrowing (deficit) and debt.",
+    "release_date": "2026-11-20T07:00:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": true,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "A presentational framework for the headline measures of Public Sector Finance Statistics (net borrowing net cash requirement and net debt) is explained in this release. This includes the reasons for changes in net borrowing (deficit) and debt.",
+    "title": "Public sector finances, UK: October 2026"
+   }
+  },
+  {
+   "uri": "/releases/publicsectorfinancesukoctober2026timeseries",
+   "date_changes": null,
+   "description": {
+    "title": "Public sector finances, UK: October 2026 time series",
+    "summary": "The time series datasets consistent with the Public sector finances, UK: October 2026 bulletin.",
+    "release_date": "2026-11-20T07:00:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": true,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "The time series datasets consistent with the Public sector finances, UK: October 2026 bulletin.",
+    "title": "Public sector finances, UK: October 2026 time series"
+   }
+  },
+  {
+   "uri": "/releases/retailsalesgreatbritainoctober2026",
+   "date_changes": null,
+   "description": {
+    "title": "Retail sales, Great Britain: October 2026",
+    "summary": "A first estimate of retail sales in volume and value terms, seasonally and non-seasonally adjusted.",
+    "release_date": "2026-11-20T07:00:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": true,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "A first estimate of retail sales in volume and value terms, seasonally and non-seasonally adjusted.",
+    "title": "Retail sales, Great Britain: October 2026"
+   }
+  },
+  {
+   "uri": "/releases/retailsalesgreatbritainoctober2026timeseries",
+   "date_changes": null,
+   "description": {
+    "title": "Retail sales, Great Britain: October 2026 time series",
+    "summary": "A first estimate of retail sales in volume and value terms, seasonally and non-seasonally adjusted.",
+    "release_date": "2026-11-20T07:00:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": true,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "A first estimate of retail sales in volume and value terms, seasonally and non-seasonally adjusted.",
+    "title": "Retail sales, Great Britain: October 2026 time series"
+   }
+  },
+  {
+   "uri": "/releases/insightsonuklabourmarketdynamismfromlinkedemployeremployeedata2014to2026",
+   "date_changes": null,
+   "description": {
+    "title": "Insights on UK labour market dynamism from linked employer-employee data: 2014 to 2026",
+    "summary": "Experimental UK linked employer-employee data (LEED) statistics and insights on hires, separations and job-to-job moves, with an interactive tool exploring workforce mobility.",
+    "release_date": "2026-11-23T09:30:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": false,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "Experimental UK linked employer-employee data (LEED) statistics and insights on hires, separations and job-to-job moves, with an interactive tool exploring workforce mobility.",
+    "title": "Insights on UK labour market dynamism from linked employer-employee data: 2014 to 2026"
+   }
+  },
+  {
+   "uri": "/releases/uktradeinservicesbyindustrycountryandservicetype2016to2024",
+   "date_changes": null,
+   "description": {
+    "title": "UK trade in services by industry, country and service type, 2016 to 2024 ",
+    "summary": "Breakdown of exports and imports of UK trade in services by industry, country and service type on a balance of payments basis. Data are subject to disclosure control.",
+    "release_date": "2026-11-24T09:30:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": true,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "Breakdown of exports and imports of UK trade in services by industry, country and service type on a balance of payments basis. Data are subject to disclosure control.",
+    "title": "UK trade in services by industry, country and service type, 2016 to 2024 "
+   }
+  },
+  {
+   "uri": "/releases/householdsatelliteaccountuk2024andprovisional2025estimates",
+   "date_changes": null,
+   "description": {
+    "title": "Household satellite account, UK: 2024 (and provisional 2025) estimates",
+    "summary": "Measures the value of unpaid adult and childcare, household housing services, nutrition, clothing and laundry, transport and volunteering.",
+    "release_date": "2026-11-24T09:30:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": false,
+    "postponed": false,
+    "census": false,
+    "provisional_date": "November to December 2026"
+   },
+   "highlight": {
+    "summary": "Measures the value of unpaid adult and childcare, household housing services, nutrition, clothing and laundry, transport and volunteering.",
+    "title": "Household satellite account, UK: 2024 (and provisional 2025) estimates"
+   }
+  },
+  {
+   "uri": "/releases/ukinputoutputanalyticaltables2024",
+   "date_changes": null,
+   "description": {
+    "title": "UK Input-output analytical tables: 2024",
+    "summary": "Industry by industry, product by product and further analysis tables derived from the annual Supply and Use Tables (SUTs).",
+    "release_date": "2026-11-26T09:30:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": false,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "Industry by industry, product by product and further analysis tables derived from the annual Supply and Use Tables (SUTs).",
+    "title": "UK Input-output analytical tables: 2024"
+   }
+  },
+  {
+   "uri": "/releases/longterminternationalmigrationprovisionalyearendingjune2026",
+   "date_changes": null,
+   "description": {
+    "title": "Long-term international migration, provisional: year ending June 2026",
+    "summary": "Estimates of UK long-term international migration, year ending June 2012 to year ending June 2026. These are official statistics in development. Long-term refers to people entering or leaving the UK for a period of at least 12 months.",
+    "release_date": "2026-11-26T09:30:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": false,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "Estimates of UK long-term international migration, year ending June 2012 to year ending June 2026. These are official statistics in development. Long-term refers to people entering or leaving the UK for a period of at least 12 months.",
+    "title": "Long-term international migration, provisional: year ending June 2026"
+   }
+  },
+  {
+   "uri": "/releases/consumerpriceinflationukmay2026",
+   "date_changes": null,
+   "description": {
+    "title": "Consumer price inflation, UK: May 2026",
+    "summary": "Price indices percentage changes and weights for the different measures of consumer price inflation.",
+    "release_date": "2026-06-17T06:00:00.000Z",
+    "published": false,
+    "cancelled": false,
+    "finalised": true,
+    "postponed": false,
+    "census": false
+   },
+   "highlight": {
+    "summary": "Price indices percentage changes and weights for the different measures of consumer price inflation.",
+    "title": "Consumer price inflation, UK: May 2026"
+   }
+  }
+ ]
+}

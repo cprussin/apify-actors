@@ -1,0 +1,77 @@
+{
+  "title": "Poland KRS Companies input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "krsNumbers": {
+      "title": "KRS numbers",
+      "type": "array",
+      "description": "KRS numbers to look up, with or without leading zeros, e.g. <code>0000019193</code> or <code>19193</code>. Leave empty to use only the changed-companies feed below.",
+      "editor": "stringList",
+      "prefill": ["0000019193", "0000028860"],
+      "sectionCaption": "Look up companies"
+    },
+    "changedFrom": {
+      "title": "Changed from (date)",
+      "type": "string",
+      "description": "Changed-companies feed: every company with a register entry on or after this day (from the official daily KRS Biuletyn), e.g. <code>2026-10-30</code>. Set it to yesterday in a scheduled task for a daily delta.",
+      "editor": "textfield",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+      "sectionCaption": "Changed companies (delta feed)"
+    },
+    "changedTo": {
+      "title": "Changed to (date)",
+      "type": "string",
+      "description": "Last day of the feed, inclusive. Defaults to today. At most 93 days per run.",
+      "editor": "textfield",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+    },
+    "hourFrom": {
+      "title": "From hour",
+      "type": "integer",
+      "description": "Optional: only entries from this hour of each day (0-23, Polish time), via the hourly Biuletyn.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 23
+    },
+    "hourTo": {
+      "title": "To hour",
+      "type": "integer",
+      "description": "Optional: only entries up to this hour of each day (0-23, Polish time).",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 23
+    },
+    "newlyRegisteredOnly": {
+      "title": "Newly registered only",
+      "type": "boolean",
+      "description": "Keep only companies whose KRS registration date is inside the date range: a feed of brand-new Polish companies. Older companies are skipped and not billed.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "register": {
+      "title": "Register",
+      "type": "string",
+      "description": "KRS register to read. <b>Auto</b> tries entrepreneurs (P) first, then associations and other organisations (S).",
+      "editor": "select",
+      "enum": ["auto", "P", "S"],
+      "enumTitles": [
+        "Auto (P, then S)",
+        "P: entrepreneurs (companies)",
+        "S: associations, foundations, public health units"
+      ],
+      "default": "auto",
+      "sectionCaption": "Output"
+    },
+    "maxItems": {
+      "title": "Max records",
+      "type": "integer",
+      "description": "Stop after this many company records. Each record is billed once.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 50000,
+      "default": 100,
+      "prefill": 10
+    }
+  }
+}

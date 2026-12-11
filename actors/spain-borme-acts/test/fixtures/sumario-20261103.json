@@ -1,0 +1,850 @@
+{
+    "status": {
+        "code": "200",
+        "text": "ok"
+    },
+    "data": {
+        "sumario": {
+            "metadatos": {
+                "publicacion": "BORME",
+                "fecha_publicacion": "20261103"
+            },
+            "diario": [
+                {
+                    "numero": "211",
+                    "sumario_diario": {
+                        "identificador": "BORME-S-2026-211",
+                        "url_pdf": {
+                            "szBytes": "227871",
+                            "szKBytes": "223",
+                            "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-S-2026-211.pdf"
+                        }
+                    },
+                    "seccion": [
+                        {
+                            "codigo": "A",
+                            "nombre": "SECCI\u00d3N PRIMERA. Empresarios. Actos inscritos",
+                            "item": [
+                                {
+                                    "identificador": "BORME-A-2026-211-02",
+                                    "titulo": "ALBACETE",
+                                    "url_pdf": {
+                                        "szBytes": "160980",
+                                        "szKBytes": "157",
+                                        "pagina_inicial": "51328",
+                                        "pagina_final": "51328",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-02.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-02",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-02"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-03",
+                                    "titulo": "ALICANTE\/ALACANT",
+                                    "url_pdf": {
+                                        "szBytes": "270767",
+                                        "szKBytes": "264",
+                                        "pagina_inicial": "51329",
+                                        "pagina_final": "51335",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-03.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-03",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-03"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-04",
+                                    "titulo": "ALMER\u00cdA",
+                                    "url_pdf": {
+                                        "szBytes": "179277",
+                                        "szKBytes": "175",
+                                        "pagina_inicial": "51336",
+                                        "pagina_final": "51337",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-04.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-04",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-04"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-06",
+                                    "titulo": "BADAJOZ",
+                                    "url_pdf": {
+                                        "szBytes": "184229",
+                                        "szKBytes": "180",
+                                        "pagina_inicial": "51338",
+                                        "pagina_final": "51339",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-06.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-06",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-06"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-07",
+                                    "titulo": "ILLES BALEARS",
+                                    "url_pdf": {
+                                        "szBytes": "305956",
+                                        "szKBytes": "299",
+                                        "pagina_inicial": "51340",
+                                        "pagina_final": "51348",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-07.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-07",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-07"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-08",
+                                    "titulo": "BARCELONA",
+                                    "url_pdf": {
+                                        "szBytes": "597724",
+                                        "szKBytes": "584",
+                                        "pagina_inicial": "51349",
+                                        "pagina_final": "51374",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-08.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-08",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-08"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-10",
+                                    "titulo": "C\u00c1CERES",
+                                    "url_pdf": {
+                                        "szBytes": "222477",
+                                        "szKBytes": "217",
+                                        "pagina_inicial": "51375",
+                                        "pagina_final": "51378",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-10.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-10",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-10"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-12",
+                                    "titulo": "CASTELL\u00d3N\/CASTELL\u00d3",
+                                    "url_pdf": {
+                                        "szBytes": "217374",
+                                        "szKBytes": "212",
+                                        "pagina_inicial": "51379",
+                                        "pagina_final": "51382",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-12.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-12",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-12"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-14",
+                                    "titulo": "C\u00d3RDOBA",
+                                    "url_pdf": {
+                                        "szBytes": "219467",
+                                        "szKBytes": "214",
+                                        "pagina_inicial": "51383",
+                                        "pagina_final": "51386",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-14.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-14",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-14"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-15",
+                                    "titulo": "A CORU\u00d1A",
+                                    "url_pdf": {
+                                        "szBytes": "158085",
+                                        "szKBytes": "154",
+                                        "pagina_inicial": "51387",
+                                        "pagina_final": "51387",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-15.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-15",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-15"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-16",
+                                    "titulo": "CUENCA",
+                                    "url_pdf": {
+                                        "szBytes": "168793",
+                                        "szKBytes": "165",
+                                        "pagina_inicial": "51388",
+                                        "pagina_final": "51388",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-16.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-16",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-16"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-17",
+                                    "titulo": "GIRONA",
+                                    "url_pdf": {
+                                        "szBytes": "211495",
+                                        "szKBytes": "207",
+                                        "pagina_inicial": "51389",
+                                        "pagina_final": "51392",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-17.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-17",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-17"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-20",
+                                    "titulo": "GIPUZKOA",
+                                    "url_pdf": {
+                                        "szBytes": "343398",
+                                        "szKBytes": "335",
+                                        "pagina_inicial": "51393",
+                                        "pagina_final": "51403",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-20.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-20",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-20"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-23",
+                                    "titulo": "JA\u00c9N",
+                                    "url_pdf": {
+                                        "szBytes": "189698",
+                                        "szKBytes": "185",
+                                        "pagina_inicial": "51404",
+                                        "pagina_final": "51406",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-23.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-23",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-23"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-24",
+                                    "titulo": "LE\u00d3N",
+                                    "url_pdf": {
+                                        "szBytes": "171249",
+                                        "szKBytes": "167",
+                                        "pagina_inicial": "51407",
+                                        "pagina_final": "51408",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-24.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-24",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-24"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-25",
+                                    "titulo": "LLEIDA",
+                                    "url_pdf": {
+                                        "szBytes": "166520",
+                                        "szKBytes": "163",
+                                        "pagina_inicial": "51409",
+                                        "pagina_final": "51409",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-25.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-25",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-25"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-26",
+                                    "titulo": "LA RIOJA",
+                                    "url_pdf": {
+                                        "szBytes": "196194",
+                                        "szKBytes": "192",
+                                        "pagina_inicial": "51410",
+                                        "pagina_final": "51412",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-26.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-26",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-26"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-28",
+                                    "titulo": "MADRID",
+                                    "url_pdf": {
+                                        "szBytes": "1133923",
+                                        "szKBytes": "1107",
+                                        "pagina_inicial": "51413",
+                                        "pagina_final": "51466",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-28.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-28",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-28"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-29",
+                                    "titulo": "M\u00c1LAGA",
+                                    "url_pdf": {
+                                        "szBytes": "259027",
+                                        "szKBytes": "253",
+                                        "pagina_inicial": "51467",
+                                        "pagina_final": "51472",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-29.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-29",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-29"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-30",
+                                    "titulo": "MURCIA",
+                                    "url_pdf": {
+                                        "szBytes": "239665",
+                                        "szKBytes": "234",
+                                        "pagina_inicial": "51473",
+                                        "pagina_final": "51478",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-30.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-30",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-30"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-35",
+                                    "titulo": "LAS PALMAS",
+                                    "url_pdf": {
+                                        "szBytes": "163631",
+                                        "szKBytes": "160",
+                                        "pagina_inicial": "51479",
+                                        "pagina_final": "51479",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-35.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-35",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-35"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-36",
+                                    "titulo": "PONTEVEDRA",
+                                    "url_pdf": {
+                                        "szBytes": "172108",
+                                        "szKBytes": "168",
+                                        "pagina_inicial": "51480",
+                                        "pagina_final": "51481",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-36.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-36",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-36"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-38",
+                                    "titulo": "SANTA CRUZ DE TENERIFE",
+                                    "url_pdf": {
+                                        "szBytes": "158374",
+                                        "szKBytes": "155",
+                                        "pagina_inicial": "51482",
+                                        "pagina_final": "51482",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-38.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-38",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-38"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-40",
+                                    "titulo": "SEGOVIA",
+                                    "url_pdf": {
+                                        "szBytes": "163907",
+                                        "szKBytes": "160",
+                                        "pagina_inicial": "51483",
+                                        "pagina_final": "51483",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-40.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-40",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-40"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-42",
+                                    "titulo": "SORIA",
+                                    "url_pdf": {
+                                        "szBytes": "163046",
+                                        "szKBytes": "159",
+                                        "pagina_inicial": "51484",
+                                        "pagina_final": "51484",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-42.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-42",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-42"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-43",
+                                    "titulo": "TARRAGONA",
+                                    "url_pdf": {
+                                        "szBytes": "274067",
+                                        "szKBytes": "268",
+                                        "pagina_inicial": "51485",
+                                        "pagina_final": "51492",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-43.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-43",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-43"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-45",
+                                    "titulo": "TOLEDO",
+                                    "url_pdf": {
+                                        "szBytes": "198219",
+                                        "szKBytes": "194",
+                                        "pagina_inicial": "51493",
+                                        "pagina_final": "51495",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-45.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-45",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-45"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-46",
+                                    "titulo": "VALENCIA\/VAL\u00c8NCIA",
+                                    "url_pdf": {
+                                        "szBytes": "326076",
+                                        "szKBytes": "318",
+                                        "pagina_inicial": "51496",
+                                        "pagina_final": "51505",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-46.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-46",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-46"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-50",
+                                    "titulo": "ZARAGOZA",
+                                    "url_pdf": {
+                                        "szBytes": "377394",
+                                        "szKBytes": "369",
+                                        "pagina_inicial": "51506",
+                                        "pagina_final": "51518",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-50.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-50",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-50"
+                                },
+                                {
+                                    "identificador": "BORME-A-2026-211-99",
+                                    "titulo": "\u00cdNDICE ALFAB\u00c9TICO DE SOCIEDADES",
+                                    "url_pdf": {
+                                        "szBytes": "1626701",
+                                        "szKBytes": "1589",
+                                        "pagina_inicial": "51519",
+                                        "pagina_final": "51558",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-A-2026-211-99.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-A-2026-211-99",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-A-2026-211-99"
+                                }
+                            ]
+                        },
+                        {
+                            "codigo": "B",
+                            "nombre": "SECCI\u00d3N PRIMERA. Empresarios. Otros actos publicados en el Registro Mercantil",
+                            "item": [
+                                {
+                                    "identificador": "BORME-B-2026-211-06",
+                                    "titulo": "BADAJOZ",
+                                    "url_pdf": {
+                                        "szBytes": "191896",
+                                        "szKBytes": "187",
+                                        "pagina_inicial": "51559",
+                                        "pagina_final": "51559",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-B-2026-211-06.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-B-2026-211-06",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-B-2026-211-06"
+                                },
+                                {
+                                    "identificador": "BORME-B-2026-211-17",
+                                    "titulo": "GIRONA",
+                                    "url_pdf": {
+                                        "szBytes": "191360",
+                                        "szKBytes": "187",
+                                        "pagina_inicial": "51560",
+                                        "pagina_final": "51560",
+                                        "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-B-2026-211-17.pdf"
+                                    },
+                                    "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-B-2026-211-17",
+                                    "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-B-2026-211-17"
+                                }
+                            ]
+                        },
+                        {
+                            "codigo": "C",
+                            "nombre": "SECCI\u00d3N SEGUNDA. Anuncios y avisos legales",
+                            "apartado": [
+                                {
+                                    "codigo": "001",
+                                    "nombre": "BALANCES",
+                                    "item": {
+                                        "identificador": "BORME-C-2026-5754",
+                                        "titulo": "MONFAX, S.A. (EN LIQUIDACI\u00d3N)",
+                                        "url_pdf": {
+                                            "szBytes": "190178",
+                                            "szKBytes": "186",
+                                            "pagina_inicial": "7136",
+                                            "pagina_final": "7136",
+                                            "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5754.pdf"
+                                        },
+                                        "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5754",
+                                        "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5754"
+                                    }
+                                },
+                                {
+                                    "codigo": "002",
+                                    "nombre": "CONVOCATORIAS DE JUNTAS",
+                                    "item": [
+                                        {
+                                            "identificador": "BORME-C-2026-5755",
+                                            "titulo": "C\u00c1DIZ CLUB DE FUTBOL, S.A.D.",
+                                            "url_pdf": {
+                                                "szBytes": "254386",
+                                                "szKBytes": "248",
+                                                "pagina_inicial": "7137",
+                                                "pagina_final": "7149",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5755.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5755",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5755"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5756",
+                                            "titulo": "LITOENVASE, S.A.",
+                                            "url_pdf": {
+                                                "szBytes": "186192",
+                                                "szKBytes": "182",
+                                                "pagina_inicial": "7150",
+                                                "pagina_final": "7150",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5756.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5756",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5756"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5757",
+                                            "titulo": "MEDICAL CANARIAS, S.A.",
+                                            "url_pdf": {
+                                                "szBytes": "186308",
+                                                "szKBytes": "182",
+                                                "pagina_inicial": "7151",
+                                                "pagina_final": "7151",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5757.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5757",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5757"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5758",
+                                            "titulo": "PEYRE, SA",
+                                            "url_pdf": {
+                                                "szBytes": "186524",
+                                                "szKBytes": "182",
+                                                "pagina_inicial": "7152",
+                                                "pagina_final": "7152",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5758.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5758",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5758"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "003",
+                                    "nombre": "FUSIONES Y ABSORCIONES DE EMPRESAS",
+                                    "item": [
+                                        {
+                                            "identificador": "BORME-C-2026-5759",
+                                            "titulo": "AIRGRUP, S.L.U. \r\n(SOCIEDAD ABSORBENTE) \r\nAIRGRUP MACHINING, S.L.U. \r\n(SOCIEDAD ABSORBIDA)",
+                                            "url_pdf": {
+                                                "szBytes": "187841",
+                                                "szKBytes": "183",
+                                                "pagina_inicial": "7153",
+                                                "pagina_final": "7153",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5759.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5759",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5759"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5760",
+                                            "titulo": "AVANZA SPAIN, S.L.U. (SOCIEDAD ABSORBENTE) \r\nAVANZA CERCAN\u00cdAS MADRID, S.L.U. (SOCIEDAD ABSORBIDA)",
+                                            "url_pdf": {
+                                                "szBytes": "187441",
+                                                "szKBytes": "183",
+                                                "pagina_inicial": "7154",
+                                                "pagina_final": "7154",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5760.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5760",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5760"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5761",
+                                            "titulo": "DISTRIBUCIONES SUNER, SOCIEDAD LIMITADA UNIPERSONAL (SOCIEDAD ABSORBENTE) \r\nARBO IB\u00c9RICA, SOCIEDAD LIMITADA UNIPERSONAL (SOCIEDAD ABSORBIDA)",
+                                            "url_pdf": {
+                                                "szBytes": "187370",
+                                                "szKBytes": "183",
+                                                "pagina_inicial": "7155",
+                                                "pagina_final": "7155",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5761.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5761",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5761"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5762",
+                                            "titulo": "FLASH EUROPE ESPA\u00d1A SERVICIOS DE LOGISTICA, S.L. (SOCIEDAD ABSORBENTE) \r\nSPEED PACK EUROPE, S.L. (SOCIEDAD ABSORBIDA)",
+                                            "url_pdf": {
+                                                "szBytes": "188343",
+                                                "szKBytes": "184",
+                                                "pagina_inicial": "7156",
+                                                "pagina_final": "7156",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5762.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5762",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5762"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5763",
+                                            "titulo": "PESCADOS ARRANZ, S.L.U. \r\n(SOCIEDAD ABSORBENTE) \r\nARRANZ AGUADO, S.L.U. \r\nJORPESCA 2004, S.L.U. \r\n(SOCIEDADES ABSORBIDAS)",
+                                            "url_pdf": {
+                                                "szBytes": "187978",
+                                                "szKBytes": "184",
+                                                "pagina_inicial": "7157",
+                                                "pagina_final": "7157",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5763.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5763",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5763"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5764",
+                                            "titulo": "TAZINE INVESTMENTS, S.A. \r\n(SOCIEDAD ABSORBENTE) \r\nYALTEK INVESTMENTS, S.L.U. \r\n(SOCIEDAD ABSORBIDA)",
+                                            "url_pdf": {
+                                                "szBytes": "186538",
+                                                "szKBytes": "182",
+                                                "pagina_inicial": "7158",
+                                                "pagina_final": "7158",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5764.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5764",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5764"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "004",
+                                    "nombre": "ESCISI\u00d3N DE EMPRESAS",
+                                    "item": {
+                                        "identificador": "BORME-C-2026-5765",
+                                        "titulo": "DISTRIBUCIONES CRINIO MIRANDA, S.L. \r\n(SOCIEDAD TOTALMENTE ESCINDIDA) \r\nDISTRIBUCIONES CRINIO MIRANDA, S.L.; CRINIO PATRIMONIAL, S.L. (SOCIEDADES BENEFICIARIAS)",
+                                        "url_pdf": {
+                                            "szBytes": "186384",
+                                            "szKBytes": "182",
+                                            "pagina_inicial": "7159",
+                                            "pagina_final": "7159",
+                                            "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5765.pdf"
+                                        },
+                                        "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5765",
+                                        "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5765"
+                                    }
+                                },
+                                {
+                                    "codigo": "009",
+                                    "nombre": "TRANSFORMACI\u00d3N DE EMPRESAS",
+                                    "item": {
+                                        "identificador": "BORME-C-2026-5766",
+                                        "titulo": "MAQUINES DE L\u2019EMPORDA, S.C.",
+                                        "url_pdf": {
+                                            "szBytes": "186871",
+                                            "szKBytes": "182",
+                                            "pagina_inicial": "7160",
+                                            "pagina_final": "7160",
+                                            "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5766.pdf"
+                                        },
+                                        "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5766",
+                                        "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5766"
+                                    }
+                                },
+                                {
+                                    "codigo": "011",
+                                    "nombre": "REDUCCI\u00d3N DE CAPITAL",
+                                    "item": [
+                                        {
+                                            "identificador": "BORME-C-2026-5767",
+                                            "titulo": "ALMACENES EL BARATO, S.A.",
+                                            "url_pdf": {
+                                                "szBytes": "186694",
+                                                "szKBytes": "182",
+                                                "pagina_inicial": "7161",
+                                                "pagina_final": "7161",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5767.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5767",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5767"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5768",
+                                            "titulo": "FRUTSEMPERE, S.A.",
+                                            "url_pdf": {
+                                                "szBytes": "185133",
+                                                "szKBytes": "181",
+                                                "pagina_inicial": "7162",
+                                                "pagina_final": "7162",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5768.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5768",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5768"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5769",
+                                            "titulo": "METROPOLIS SIGLO XXI S.A",
+                                            "url_pdf": {
+                                                "szBytes": "186946",
+                                                "szKBytes": "183",
+                                                "pagina_inicial": "7163",
+                                                "pagina_final": "7163",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5769.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5769",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5769"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "codigo": "099",
+                                    "nombre": "OTROS ANUNCIOS Y AVISOS LEGALES",
+                                    "item": [
+                                        {
+                                            "identificador": "BORME-C-2026-5770",
+                                            "titulo": "ATLANTIC TRADERS, SOCIEDAD LIMITADA \r\n(SOCIEDAD ABSORBENTE Y SOCIEDAD PARCIALMENTE ESCINDIDA) \r\nB. ORLY, SOCIEDAD LIMITADA \r\nSIMPLEX, SOCIEDAD LIMITADA \r\nCASTILLO SHOPPING, SOCIEDAD LIMITADA \r\n(SOCIEDADES ABSORBIDAS) \r\nORLY ARRENDAMIENTOS, SOCIEDAD LIMITADA UNIPERSONAL \r\nSIMPLEX ARRENDAMIENTOS, SOCIEDAD LIMITADA UNIPERSONAL \r\nCASTILLO ACTIVOS, SOCIEDAD LIMITADA \r\n(SOCIEDADES BENEFICIARIAS)",
+                                            "url_pdf": {
+                                                "szBytes": "190370",
+                                                "szKBytes": "186",
+                                                "pagina_inicial": "7164",
+                                                "pagina_final": "7165",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5770.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5770",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5770"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5771",
+                                            "titulo": "REPSOL EXPLORACI\u00d3N ARGELIA, S.A.U.",
+                                            "url_pdf": {
+                                                "szBytes": "186686",
+                                                "szKBytes": "182",
+                                                "pagina_inicial": "7166",
+                                                "pagina_final": "7166",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5771.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5771",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5771"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5772",
+                                            "titulo": "REPSOL EXPLORACI\u00d3N GUINEA, S.A.",
+                                            "url_pdf": {
+                                                "szBytes": "186437",
+                                                "szKBytes": "182",
+                                                "pagina_inicial": "7167",
+                                                "pagina_final": "7167",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5772.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5772",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5772"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5773",
+                                            "titulo": "REPSOL EXPLORACI\u00d3N MURZUQ, S.A.U.",
+                                            "url_pdf": {
+                                                "szBytes": "187058",
+                                                "szKBytes": "183",
+                                                "pagina_inicial": "7168",
+                                                "pagina_final": "7168",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5773.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5773",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5773"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5774",
+                                            "titulo": "REPSOL EXPLORACI\u00d3N PER\u00da, S.A.U.",
+                                            "url_pdf": {
+                                                "szBytes": "186527",
+                                                "szKBytes": "182",
+                                                "pagina_inicial": "7169",
+                                                "pagina_final": "7169",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5774.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5774",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5774"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5775",
+                                            "titulo": "REPSOL EXPLORACI\u00d3N, S.A.U.",
+                                            "url_pdf": {
+                                                "szBytes": "186392",
+                                                "szKBytes": "182",
+                                                "pagina_inicial": "7170",
+                                                "pagina_final": "7170",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5775.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5775",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5775"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5776",
+                                            "titulo": "REPSOL EXPLORACI\u00d3N TOBAGO, S.A.U.",
+                                            "url_pdf": {
+                                                "szBytes": "186513",
+                                                "szKBytes": "182",
+                                                "pagina_inicial": "7171",
+                                                "pagina_final": "7171",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5776.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5776",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5776"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5777",
+                                            "titulo": "REPSOL INVESTIGACIONES PETROL\u00cdFERAS, S.A.U.",
+                                            "url_pdf": {
+                                                "szBytes": "186461",
+                                                "szKBytes": "182",
+                                                "pagina_inicial": "7172",
+                                                "pagina_final": "7172",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5777.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5777",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5777"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5778",
+                                            "titulo": "REPSOL OCP ECUADOR, S.A.",
+                                            "url_pdf": {
+                                                "szBytes": "186060",
+                                                "szKBytes": "182",
+                                                "pagina_inicial": "7173",
+                                                "pagina_final": "7173",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5778.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5778",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5778"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5779",
+                                            "titulo": "REPSOL ORIENTE MEDIO, S.A.",
+                                            "url_pdf": {
+                                                "szBytes": "186205",
+                                                "szKBytes": "182",
+                                                "pagina_inicial": "7174",
+                                                "pagina_final": "7174",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5779.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5779",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5779"
+                                        },
+                                        {
+                                            "identificador": "BORME-C-2026-5780",
+                                            "titulo": "REPSOL SERVICIOS RENOVABLES, S.A.U.",
+                                            "url_pdf": {
+                                                "szBytes": "186440",
+                                                "szKBytes": "182",
+                                                "pagina_inicial": "7175",
+                                                "pagina_final": "7175",
+                                                "texto": "https:\/\/www.boe.es\/borme\/dias\/2026\/11\/03\/pdfs\/BORME-C-2026-5780.pdf"
+                                            },
+                                            "url_html": "https:\/\/www.boe.es\/diario_borme\/txt.php?id=BORME-C-2026-5780",
+                                            "url_xml": "https:\/\/www.boe.es\/diario_borme\/xml.php?id=BORME-C-2026-5780"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

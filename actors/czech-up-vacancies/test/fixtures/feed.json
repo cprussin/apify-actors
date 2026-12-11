@@ -1,0 +1,642 @@
+{
+  "polozky": [
+    {
+      "portalId": 67306806,
+      "id": "VolneMisto/67306806",
+      "referencniCislo": "35123347794",
+      "azylant": false,
+      "cizinecMimoEu": true,
+      "datumVlozeni": "2026-10-31T00:00:00.000Z",
+      "datumZmeny": "2026-11-01T15:40:38.377Z",
+      "mesicniMzdaDo": null,
+      "mesicniMzdaOd": 23000,
+      "modraKarta": false,
+      "pocetHodinTydne": 38.75,
+      "pocetMist": 3,
+      "pozadovanaProfese": {
+        "cs": "Kadeřníci"
+      },
+      "statniSpravaSamosprava": false,
+      "terminUkonceniPracovnihoPomeru": null,
+      "terminZahajeniPracovnihoPomeru": "2026-11-15",
+      "souhlasAgenturyAgentura": false,
+      "souhlasAgenturyUzivatel": false,
+      "upresnujiciInformace": null,
+      "urlAdresa": null,
+      "zamestnaneckaKarta": true,
+      "expirace": null,
+      "minPozadovaneVzdelani": {
+        "id": "VzdelaniDetailniKategorie/stredOdborVyuc"
+      },
+      "smennost": {
+        "id": "Smennost/dvouSm"
+      },
+      "typMzdy": {
+        "id": "TypMzdy/mesic"
+      },
+      "zverejnovat": {
+        "id": "ZverejnovatVpm/ano"
+      },
+      "mistoVykonuPrace": {
+        "typMistaVykonuPrace": {
+          "id": "TypMistaVykonuPrace/adrprov"
+        },
+        "obec": null,
+        "okresy": null,
+        "adresaText": null,
+        "pracoviste": [
+          {
+            "email": null,
+            "nazev": "Spectre Invest s.r.o. /Libušská/",
+            "telefon": null,
+            "adresa": {
+              "cisloDomovni": 12,
+              "cisloOrientacni": "189",
+              "dodatekAdresy": null,
+              "kodAdresnihoMista": 21895163,
+              "psc": "14200",
+              "typCislaDomovniho": {
+                "id": "TypStavebnihoObjektu/1"
+              },
+              "kraj": {
+                "id": "Kraj/19"
+              },
+              "okres": {
+                "id": "Okres/9999"
+              },
+              "obec": {
+                "id": "Obec/554782"
+              },
+              "mestskyObvodMestskaCast": {
+                "id": "MestskyObvodMestskaCast/547051"
+              },
+              "mestskyObvodVPraze": {
+                "id": "MestskyObvodVPraze/43"
+              },
+              "castObce": {
+                "id": "CastObce/400254"
+              },
+              "ulice": {
+                "nazev": "Libušská"
+              }
+            }
+          }
+        ]
+      },
+      "zamestnavatel": {
+        "ico": "10718966",
+        "nazev": "Spectre Invest s.r.o."
+      },
+      "profeseCzIsco": {
+        "id": "CzIsco/5141"
+      },
+      "pracovnePravniVztahy": [
+        {
+          "id": "PracovnepravniVztah/plny"
+        }
+      ],
+      "vhodnostiPracovnihoMista": [
+        {
+          "id": "VhodnostProTypZamestnance/zdravi"
+        }
+      ],
+      "kontaktniPracoviste": {
+        "id": "KontaktniPracoviste/ABA"
+      },
+      "vyhodyVolnehoMista": null,
+      "pozadovanaDovednost": null,
+      "pozadovanaJazykovaZnalost": [
+        {
+          "urovenZnalosti": {
+            "id": "UrovenZnalostiJazyka/akt"
+          },
+          "jazyk": {
+            "id": "Jazyk/turJ"
+          },
+          "popis": ""
+        },
+        {
+          "urovenZnalosti": {
+            "id": "UrovenZnalostiJazyka/akt"
+          },
+          "jazyk": {
+            "id": "Jazyk/anJ"
+          },
+          "popis": ""
+        }
+      ],
+      "pozadovanePovolani": [
+        {
+          "id": "CzIsco/5141"
+        }
+      ],
+      "pozadovaneVzdelani": null,
+      "prvniKontaktSeZamestnavatelem": null
+    },
+    {
+      "portalId": 67306807,
+      "id": "VolneMisto/67306807",
+      "referencniCislo": "35123357785",
+      "azylant": false,
+      "cizinecMimoEu": true,
+      "datumVlozeni": "2026-11-01T00:00:00.000Z",
+      "datumZmeny": "2026-11-01T15:37:14.157Z",
+      "mesicniMzdaDo": null,
+      "mesicniMzdaOd": 25000,
+      "modraKarta": false,
+      "pocetHodinTydne": 40,
+      "pocetMist": 1,
+      "pozadovanaProfese": {
+        "cs": "Všeobecní administrativní pracovníci"
+      },
+      "statniSpravaSamosprava": false,
+      "terminUkonceniPracovnihoPomeru": null,
+      "terminZahajeniPracovnihoPomeru": "2026-12-01",
+      "souhlasAgenturyAgentura": false,
+      "souhlasAgenturyUzivatel": false,
+      "upresnujiciInformace": null,
+      "urlAdresa": null,
+      "zamestnaneckaKarta": true,
+      "expirace": null,
+      "minPozadovaneVzdelani": {
+        "id": "VzdelaniDetailniKategorie/usoSMatVyuc"
+      },
+      "smennost": {
+        "id": "Smennost/jednoSm"
+      },
+      "typMzdy": {
+        "id": "TypMzdy/mesic"
+      },
+      "zverejnovat": {
+        "id": "ZverejnovatVpm/ano"
+      },
+      "mistoVykonuPrace": {
+        "typMistaVykonuPrace": {
+          "id": "TypMistaVykonuPrace/adrprov"
+        },
+        "obec": null,
+        "okresy": null,
+        "adresaText": null,
+        "pracoviste": [
+          {
+            "email": null,
+            "nazev": "LineSonati s.r.o. - Práčská 1881/14, Záběhlice, Praha 10",
+            "telefon": null,
+            "adresa": {
+              "cisloDomovni": 1881,
+              "cisloOrientacni": "14",
+              "dodatekAdresy": null,
+              "kodAdresnihoMista": 22679081,
+              "psc": "10600",
+              "typCislaDomovniho": {
+                "id": "TypStavebnihoObjektu/1"
+              },
+              "kraj": {
+                "id": "Kraj/19"
+              },
+              "okres": {
+                "id": "Okres/9999"
+              },
+              "obec": {
+                "id": "Obec/554782"
+              },
+              "mestskyObvodMestskaCast": {
+                "id": "MestskyObvodMestskaCast/500224"
+              },
+              "mestskyObvodVPraze": {
+                "id": "MestskyObvodVPraze/108"
+              },
+              "castObce": {
+                "id": "CastObce/490253"
+              },
+              "ulice": {
+                "nazev": "Práčská"
+              }
+            }
+          }
+        ]
+      },
+      "zamestnavatel": {
+        "ico": "19317760",
+        "nazev": "LineSonati s.r.o."
+      },
+      "profeseCzIsco": {
+        "id": "CzIsco/4110"
+      },
+      "pracovnePravniVztahy": [
+        {
+          "id": "PracovnepravniVztah/plny"
+        }
+      ],
+      "vhodnostiPracovnihoMista": [
+        {
+          "id": "VhodnostProTypZamestnance/zdravi"
+        }
+      ],
+      "kontaktniPracoviste": {
+        "id": "KontaktniPracoviste/ABA"
+      },
+      "vyhodyVolnehoMista": null,
+      "pozadovanaDovednost": null,
+      "pozadovanaJazykovaZnalost": null,
+      "pozadovanePovolani": null,
+      "pozadovaneVzdelani": null,
+      "prvniKontaktSeZamestnavatelem": null
+    },
+    {
+      "portalId": 67299105,
+      "id": "VolneMisto/67299105",
+      "referencniCislo": "35097810701",
+      "azylant": false,
+      "cizinecMimoEu": true,
+      "datumVlozeni": "2026-10-02T00:00:00.000Z",
+      "datumZmeny": "2026-10-31T22:01:03.020Z",
+      "mesicniMzdaDo": 40000,
+      "mesicniMzdaOd": 28000,
+      "modraKarta": false,
+      "pocetHodinTydne": 40,
+      "pocetMist": 4,
+      "pozadovanaProfese": {
+        "cs": "ZEDNÍK, STAVEBNÍ DĚLNÍK (m/ž)"
+      },
+      "statniSpravaSamosprava": false,
+      "terminUkonceniPracovnihoPomeru": null,
+      "terminZahajeniPracovnihoPomeru": "2026-10-02",
+      "souhlasAgenturyAgentura": false,
+      "souhlasAgenturyUzivatel": false,
+      "upresnujiciInformace": null,
+      "urlAdresa": "www.mmhallinto.cz",
+      "zamestnaneckaKarta": true,
+      "expirace": null,
+      "minPozadovaneVzdelani": {
+        "id": "VzdelaniDetailniKategorie/zaklPraktSkol"
+      },
+      "smennost": {
+        "id": "Smennost/jednoSm"
+      },
+      "typMzdy": {
+        "id": "TypMzdy/mesic"
+      },
+      "zverejnovat": {
+        "id": "ZverejnovatVpm/ano"
+      },
+      "mistoVykonuPrace": {
+        "typMistaVykonuPrace": {
+          "id": "TypMistaVykonuPrace/okres"
+        },
+        "obec": null,
+        "okresy": [
+          {
+            "id": "Okres/3605"
+          },
+          {
+            "id": "Okres/3607"
+          },
+          {
+            "id": "Okres/3602"
+          },
+          {
+            "id": "Okres/3604"
+          },
+          {
+            "id": "Okres/3610"
+          }
+        ],
+        "adresaText": null,
+        "pracoviste": null
+      },
+      "zamestnavatel": {
+        "ico": "28820266",
+        "nazev": "MM Hallinto s.r.o."
+      },
+      "profeseCzIsco": {
+        "id": "CzIsco/7112"
+      },
+      "pracovnePravniVztahy": [
+        {
+          "id": "PracovnepravniVztah/plny"
+        }
+      ],
+      "vhodnostiPracovnihoMista": [
+        {
+          "id": "VhodnostProTypZamestnance/zdravi"
+        }
+      ],
+      "kontaktniPracoviste": {
+        "id": "KontaktniPracoviste/NAA"
+      },
+      "vyhodyVolnehoMista": [
+        {
+          "vyhoda": {
+            "id": "VyhodyVolnehoMista/jine"
+          },
+          "popis": "mobilní telefon, služební automobil, mimořádné odměny"
+        }
+      ],
+      "pozadovanaDovednost": null,
+      "pozadovanaJazykovaZnalost": null,
+      "pozadovanePovolani": null,
+      "pozadovaneVzdelani": null,
+      "prvniKontaktSeZamestnavatelem": null
+    },
+    {
+      "portalId": 67280011,
+      "id": "VolneMisto/67280011",
+      "referencniCislo": "33519740787",
+      "azylant": false,
+      "cizinecMimoEu": false,
+      "datumVlozeni": "2026-08-14T00:00:00.000Z",
+      "datumZmeny": "2026-10-30T13:57:28.693Z",
+      "mesicniMzdaDo": null,
+      "mesicniMzdaOd": 200,
+      "modraKarta": false,
+      "pocetHodinTydne": null,
+      "pocetMist": 1,
+      "pozadovanaProfese": {
+        "cs": "Prodavač / skladník"
+      },
+      "statniSpravaSamosprava": false,
+      "terminUkonceniPracovnihoPomeru": null,
+      "terminZahajeniPracovnihoPomeru": "2026-11-01",
+      "souhlasAgenturyAgentura": false,
+      "souhlasAgenturyUzivatel": false,
+      "upresnujiciInformace": null,
+      "urlAdresa": null,
+      "zamestnaneckaKarta": false,
+      "expirace": null,
+      "minPozadovaneVzdelani": {
+        "id": "VzdelaniDetailniKategorie/stredOdborVyuc"
+      },
+      "smennost": {
+        "id": "Smennost/jednoSm"
+      },
+      "typMzdy": {
+        "id": "TypMzdy/hod"
+      },
+      "zverejnovat": {
+        "id": "ZverejnovatVpm/ano"
+      },
+      "mistoVykonuPrace": {
+        "typMistaVykonuPrace": {
+          "id": "TypMistaVykonuPrace/obec"
+        },
+        "obec": {
+          "id": "Obec/562335"
+        },
+        "okresy": null,
+        "adresaText": null,
+        "pracoviste": [
+          {
+            "email": null,
+            "nazev": "Jezbera a syn-topení, voda, plyn, s.r.o. - 02",
+            "telefon": null,
+            "adresa": {
+              "cisloDomovni": null,
+              "cisloOrientacni": null,
+              "dodatekAdresy": "Děčín",
+              "kodAdresnihoMista": null,
+              "psc": null,
+              "typCislaDomovniho": null,
+              "kraj": {
+                "id": "Kraj/60"
+              },
+              "okres": {
+                "id": "Okres/3502"
+              },
+              "obec": {
+                "id": "Obec/562335"
+              },
+              "mestskyObvodMestskaCast": null,
+              "mestskyObvodVPraze": null,
+              "castObce": null,
+              "nazevCastiObce": null,
+              "ulice": null
+            }
+          }
+        ]
+      },
+      "zamestnavatel": {
+        "ico": "06627226",
+        "nazev": "Jezbera a syn-topení, voda, plyn, s.r.o."
+      },
+      "profeseCzIsco": {
+        "id": "CzIsco/52237"
+      },
+      "pracovnePravniVztahy": [
+        {
+          "id": "PracovnepravniVztah/plny"
+        }
+      ],
+      "vhodnostiPracovnihoMista": [
+        {
+          "id": "VhodnostProTypZamestnance/absol"
+        },
+        {
+          "id": "VhodnostProTypZamestnance/zdravi"
+        }
+      ],
+      "kontaktniPracoviste": {
+        "id": "KontaktniPracoviste/DCA"
+      },
+      "vyhodyVolnehoMista": null,
+      "pozadovanaDovednost": null,
+      "pozadovanaJazykovaZnalost": null,
+      "pozadovanePovolani": null,
+      "pozadovaneVzdelani": null,
+      "prvniKontaktSeZamestnavatelem": null
+    },
+    {
+      "portalId": 67280471,
+      "id": "VolneMisto/67280471",
+      "referencniCislo": "33524080761",
+      "azylant": false,
+      "cizinecMimoEu": false,
+      "datumVlozeni": "2026-07-29T00:00:00.000Z",
+      "datumZmeny": "2026-10-30T11:35:09.163Z",
+      "mesicniMzdaDo": 29200,
+      "mesicniMzdaOd": 23900,
+      "modraKarta": false,
+      "pocetHodinTydne": null,
+      "pocetMist": 30,
+      "pozadovanaProfese": {
+        "cs": "Operátor/ka výrobních linek"
+      },
+      "statniSpravaSamosprava": false,
+      "terminUkonceniPracovnihoPomeru": "2027-10-31",
+      "terminZahajeniPracovnihoPomeru": "2026-11-01",
+      "souhlasAgenturyAgentura": true,
+      "souhlasAgenturyUzivatel": true,
+      "upresnujiciInformace": null,
+      "urlAdresa": "http://www.aspocz.eu/",
+      "zamestnaneckaKarta": false,
+      "expirace": null,
+      "minPozadovaneVzdelani": {
+        "id": "VzdelaniDetailniKategorie/zaklPraktSkol"
+      },
+      "smennost": {
+        "id": "Smennost/triSm"
+      },
+      "typMzdy": {
+        "id": "TypMzdy/mesic"
+      },
+      "zverejnovat": {
+        "id": "ZverejnovatVpm/ano"
+      },
+      "mistoVykonuPrace": {
+        "typMistaVykonuPrace": {
+          "id": "TypMistaVykonuPrace/adrprov"
+        },
+        "obec": null,
+        "okresy": null,
+        "adresaText": null,
+        "pracoviste": [
+          {
+            "email": null,
+            "nazev": "ASPO AP s.r.o. - pracoviště Purem Rakovník spol. s r.o.",
+            "telefon": null,
+            "adresa": {
+              "cisloDomovni": 2530,
+              "cisloOrientacni": "",
+              "dodatekAdresy": null,
+              "kodAdresnihoMista": 26809931,
+              "psc": "26901",
+              "typCislaDomovniho": {
+                "id": "TypStavebnihoObjektu/1"
+              },
+              "kraj": {
+                "id": "Kraj/27"
+              },
+              "okres": {
+                "id": "Okres/3212"
+              },
+              "obec": {
+                "id": "Obec/541656"
+              },
+              "mestskyObvodMestskaCast": null,
+              "mestskyObvodVPraze": null,
+              "castObce": {
+                "id": "CastObce/403709"
+              },
+              "ulice": {
+                "nazev": "Kuštova"
+              }
+            }
+          }
+        ]
+      },
+      "zamestnavatel": {
+        "ico": "06632815",
+        "nazev": "ASPO AP s.r.o."
+      },
+      "profeseCzIsco": {
+        "id": "CzIsco/8189"
+      },
+      "pracovnePravniVztahy": [
+        {
+          "id": "PracovnepravniVztah/plny"
+        }
+      ],
+      "vhodnostiPracovnihoMista": [
+        {
+          "id": "VhodnostProTypZamestnance/absol"
+        },
+        {
+          "id": "VhodnostProTypZamestnance/zdravi"
+        }
+      ],
+      "kontaktniPracoviste": {
+        "id": "KontaktniPracoviste/RAA"
+      },
+      "vyhodyVolnehoMista": [
+        {
+          "vyhoda": {
+            "id": "VyhodyVolnehoMista/premie"
+          },
+          "popis": null
+        },
+        {
+          "vyhoda": {
+            "id": "VyhodyVolnehoMista/strav"
+          },
+          "popis": null
+        },
+        {
+          "vyhoda": {
+            "id": "VyhodyVolnehoMista/dovol"
+          },
+          "popis": null
+        }
+      ],
+      "pozadovanaDovednost": null,
+      "pozadovanaJazykovaZnalost": null,
+      "pozadovanePovolani": null,
+      "pozadovaneVzdelani": null,
+      "prvniKontaktSeZamestnavatelem": null
+    },
+    {
+      "portalId": 67306145,
+      "id": "VolneMisto/67306145",
+      "referencniCislo": "35122247717",
+      "azylant": false,
+      "cizinecMimoEu": true,
+      "datumVlozeni": "2026-10-27T00:00:00.000Z",
+      "datumZmeny": "2026-10-29T13:18:37.523Z",
+      "mesicniMzdaDo": null,
+      "mesicniMzdaOd": 45000,
+      "modraKarta": false,
+      "pocetHodinTydne": 37.5,
+      "pocetMist": 5,
+      "pozadovanaProfese": {
+        "cs": "Manipulační dělníci ve výrobě"
+      },
+      "statniSpravaSamosprava": false,
+      "terminUkonceniPracovnihoPomeru": null,
+      "terminZahajeniPracovnihoPomeru": "2026-11-01",
+      "souhlasAgenturyAgentura": false,
+      "souhlasAgenturyUzivatel": false,
+      "upresnujiciInformace": null,
+      "urlAdresa": null,
+      "zamestnaneckaKarta": true,
+      "expirace": null,
+      "minPozadovaneVzdelani": {
+        "id": "VzdelaniDetailniKategorie/stredOdborVyuc"
+      },
+      "smennost": {
+        "id": "Smennost/triSm"
+      },
+      "typMzdy": {
+        "id": "TypMzdy/mesic"
+      },
+      "zverejnovat": {
+        "id": "ZverejnovatVpm/anosp"
+      },
+      "mistoVykonuPrace": null,
+      "zamestnavatel": null,
+      "profeseCzIsco": {
+        "id": "CzIsco/93291"
+      },
+      "pracovnePravniVztahy": [
+        {
+          "id": "PracovnepravniVztah/plny"
+        }
+      ],
+      "vhodnostiPracovnihoMista": [
+        {
+          "id": "VhodnostProTypZamestnance/zdravi"
+        },
+        {
+          "id": "VhodnostProTypZamestnance/absol"
+        }
+      ],
+      "kontaktniPracoviste": {
+        "id": "KontaktniPracoviste/MEA"
+      },
+      "vyhodyVolnehoMista": null,
+      "pozadovanaDovednost": null,
+      "pozadovanaJazykovaZnalost": null,
+      "pozadovanePovolani": null,
+      "pozadovaneVzdelani": null,
+      "prvniKontaktSeZamestnavatelem": null
+    }
+  ]
+}

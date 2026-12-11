@@ -1,0 +1,52 @@
+{
+  "title": "France Travail Jobs Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "locations": {
+      "title": "Departments or regions",
+      "type": "array",
+      "description": "Department codes (<code>75</code> Paris, <code>69</code> Rhône, <code>2A</code> Corse-du-Sud, <code>971</code> Guadeloupe) or region codes ending in R (<code>11R</code> Île-de-France, <code>84R</code> Auvergne-Rhône-Alpes, <code>93R</code> Provence-Alpes-Côte d'Azur). France Travail lists up to about 1,000 offers per location, so use departments rather than regions for more.",
+      "editor": "stringList",
+      "prefill": ["75"],
+      "sectionCaption": "What to search"
+    },
+    "titleContains": {
+      "title": "Title contains",
+      "type": "array",
+      "description": "Keep only offers whose title contains one of these words, e.g. <code>serveur</code>, <code>développeur</code> (case and accents ignored). Applied by the actor to each search page; only matching offers are opened and billed.",
+      "editor": "stringList"
+    },
+    "maxItems": {
+      "title": "Max offers",
+      "type": "integer",
+      "description": "Stop after this many offers in total, across all locations. Each offer is billed once.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 20,
+      "prefill": 20,
+      "sectionCaption": "Limits"
+    },
+    "includeDetails": {
+      "title": "Include offer details",
+      "type": "boolean",
+      "description": "Open each offer page for salary, weekly hours, postcode, sector and occupation (one extra request per offer, no extra charge). Off: search data only (title, employer, contract, location, date), about 20x faster.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "description": "Apify Proxy (datacenter is enough). The actor switches to a new IP whenever a request is blocked or fails, and falls back to direct requests if the proxy keeps failing.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "sectionCaption": "Advanced"
+    }
+  }
+}

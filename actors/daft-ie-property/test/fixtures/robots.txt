@@ -1,0 +1,57 @@
+User-agent: *
+Disallow: /largemap.daft
+Disallow: *print=*
+Disallow: *fr=online*
+Disallow: *mydaft.daft*
+Disallow: *add_to*
+Disallow: *from_search*
+Disallow: *debug=1*
+Disallow: *waptest*
+Disallow: *activate*
+Disallow: *.pdf
+Disallow: *no_header=1*
+Disallow: *locate_*
+Disallow: /holiday-homes/map/getSpatialProperties*
+Disallow: /[
+Disallow: /]
+Disallow: /offset=
+Disallow: /photo_search=
+Disallow: /undefined
+Disallow: /sort_by=
+Disallow: /searchsale.daft
+Disallow: /leaseLength_to=
+Disallow: /mediaTypes=
+Disallow: /api
+Allow: /api/sitemap*
+Allow: /guides
+Sitemap: https://www.daft.ie/api/sitemap/sitemap-ad-details-pages.xml
+
+User-Agent: OmniExplorer_Bot
+Disallow: /
+
+User-Agent: PropBot
+Disallow: /
+
+User-agent: oodlebot
+Disallow: /
+
+User-agent: Globrixbot
+Disallow: /
+
+User-agent: ProperazziBot
+Disallow: /
+
+User-agent: CuriousDeveloper
+Allow: /exciting-projects
+
+User-agent: Mediapartners-Google
+Disallow:
+
+User-agent: trovitBot
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: Baiduspider-image
+Disallow: /

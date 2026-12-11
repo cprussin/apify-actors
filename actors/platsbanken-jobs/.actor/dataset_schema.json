@@ -1,0 +1,364 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": ["string", "null"],
+        "title": "Ad ID",
+        "description": "Platsbanken ad ID.",
+        "example": "31667517"
+      },
+      "headline": {
+        "type": ["string", "null"],
+        "title": "Headline",
+        "description": "Ad headline (job title).",
+        "example": "Embedded Software Engineer – Java"
+      },
+      "employerName": {
+        "type": ["string", "null"],
+        "title": "Employer",
+        "description": "Employer (or recruiting agency) name.",
+        "example": "Agile Resources AB"
+      },
+      "employerOrgNumber": {
+        "type": ["string", "null"],
+        "title": "Org number",
+        "description": "Swedish organisation number (organisationsnummer), digits only.",
+        "example": "5593595258"
+      },
+      "workplaceName": {
+        "type": ["string", "null"],
+        "title": "Workplace",
+        "description": "Workplace name, when it differs from the employer (e.g. the client of a recruiter).",
+        "example": "Agile Resources AB"
+      },
+      "occupation": {
+        "type": ["string", "null"],
+        "title": "Occupation",
+        "description": "Occupation (yrkesbenämning) label.",
+        "example": "Mjukvaruutvecklare"
+      },
+      "occupationConceptId": {
+        "type": ["string", "null"],
+        "title": "Occupation ID",
+        "description": "JobTech taxonomy concept ID of the occupation.",
+        "example": "rQds_YGd_quU"
+      },
+      "occupationGroup": {
+        "type": ["string", "null"],
+        "title": "Occupation group",
+        "description": "Occupation group (SSYK) label.",
+        "example": "Mjukvaru- och systemutvecklare m.fl."
+      },
+      "occupationGroupConceptId": {
+        "type": ["string", "null"],
+        "title": "Occupation group ID",
+        "description": "Taxonomy concept ID of the occupation group.",
+        "example": "DJh5_yyF_hEM"
+      },
+      "occupationField": {
+        "type": ["string", "null"],
+        "title": "Occupation field",
+        "description": "Occupation field (yrkesområde) label.",
+        "example": "Data/IT"
+      },
+      "occupationFieldConceptId": {
+        "type": ["string", "null"],
+        "title": "Occupation field ID",
+        "description": "Taxonomy concept ID of the occupation field.",
+        "example": "apaJ_2ja_LuF"
+      },
+      "municipality": {
+        "type": ["string", "null"],
+        "title": "Municipality",
+        "description": "Workplace municipality (kommun).",
+        "example": "Göteborg"
+      },
+      "municipalityCode": {
+        "type": ["string", "null"],
+        "title": "Municipality code",
+        "description": "Four-digit municipality code.",
+        "example": "1480"
+      },
+      "region": {
+        "type": ["string", "null"],
+        "title": "Region",
+        "description": "Workplace region (län).",
+        "example": "Västra Götalands län"
+      },
+      "regionCode": {
+        "type": ["string", "null"],
+        "title": "Region code",
+        "description": "Two-digit region code.",
+        "example": "14"
+      },
+      "country": {
+        "type": ["string", "null"],
+        "title": "Country",
+        "description": "Workplace country.",
+        "example": "Sverige"
+      },
+      "city": {
+        "type": ["string", "null"],
+        "title": "City",
+        "description": "Workplace city, when given.",
+        "example": "Göteborg"
+      },
+      "postcode": {
+        "type": ["string", "null"],
+        "title": "Postcode",
+        "description": "Workplace postcode, when given.",
+        "example": "41753"
+      },
+      "latitude": {
+        "type": ["number", "null"],
+        "title": "Latitude",
+        "description": "Workplace latitude, when given.",
+        "example": 57.70834641547789
+      },
+      "longitude": {
+        "type": ["number", "null"],
+        "title": "Longitude",
+        "description": "Workplace longitude, when given.",
+        "example": 11.937006084431701
+      },
+      "workplaceModel": {
+        "type": ["string", "null"],
+        "title": "Workplace model",
+        "description": "On site, hybrid or remote, when given.",
+        "example": "Hybridarbete"
+      },
+      "employmentType": {
+        "type": ["string", "null"],
+        "title": "Employment type",
+        "description": "Employment type label.",
+        "example": "Vanlig anställning"
+      },
+      "duration": {
+        "type": ["string", "null"],
+        "title": "Duration",
+        "description": "Employment duration label.",
+        "example": "Tills vidare"
+      },
+      "workingHours": {
+        "type": ["string", "null"],
+        "title": "Working hours",
+        "description": "Working hours type: Heltid (full time) or Deltid (part time).",
+        "example": "Heltid"
+      },
+      "scopeOfWorkMin": {
+        "type": ["number", "null"],
+        "title": "Scope min (%)",
+        "description": "Minimum scope of work in percent.",
+        "example": 100
+      },
+      "scopeOfWorkMax": {
+        "type": ["number", "null"],
+        "title": "Scope max (%)",
+        "description": "Maximum scope of work in percent.",
+        "example": 100
+      },
+      "numberOfVacancies": {
+        "type": ["number", "null"],
+        "title": "Vacancies",
+        "description": "Number of positions.",
+        "example": 1
+      },
+      "salaryType": {
+        "type": ["string", "null"],
+        "title": "Salary type",
+        "description": "Salary form label, e.g. fixed or commission.",
+        "example": "Fast månads- vecko- eller timlön"
+      },
+      "salaryDescription": {
+        "type": ["string", "null"],
+        "title": "Salary",
+        "description": "Salary description as written by the employer, when given.",
+        "example": "Enligt överenskommelse"
+      },
+      "experienceRequired": {
+        "type": ["boolean", "null"],
+        "title": "Experience required",
+        "description": "Whether previous experience is required.",
+        "example": true
+      },
+      "drivingLicenceRequired": {
+        "type": ["boolean", "null"],
+        "title": "Driving licence required",
+        "description": "Whether a driving licence is required.",
+        "example": false
+      },
+      "drivingLicences": {
+        "type": "array",
+        "title": "Driving licences",
+        "description": "Required licence classes, e.g. B, C.",
+        "example": ["B"],
+        "items": {
+          "type": "string"
+        }
+      },
+      "ownCarRequired": {
+        "type": ["boolean", "null"],
+        "title": "Own car required",
+        "description": "Whether access to an own car is required.",
+        "example": false
+      },
+      "mustHaveSkills": {
+        "type": "array",
+        "title": "Required skills",
+        "description": "Must-have skills (taxonomy labels).",
+        "example": ["Python, programmeringsspråk"],
+        "items": {
+          "type": "string"
+        }
+      },
+      "niceToHaveSkills": {
+        "type": "array",
+        "title": "Nice-to-have skills",
+        "description": "Meritorious skills (taxonomy labels).",
+        "example": ["Linux, operativsystem"],
+        "items": {
+          "type": "string"
+        }
+      },
+      "mustHaveLanguages": {
+        "type": "array",
+        "title": "Required languages",
+        "description": "Must-have languages.",
+        "example": ["Svenska"],
+        "items": {
+          "type": "string"
+        }
+      },
+      "niceToHaveLanguages": {
+        "type": "array",
+        "title": "Nice-to-have languages",
+        "description": "Meritorious languages.",
+        "example": ["Engelska"],
+        "items": {
+          "type": "string"
+        }
+      },
+      "mustHaveExperience": {
+        "type": "array",
+        "title": "Required experience",
+        "description": "Required work experience (occupations).",
+        "example": ["Mjukvaruutvecklare"],
+        "items": {
+          "type": "string"
+        }
+      },
+      "publicationDate": {
+        "type": ["string", "null"],
+        "title": "Published",
+        "description": "Publication date-time (Swedish time).",
+        "example": "2026-10-30T15:23:15"
+      },
+      "applicationDeadline": {
+        "type": ["string", "null"],
+        "title": "Deadline",
+        "description": "Last application date-time (Swedish time).",
+        "example": "2026-11-29T23:59:59"
+      },
+      "applicationUrl": {
+        "type": ["string", "null"],
+        "title": "Apply URL",
+        "description": "External application link, when given.",
+        "example": "https://recruit.agile.nu/apply/jp-00c10e3cf8e3d860?source=platsbanken"
+      },
+      "webpageUrl": {
+        "type": ["string", "null"],
+        "title": "Ad page",
+        "description": "Ad page on arbetsformedlingen.se/platsbanken.",
+        "example": "https://arbetsformedlingen.se/platsbanken/annonser/31667517"
+      },
+      "description": {
+        "type": ["string", "null"],
+        "title": "Description",
+        "description": "Full ad text (only with Include full description).",
+        "example": "Vi söker en erfaren utvecklare..."
+      },
+      "scrapedAt": {
+        "type": ["string", "null"],
+        "title": "Scraped at",
+        "description": "When the ad was fetched (ISO 8601 UTC).",
+        "example": "2026-10-31T12:00:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Job ads",
+      "transformation": {
+        "fields": [
+          "headline",
+          "employerName",
+          "employerOrgNumber",
+          "occupation",
+          "municipality",
+          "region",
+          "employmentType",
+          "workingHours",
+          "salaryType",
+          "publicationDate",
+          "applicationDeadline",
+          "webpageUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "headline": {
+            "label": "Headline",
+            "format": "text"
+          },
+          "employerName": {
+            "label": "Employer",
+            "format": "text"
+          },
+          "employerOrgNumber": {
+            "label": "Org number",
+            "format": "text"
+          },
+          "occupation": {
+            "label": "Occupation",
+            "format": "text"
+          },
+          "municipality": {
+            "label": "Municipality",
+            "format": "text"
+          },
+          "region": {
+            "label": "Region",
+            "format": "text"
+          },
+          "employmentType": {
+            "label": "Employment type",
+            "format": "text"
+          },
+          "workingHours": {
+            "label": "Working hours",
+            "format": "text"
+          },
+          "salaryType": {
+            "label": "Salary type",
+            "format": "text"
+          },
+          "publicationDate": {
+            "label": "Published",
+            "format": "date"
+          },
+          "applicationDeadline": {
+            "label": "Deadline",
+            "format": "date"
+          },
+          "webpageUrl": {
+            "label": "Ad page",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

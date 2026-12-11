@@ -1,0 +1,316 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": ["string", "null"],
+        "title": "Listing ID",
+        "description": "Daft.ie listing ID.",
+        "example": "6678479"
+      },
+      "title": {
+        "type": ["string", "null"],
+        "title": "Title",
+        "description": "Listing title (usually the full address).",
+        "example": "The Old Station Master's House, Dublin Road, Shankill, Dublin 18, D18 Y6Y8"
+      },
+      "url": {
+        "type": ["string", "null"],
+        "title": "Listing page",
+        "description": "Daft.ie listing page URL.",
+        "example": "https://www.daft.ie/for-sale/the-old-station-masters-house-dublin-road-shankill-dublin-18/6678479"
+      },
+      "searchType": {
+        "type": ["string", "null"],
+        "title": "Sale or rent",
+        "description": "sale or rent.",
+        "example": "sale"
+      },
+      "price": {
+        "type": ["number", "null"],
+        "title": "Price (EUR)",
+        "description": "Asking price, or rent per pricePeriod, in euro; null for price on application.",
+        "example": 1475000
+      },
+      "priceText": {
+        "type": ["string", "null"],
+        "title": "Price text",
+        "description": "Price as shown on Daft.ie, e.g. €1,475,000 or From €2,500 per month.",
+        "example": "€1,475,000"
+      },
+      "pricePeriod": {
+        "type": ["string", "null"],
+        "title": "Rent period",
+        "description": "month or week for rentals; null for sales.",
+        "example": "month"
+      },
+      "currency": {
+        "type": ["string", "null"],
+        "title": "Currency",
+        "description": "Always EUR.",
+        "example": "EUR"
+      },
+      "bedrooms": {
+        "type": ["number", "null"],
+        "title": "Bedrooms",
+        "description": "Number of bedrooms.",
+        "example": 6
+      },
+      "bathrooms": {
+        "type": ["number", "null"],
+        "title": "Bathrooms",
+        "description": "Number of bathrooms.",
+        "example": 5
+      },
+      "propertyType": {
+        "type": ["string", "null"],
+        "title": "Property type",
+        "description": "e.g. Detached, Semi-D, Terrace, Apartment, House.",
+        "example": "Detached"
+      },
+      "floorArea": {
+        "type": ["number", "null"],
+        "title": "Floor area",
+        "description": "Floor area in floorAreaUnit.",
+        "example": 433
+      },
+      "floorAreaUnit": {
+        "type": ["string", "null"],
+        "title": "Floor area unit",
+        "description": "m2 or acres.",
+        "example": "m2"
+      },
+      "berRating": {
+        "type": ["string", "null"],
+        "title": "BER",
+        "description": "Building Energy Rating, e.g. A2, B3, C1; SI_666 = exempt.",
+        "example": "SI_666"
+      },
+      "berEpi": {
+        "type": ["string", "null"],
+        "title": "BER EPI",
+        "description": "Energy performance indicator, e.g. 143.66 kWh/m2/yr.",
+        "example": "143.66 kWh/m2/yr"
+      },
+      "address": {
+        "type": ["string", "null"],
+        "title": "Address",
+        "description": "Street address.",
+        "example": "The Old Station Master's House, Dublin Road, Shankill, Dublin 18"
+      },
+      "county": {
+        "type": ["string", "null"],
+        "title": "County",
+        "description": "County, e.g. Dublin, Cork.",
+        "example": "Dublin"
+      },
+      "eircode": {
+        "type": ["string", "null"],
+        "title": "Eircode",
+        "description": "Eircode (postal code), when published.",
+        "example": "D18 Y6Y8"
+      },
+      "latitude": {
+        "type": ["number", "null"],
+        "title": "Latitude",
+        "description": "Latitude.",
+        "example": 53.233707
+      },
+      "longitude": {
+        "type": ["number", "null"],
+        "title": "Longitude",
+        "description": "Longitude.",
+        "example": -6.124625
+      },
+      "sellerType": {
+        "type": ["string", "null"],
+        "title": "Seller type",
+        "description": "BRANDED_AGENT, UNBRANDED_AGENT or PRIVATE_USER.",
+        "example": "BRANDED_AGENT"
+      },
+      "agency": {
+        "type": ["string", "null"],
+        "title": "Agency",
+        "description": "Estate agency (branch) name; null for private sellers.",
+        "example": "Lisney Sotheby's International Realty (Dalkey)"
+      },
+      "agentName": {
+        "type": ["string", "null"],
+        "title": "Agent",
+        "description": "Agent name; null for private sellers.",
+        "example": "Rory Kirwan"
+      },
+      "agentPhone": {
+        "type": ["string", "null"],
+        "title": "Agent phone",
+        "description": "Agency phone number; never output for private sellers.",
+        "example": "01 285 1005"
+      },
+      "agentLicence": {
+        "type": ["string", "null"],
+        "title": "PSRA licence",
+        "description": "Agency PSRA licence number.",
+        "example": "001848"
+      },
+      "facilities": {
+        "type": ["array", "null"],
+        "title": "Facilities",
+        "description": "Facilities listed, e.g. Parking, Central Heating.",
+        "example": ["Parking"]
+      },
+      "publishedAt": {
+        "type": ["string", "null"],
+        "title": "Published",
+        "description": "When the listing was (re)published (ISO 8601).",
+        "example": "2026-10-29T11:53:41.874Z"
+      },
+      "imageUrl": {
+        "type": ["string", "null"],
+        "title": "Photo",
+        "description": "Main photo URL.",
+        "example": "https://media.daft.ie/eyJidWNrZXQiOiJtZWRpYW1hc3Rlci1zM2V1IiwiZWRpdHMiOnsib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoibWVkaWFtYXN0ZXItczNldSIsIm9wdGlvbnMiOnsiZ3Jhdml0eSI6InNvdXRod2VzdCJ9LCJrZXkiOiJ3YXRlcm1hcmstZGFmdC1sb2dvLXNtYWxsMy12NC5wbmcifSwicmVzaXplIjp7ImZpdCI6Imluc2lkZSIsIndpZHRoIjoxMjAwLCJoZWlnaHQiOjEyMD..."
+      },
+      "imageCount": {
+        "type": ["number", "null"],
+        "title": "Photos",
+        "description": "Number of photos.",
+        "example": 32
+      },
+      "description": {
+        "type": ["string", "null"],
+        "title": "Description",
+        "description": "Full description (needs Include listing details; phone numbers and emails removed for private sellers).",
+        "example": "Dating from circa 1861, The Old Station Master's House is a distinguished double-fronted Victorian residence occupying approximately 0.33 acre of beautifully private grounds in the heart of Shankill. Extending to approximately 433 sq. m (4,660 sq. Ft.), this exceptional family home has been meticulo..."
+      },
+      "features": {
+        "type": ["array", "null"],
+        "title": "Features",
+        "description": "Feature bullet points (needs Include listing details).",
+        "example": [
+          "Detached Victorian period residence (c.1861)",
+          "Floor area extending to approximately 433 sq.m. (4,660 sq.ft.)",
+          "Standing on private, mature gardens, extending to approximately 0.33 acre"
+        ]
+      },
+      "firstPublishedAt": {
+        "type": ["string", "null"],
+        "title": "First published",
+        "description": "Date the listing was first published (needs Include listing details).",
+        "example": "2026-10-21"
+      },
+      "views": {
+        "type": ["number", "null"],
+        "title": "Views",
+        "description": "Listing page views shown by Daft.ie (needs Include listing details).",
+        "example": 3109
+      },
+      "images": {
+        "type": ["array", "null"],
+        "title": "All photos",
+        "description": "All photo URLs (needs Include listing details).",
+        "example": [
+          "https://media.daft.ie/eyJidWNrZXQiOiJtZWRpYW1hc3Rlci1zM2V1IiwiZWRpdHMiOnsib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoibWVkaWFtYXN0ZXItczNldSIsIm9wdGlvbnMiOnsiZ3Jhdml0eSI6InNvdXRod2VzdCJ9LCJrZXkiOiJ3YXRlcm1hcmstZGFmdC1sb2dvLXNtYWxsMy12NC5wbmcifSwicmVzaXplIjp7ImZpdCI6Imluc2lkZSIsIndpZHRoIjoxMjAwLCJoZWlnaHQiOjEyMDB9fSwib3V0cHV0Rm9ybWF0IjoianBlZyIsImtleSI6IjdcLzNcLzczMzYyYTVlLWJhODctNDRjMi04M2Y4LTk2MmM4MzQxYTVjZS5qcGcifQ==?signature=ba794da775d22c33c3e9f610588d08ae18cbb003b9a4173da4b771d9314ea9c3",
+          "https://media.daft.ie/eyJidWNrZXQiOiJtZWRpYW1hc3Rlci1zM2V1IiwiZWRpdHMiOnsib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoibWVkaWFtYXN0ZXItczNldSIsIm9wdGlvbnMiOnsiZ3Jhdml0eSI6InNvdXRod2VzdCJ9LCJrZXkiOiJ3YXRlcm1hcmstZGFmdC1sb2dvLXNtYWxsMy12NC5wbmcifSwicmVzaXplIjp7ImZpdCI6Imluc2lkZSIsIndpZHRoIjoxMjAwLCJoZWlnaHQiOjEyMDB9fSwib3V0cHV0Rm9ybWF0IjoianBlZyIsImtleSI6IjFcLzVcLzE1MmZhYWYwLWE3YzYtNDg1Zi05YjY0LTgyZTkyNTU4NzU4MS5qcGcifQ==?signature=10180eedd05e1a469844b3765d24b98b6fe7f353738c484d0b86722a867e0601",
+          "https://media.daft.ie/eyJidWNrZXQiOiJtZWRpYW1hc3Rlci1zM2V1IiwiZWRpdHMiOnsib3ZlcmxheVdpdGgiOnsiYnVja2V0IjoibWVkaWFtYXN0ZXItczNldSIsIm9wdGlvbnMiOnsiZ3Jhdml0eSI6InNvdXRod2VzdCJ9LCJrZXkiOiJ3YXRlcm1hcmstZGFmdC1sb2dvLXNtYWxsMy12NC5wbmcifSwicmVzaXplIjp7ImZpdCI6Imluc2lkZSIsIndpZHRoIjoxMjAwLCJoZWlnaHQiOjEyMDB9fSwib3V0cHV0Rm9ybWF0IjoianBlZyIsImtleSI6IjVcLzNcLzUzNDY3MWY5LWM0MjktNDA1Yi1hZjA4LTFkMzJjZTQ2NjUzNS5qcGcifQ==?signature=0d4b3d998ed96a8322de7f6e6861ce237d57c0a9e22487edd89bf895eccfb439"
+        ]
+      },
+      "searchUrl": {
+        "type": ["string", "null"],
+        "title": "Search URL",
+        "description": "Search page the listing was found on (null for listing URLs).",
+        "example": "https://www.daft.ie/property-for-sale/dublin"
+      },
+      "scrapedAt": {
+        "type": ["string", "null"],
+        "title": "Scraped at",
+        "description": "When the listing was scraped (ISO 8601 UTC).",
+        "example": "2026-10-29T15:00:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Properties",
+      "transformation": {
+        "fields": [
+          "title",
+          "price",
+          "priceText",
+          "bedrooms",
+          "bathrooms",
+          "propertyType",
+          "floorArea",
+          "berRating",
+          "county",
+          "agency",
+          "publishedAt",
+          "url",
+          "imageUrl",
+          "scrapedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "price": {
+            "label": "Price (EUR)",
+            "format": "number"
+          },
+          "priceText": {
+            "label": "Price text",
+            "format": "text"
+          },
+          "bedrooms": {
+            "label": "Bedrooms",
+            "format": "number"
+          },
+          "bathrooms": {
+            "label": "Bathrooms",
+            "format": "number"
+          },
+          "propertyType": {
+            "label": "Property type",
+            "format": "text"
+          },
+          "floorArea": {
+            "label": "Floor area",
+            "format": "number"
+          },
+          "berRating": {
+            "label": "BER",
+            "format": "text"
+          },
+          "county": {
+            "label": "County",
+            "format": "text"
+          },
+          "agency": {
+            "label": "Agency",
+            "format": "text"
+          },
+          "publishedAt": {
+            "label": "Published",
+            "format": "date"
+          },
+          "url": {
+            "label": "Listing page",
+            "format": "link"
+          },
+          "imageUrl": {
+            "label": "Photo",
+            "format": "image"
+          },
+          "scrapedAt": {
+            "label": "Scraped at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

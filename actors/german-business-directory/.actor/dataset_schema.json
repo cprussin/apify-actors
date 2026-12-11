@@ -1,0 +1,246 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "source": {
+        "type": ["string", "null"],
+        "title": "Directory",
+        "description": "gelbeseiten or dasoertliche.",
+        "example": "gelbeseiten"
+      },
+      "id": {
+        "type": ["string", "null"],
+        "title": "Entry ID",
+        "description": "The directory's ID for the entry.",
+        "example": "34a107b0-de58-4a66-bd50-87683df0e779"
+      },
+      "name": {
+        "type": ["string", "null"],
+        "title": "Name",
+        "description": "Business name.",
+        "example": "Ihr Frisör Er Sie Es"
+      },
+      "category": {
+        "type": ["string", "null"],
+        "title": "Category",
+        "description": "Category the directory lists the business under.",
+        "example": "Friseure"
+      },
+      "street": {
+        "type": ["string", "null"],
+        "title": "Street",
+        "description": "Street and house number.",
+        "example": "Falkenseer Chaussee 31"
+      },
+      "postalCode": {
+        "type": ["string", "null"],
+        "title": "Postal code",
+        "description": "German postal code (PLZ).",
+        "example": "13583"
+      },
+      "city": {
+        "type": ["string", "null"],
+        "title": "City",
+        "description": "City.",
+        "example": "Berlin"
+      },
+      "district": {
+        "type": ["string", "null"],
+        "title": "District",
+        "description": "City district (Ortsteil), when listed.",
+        "example": "Falkenhagener Feld"
+      },
+      "latitude": {
+        "type": ["number", "null"],
+        "title": "Latitude",
+        "description": "Latitude (Das Örtliche list pages; Gelbe Seiten detail pages).",
+        "example": 52.547836
+      },
+      "longitude": {
+        "type": ["number", "null"],
+        "title": "Longitude",
+        "description": "Longitude.",
+        "example": 13.184178
+      },
+      "phone": {
+        "type": ["string", "null"],
+        "title": "Phone",
+        "description": "Published phone number.",
+        "example": "030 3 72 17 23"
+      },
+      "website": {
+        "type": ["string", "null"],
+        "title": "Website",
+        "description": "Business website, when listed.",
+        "example": "https://sellwerk.de/firmenprofil/engst-marion"
+      },
+      "email": {
+        "type": ["string", "null"],
+        "title": "Email",
+        "description": "Published business email (needs Include detail pages).",
+        "example": "ihr.frisoer.68@googlemail.com"
+      },
+      "rating": {
+        "type": ["number", "null"],
+        "title": "Rating",
+        "description": "Average rating (0-5).",
+        "example": 5
+      },
+      "reviewCount": {
+        "type": ["number", "null"],
+        "title": "Reviews",
+        "description": "Number of ratings.",
+        "example": 1
+      },
+      "openingHours": {
+        "type": ["array", "null"],
+        "title": "Opening hours",
+        "description": "Opening hours per day (needs Include detail pages).",
+        "example": ["Mo 09:00-18:00", "Di 09:00-18:00"]
+      },
+      "keywords": {
+        "type": ["array", "null"],
+        "title": "Keywords",
+        "description": "Services and keywords the business lists.",
+        "example": ["Damenfriseur", "Herrenfriseur"]
+      },
+      "description": {
+        "type": ["string", "null"],
+        "title": "Description",
+        "description": "Business description (short on list pages, full on detail pages).",
+        "example": "In dem modernen Salon Ihr Friseur ER SIE ES in Berlin ..."
+      },
+      "url": {
+        "type": ["string", "null"],
+        "title": "Directory page",
+        "description": "The entry's page on the directory.",
+        "example": "https://www.gelbeseiten.de/gsbiz/34a107b0-de58-4a66-bd50-87683df0e779"
+      },
+      "hasDetails": {
+        "type": ["boolean", "null"],
+        "title": "Detail page read",
+        "description": "Whether the entry's detail page was read (billed as a detailed row).",
+        "example": true
+      },
+      "searchCategory": {
+        "type": ["string", "null"],
+        "title": "Searched category",
+        "description": "Category from the input that found this row.",
+        "example": "Friseur"
+      },
+      "searchCity": {
+        "type": ["string", "null"],
+        "title": "Searched city",
+        "description": "City from the input that found this row.",
+        "example": "Berlin"
+      },
+      "searchUrl": {
+        "type": ["string", "null"],
+        "title": "List page",
+        "description": "Directory list page the row was found on.",
+        "example": "https://www.gelbeseiten.de/branchen/friseur/berlin"
+      },
+      "scrapedAt": {
+        "type": ["string", "null"],
+        "title": "Scraped at",
+        "description": "When the row was scraped (ISO 8601 UTC).",
+        "example": "2026-10-29T00:00:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Businesses",
+      "transformation": {
+        "fields": [
+          "source",
+          "name",
+          "category",
+          "street",
+          "postalCode",
+          "city",
+          "district",
+          "phone",
+          "website",
+          "email",
+          "rating",
+          "reviewCount",
+          "latitude",
+          "longitude",
+          "url",
+          "scrapedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "source": {
+            "label": "Directory",
+            "format": "text"
+          },
+          "name": {
+            "label": "Name",
+            "format": "text"
+          },
+          "category": {
+            "label": "Category",
+            "format": "text"
+          },
+          "street": {
+            "label": "Street",
+            "format": "text"
+          },
+          "postalCode": {
+            "label": "Postal code",
+            "format": "text"
+          },
+          "city": {
+            "label": "City",
+            "format": "text"
+          },
+          "district": {
+            "label": "District",
+            "format": "text"
+          },
+          "phone": {
+            "label": "Phone",
+            "format": "text"
+          },
+          "website": {
+            "label": "Website",
+            "format": "link"
+          },
+          "email": {
+            "label": "Email",
+            "format": "text"
+          },
+          "rating": {
+            "label": "Rating",
+            "format": "number"
+          },
+          "reviewCount": {
+            "label": "Reviews",
+            "format": "number"
+          },
+          "latitude": {
+            "label": "Latitude",
+            "format": "number"
+          },
+          "longitude": {
+            "label": "Longitude",
+            "format": "number"
+          },
+          "url": {
+            "label": "Directory page",
+            "format": "link"
+          },
+          "scrapedAt": {
+            "label": "Scraped at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

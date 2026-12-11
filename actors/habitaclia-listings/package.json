@@ -1,0 +1,24 @@
+{
+  "name": "habitaclia-listings",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Habitaclia (Spain, mainly Catalonia) homes for sale and to rent: price, price drop, m², rooms, baths, energy certificate, agency, address, photo.",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "node dist/main.js",
+    "start:dev": "tsx src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "apify": "^3.7.2",
+    "got-scraping": "^4.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.4",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "title": "QuintoAndar Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "locations": {
+      "title": "Locations",
+      "type": "array",
+      "description": "QuintoAndar city or neighbourhood slugs, as in quintoandar.com.br/alugar/imovel/<b>sao-paulo-sp-brasil</b>: <code>sao-paulo-sp-brasil</code>, <code>rio-de-janeiro-rj-brasil</code>, <code>pinheiros-sao-paulo-sp-brasil</code>. Names like <code>Campinas SP</code> work too.",
+      "editor": "stringList",
+      "prefill": ["sao-paulo-sp-brasil"],
+      "sectionCaption": "What to search"
+    },
+    "businessType": {
+      "title": "Rent or buy",
+      "type": "string",
+      "description": "Search rentals (alugar) or properties for sale (comprar).",
+      "editor": "select",
+      "enum": ["rent", "buy"],
+      "enumTitles": ["Rent (alugar)", "Buy (comprar)"],
+      "default": "rent"
+    },
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "Optional QuintoAndar search pages, e.g. <code>https://www.quintoandar.com.br/comprar/imovel/campinas-sp-brasil</code>, or listing pages, e.g. <code>https://www.quintoandar.com.br/imovel/892807587</code>.",
+      "editor": "stringList"
+    },
+    "includeNeighbourhoods": {
+      "title": "Include neighbourhood pages",
+      "type": "boolean",
+      "description": "QuintoAndar shows 24 listings per search page and has no paging, so after a city's page the actor continues with every neighbourhood page of that city (from QuintoAndar's sitemap) until Max listings. Turn off for just the city page.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "minPrice": {
+      "title": "Min price (BRL)",
+      "type": "integer",
+      "description": "Only listings with at least this rent (rent) or sale price (buy), in reais.",
+      "editor": "number",
+      "minimum": 0,
+      "sectionCaption": "Filters"
+    },
+    "maxPrice": {
+      "title": "Max price (BRL)",
+      "type": "integer",
+      "description": "Only listings with at most this rent (rent) or sale price (buy), in reais.",
+      "editor": "number",
+      "minimum": 0
+    },
+    "minBedrooms": {
+      "title": "Min bedrooms",
+      "type": "integer",
+      "description": "Only listings with at least this many bedrooms.",
+      "editor": "number",
+      "minimum": 0
+    },
+    "maxItems": {
+      "title": "Max listings",
+      "type": "integer",
+      "description": "Stop after this many listings in total. Each listing is billed as one listing.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 20,
+      "prefill": 20,
+      "sectionCaption": "Limits"
+    },
+    "includeDetails": {
+      "title": "Include listing details",
+      "type": "boolean",
+      "description": "Open each listing page for the separate condo fee and IPTU, coordinates, CEP, suites, floor, pets, building name, construction year, description and dates (one extra request per listing, same price). Off: search data only (rent, sale price, total cost, condo + IPTU, area, rooms, street, neighbourhood, amenities, photos).",
+      "editor": "checkbox",
+      "default": true
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "description": "Apify Proxy (datacenter is enough). The actor switches to a new IP whenever a request is blocked or fails, and falls back to direct requests if the proxy keeps failing.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "sectionCaption": "Advanced"
+    }
+  }
+}

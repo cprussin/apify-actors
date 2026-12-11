@@ -1,0 +1,73 @@
+{
+  "title": "US Contractor Licenses input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "states": {
+      "title": "States",
+      "type": "array",
+      "description": "States to search. Leave empty for all supported states.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["WA", "OR", "TX", "CT"],
+        "enumTitles": ["Washington", "Oregon", "Texas", "Connecticut"]
+      },
+      "prefill": ["WA", "OR", "TX", "CT"],
+      "sectionCaption": "Filters"
+    },
+    "licenseStatus": {
+      "title": "License status",
+      "type": "string",
+      "description": "Active licenses only, or every status the state publishes (expired, suspended, out of business...). Oregon publishes active licenses only.",
+      "editor": "select",
+      "enum": ["active", "all"],
+      "enumTitles": ["Active only", "All statuses"],
+      "default": "active",
+      "prefill": "active"
+    },
+    "licenseTypes": {
+      "title": "License type / trade keywords",
+      "type": "array",
+      "description": "Only licenses whose type or specialty contains any of these words, e.g. electrical, plumbing, roofing, home improvement, residential.",
+      "editor": "stringList"
+    },
+    "cities": {
+      "title": "Cities",
+      "type": "array",
+      "description": "Exact city names of the business address, case-insensitive, e.g. Seattle, Portland, Austin.",
+      "editor": "stringList"
+    },
+    "zipCodes": {
+      "title": "ZIP codes",
+      "type": "array",
+      "description": "5-digit ZIP codes or 3-4 digit prefixes, e.g. 98101 or 981.",
+      "editor": "stringList"
+    },
+    "issuedAfter": {
+      "title": "Issued on or after (new licensees)",
+      "type": "string",
+      "description": "Delta mode: only licenses issued (WA: current term started) on or after this date (YYYY-MM-DD). Texas publishes no issue date and is skipped when this is set.",
+      "editor": "datepicker",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "maxItems": {
+      "title": "Max results",
+      "type": "integer",
+      "description": "Maximum number of licenses to return across all states. Each result is billed as one event.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 100,
+      "prefill": 100,
+      "sectionCaption": "Output"
+    },
+    "includeRaw": {
+      "title": "Include raw source row",
+      "type": "boolean",
+      "description": "Add the original dataset row as `raw` to each item.",
+      "default": false
+    }
+  },
+  "required": []
+}

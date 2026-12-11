@@ -1,0 +1,529 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "recordType": {
+        "type": "string",
+        "title": "Record type",
+        "description": "company-period (company mode) or frame-row (screener mode).",
+        "example": "company-period"
+      },
+      "cik": {
+        "type": "string",
+        "title": "CIK",
+        "description": "SEC Central Index Key (no leading zeros).",
+        "example": "320193"
+      },
+      "ticker": {
+        "type": ["string", "null"],
+        "title": "Ticker",
+        "description": "Primary trading symbol.",
+        "example": "AAPL"
+      },
+      "companyName": {
+        "type": ["string", "null"],
+        "title": "Company",
+        "description": "Company name as registered with the SEC.",
+        "example": "Apple Inc."
+      },
+      "periodType": {
+        "type": "string",
+        "title": "Period type",
+        "description": "annual, quarterly or ttm (company mode).",
+        "example": "annual"
+      },
+      "fiscalYear": {
+        "type": "number",
+        "title": "Fiscal year",
+        "description": "Fiscal year as reported by the company (company mode).",
+        "example": 2026
+      },
+      "fiscalPeriod": {
+        "type": "string",
+        "title": "Fiscal period",
+        "description": "FY, Q1-Q4 or TTM (company mode).",
+        "example": "FY"
+      },
+      "periodStart": {
+        "type": ["string", "null"],
+        "title": "Period start",
+        "description": "First day of the period (YYYY-MM-DD).",
+        "example": "2025-09-28"
+      },
+      "periodEnd": {
+        "type": "string",
+        "title": "Period end",
+        "description": "Last day of the period, or the balance-sheet date (YYYY-MM-DD).",
+        "example": "2026-09-26"
+      },
+      "form": {
+        "type": "string",
+        "title": "Form",
+        "description": "Form of the filing that reported the period (10-K, 10-Q…).",
+        "example": "10-K"
+      },
+      "accessionNumber": {
+        "type": "string",
+        "title": "Accession number",
+        "description": "EDGAR ID of the filing that reported the period.",
+        "example": "0000320193-26-000026"
+      },
+      "filed": {
+        "type": "string",
+        "title": "Filed",
+        "description": "Filing date (YYYY-MM-DD).",
+        "example": "2026-11-03"
+      },
+      "filingUrl": {
+        "type": "string",
+        "title": "Filing",
+        "description": "EDGAR filing index page.",
+        "example": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm"
+      },
+      "currency": {
+        "type": "string",
+        "title": "Currency",
+        "description": "Currency of monetary values.",
+        "example": "USD"
+      },
+      "revenue": {
+        "type": ["number", "null"],
+        "title": "Revenue",
+        "description": "Over the period (Revenues, RevenueFromContractWithCustomerExcludingAssessedTax, RevenueFromContractWithCustomerIncludingAssessedTax, SalesRevenueNet, SalesRevenueGoodsNet, SalesRevenueServicesNet, RevenuesNetOfInterestExpense); USD.",
+        "example": 478834000000
+      },
+      "costOfRevenue": {
+        "type": ["number", "null"],
+        "title": "Cost of revenue",
+        "description": "Over the period (CostOfRevenue, CostOfGoodsAndServicesSold, CostOfGoodsSold, CostOfServices, CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization); USD.",
+        "example": 245232000000
+      },
+      "grossProfit": {
+        "type": ["number", "null"],
+        "title": "Gross profit",
+        "description": "Over the period (GrossProfit, else revenue minus cost of revenue); USD.",
+        "example": 233602000000
+      },
+      "researchAndDevelopment": {
+        "type": ["number", "null"],
+        "title": "R&D expense",
+        "description": "Over the period (ResearchAndDevelopmentExpense, ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost); USD.",
+        "example": 45765000000
+      },
+      "sellingGeneralAdministrative": {
+        "type": ["number", "null"],
+        "title": "SG&A expense",
+        "description": "Over the period (SellingGeneralAndAdministrativeExpense); USD.",
+        "example": 29774000000
+      },
+      "operatingExpenses": {
+        "type": ["number", "null"],
+        "title": "Operating expenses",
+        "description": "Over the period (OperatingExpenses); USD.",
+        "example": 75539000000
+      },
+      "operatingIncome": {
+        "type": ["number", "null"],
+        "title": "Operating income",
+        "description": "Over the period (OperatingIncomeLoss); USD.",
+        "example": 158063000000
+      },
+      "interestExpense": {
+        "type": ["number", "null"],
+        "title": "Interest expense",
+        "description": "Over the period (InterestExpense, InterestExpenseNonoperating, InterestExpenseDebt); USD.",
+        "example": null
+      },
+      "pretaxIncome": {
+        "type": ["number", "null"],
+        "title": "Pretax income",
+        "description": "Over the period (IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest, IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments); USD.",
+        "example": 159237000000
+      },
+      "incomeTaxExpense": {
+        "type": ["number", "null"],
+        "title": "Income tax expense",
+        "description": "Over the period (IncomeTaxExpenseBenefit); USD.",
+        "example": 27062000000
+      },
+      "netIncome": {
+        "type": ["number", "null"],
+        "title": "Net income",
+        "description": "Over the period (NetIncomeLoss, ProfitLoss, NetIncomeLossAvailableToCommonStockholdersBasic); USD.",
+        "example": 132175000000
+      },
+      "epsBasic": {
+        "type": ["number", "null"],
+        "title": "EPS (basic)",
+        "description": "Over the period (EarningsPerShareBasic, EarningsPerShareBasicAndDiluted); USD per share.",
+        "example": 9.01
+      },
+      "epsDiluted": {
+        "type": ["number", "null"],
+        "title": "EPS (diluted)",
+        "description": "Over the period (EarningsPerShareDiluted, EarningsPerShareBasicAndDiluted); USD per share.",
+        "example": 8.98
+      },
+      "weightedSharesBasic": {
+        "type": ["number", "null"],
+        "title": "Weighted shares (basic)",
+        "description": "Over the period (WeightedAverageNumberOfSharesOutstandingBasic); shares. Reported quarters only (not derived for Q4).",
+        "example": 14661935000
+      },
+      "weightedSharesDiluted": {
+        "type": ["number", "null"],
+        "title": "Weighted shares (diluted)",
+        "description": "Over the period (WeightedAverageNumberOfDilutedSharesOutstanding); shares. Reported quarters only (not derived for Q4).",
+        "example": 14720306000
+      },
+      "dividendsPerShare": {
+        "type": ["number", "null"],
+        "title": "Dividends per share",
+        "description": "Over the period (CommonStockDividendsPerShareDeclared, CommonStockDividendsPerShareCashPaid); USD per share.",
+        "example": 1.06
+      },
+      "cash": {
+        "type": ["number", "null"],
+        "title": "Cash and equivalents",
+        "description": "At the period end (CashAndCashEquivalentsAtCarryingValue, CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, Cash); USD.",
+        "example": 36305000000
+      },
+      "shortTermInvestments": {
+        "type": ["number", "null"],
+        "title": "Short-term investments",
+        "description": "At the period end (ShortTermInvestments, MarketableSecuritiesCurrent, AvailableForSaleSecuritiesDebtSecuritiesCurrent); USD.",
+        "example": 20417000000
+      },
+      "accountsReceivable": {
+        "type": ["number", "null"],
+        "title": "Accounts receivable",
+        "description": "At the period end (AccountsReceivableNetCurrent, ReceivablesNetCurrent); USD.",
+        "example": 43817000000
+      },
+      "inventory": {
+        "type": ["number", "null"],
+        "title": "Inventory",
+        "description": "At the period end (InventoryNet); USD.",
+        "example": 14541000000
+      },
+      "currentAssets": {
+        "type": ["number", "null"],
+        "title": "Current assets",
+        "description": "At the period end (AssetsCurrent); USD.",
+        "example": 173857000000
+      },
+      "totalAssets": {
+        "type": ["number", "null"],
+        "title": "Total assets",
+        "description": "At the period end (Assets); USD.",
+        "example": 404548000000
+      },
+      "currentLiabilities": {
+        "type": ["number", "null"],
+        "title": "Current liabilities",
+        "description": "At the period end (LiabilitiesCurrent); USD.",
+        "example": 169915000000
+      },
+      "totalLiabilities": {
+        "type": ["number", "null"],
+        "title": "Total liabilities",
+        "description": "At the period end (Liabilities, else LiabilitiesAndStockholdersEquity minus equity incl. noncontrolling interest); USD.",
+        "example": 292455000000
+      },
+      "stockholdersEquity": {
+        "type": ["number", "null"],
+        "title": "Stockholders' equity",
+        "description": "At the period end (StockholdersEquity, StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest); USD.",
+        "example": 112093000000
+      },
+      "shortTermDebt": {
+        "type": ["number", "null"],
+        "title": "Short-term debt",
+        "description": "At the period end (DebtCurrent, else LongTermDebtCurrent + CommercialPaper + ShortTermBorrowings); USD.",
+        "example": 11903000000
+      },
+      "longTermDebt": {
+        "type": ["number", "null"],
+        "title": "Long-term debt (noncurrent)",
+        "description": "At the period end (LongTermDebtNoncurrent, LongTermDebtAndCapitalLeaseObligations); USD.",
+        "example": 68208000000
+      },
+      "totalDebt": {
+        "type": ["number", "null"],
+        "title": "Total debt",
+        "description": "Short-term plus long-term debt; USD.",
+        "example": 80111000000
+      },
+      "sharesOutstanding": {
+        "type": ["number", "null"],
+        "title": "Shares outstanding",
+        "description": "At the period end (CommonStockSharesOutstanding, else dei:EntityCommonStockSharesOutstanding from the filing's cover page); shares.",
+        "example": 14532259000
+      },
+      "operatingCashFlow": {
+        "type": ["number", "null"],
+        "title": "Operating cash flow",
+        "description": "Over the period (NetCashProvidedByUsedInOperatingActivities, NetCashProvidedByUsedInOperatingActivitiesContinuingOperations); USD.",
+        "example": 145097000000
+      },
+      "capitalExpenditures": {
+        "type": ["number", "null"],
+        "title": "Capital expenditures",
+        "description": "Over the period (PaymentsToAcquirePropertyPlantAndEquipment, PaymentsToAcquireProductiveAssets, PaymentsForCapitalImprovements); USD.",
+        "example": 9041000000
+      },
+      "freeCashFlow": {
+        "type": ["number", "null"],
+        "title": "Free cash flow",
+        "description": "Operating cash flow minus capital expenditures; USD.",
+        "example": 136056000000
+      },
+      "depreciationAmortization": {
+        "type": ["number", "null"],
+        "title": "Depreciation and amortization",
+        "description": "Over the period (DepreciationDepletionAndAmortization, DepreciationAmortizationAndAccretionNet, DepreciationAndAmortization, Depreciation); USD.",
+        "example": 13423000000
+      },
+      "stockBasedCompensation": {
+        "type": ["number", "null"],
+        "title": "Stock-based compensation",
+        "description": "Over the period (ShareBasedCompensation, AllocatedShareBasedCompensationExpense); USD.",
+        "example": 13789000000
+      },
+      "dividendsPaid": {
+        "type": ["number", "null"],
+        "title": "Dividends paid",
+        "description": "Over the period (PaymentsOfDividends, PaymentsOfDividendsCommonStock); USD.",
+        "example": 15721000000
+      },
+      "shareRepurchases": {
+        "type": ["number", "null"],
+        "title": "Share repurchases",
+        "description": "Over the period (PaymentsForRepurchaseOfCommonStock); USD.",
+        "example": 86390000000
+      },
+      "metric": {
+        "type": "string",
+        "title": "Metric",
+        "description": "Screened metric key, or the custom tag (screener mode).",
+        "example": "revenue"
+      },
+      "value": {
+        "type": "number",
+        "title": "Value",
+        "description": "The filer's value for the metric (screener mode).",
+        "example": 12100600000
+      },
+      "unit": {
+        "type": "string",
+        "title": "Unit",
+        "description": "USD, USD/shares or shares.",
+        "example": "USD"
+      },
+      "period": {
+        "type": "string",
+        "title": "Calendar period",
+        "description": "SEC frame period, e.g. CY2024 (screener mode).",
+        "example": "CY2024"
+      },
+      "state": {
+        "type": ["string", "null"],
+        "title": "State",
+        "description": "US business-address state (screener mode).",
+        "example": "PA"
+      },
+      "country": {
+        "type": ["string", "null"],
+        "title": "Country",
+        "description": "Business-address country code (screener mode).",
+        "example": "US"
+      },
+      "location": {
+        "type": ["string", "null"],
+        "title": "Location",
+        "description": "SEC location code, e.g. US-PA (screener mode).",
+        "example": "US-PA"
+      },
+      "sources": {
+        "type": "object",
+        "title": "Sources",
+        "description": "Per metric: XBRL tag, accession number, form, filing date, method (reported, ytd-difference, fy-minus-quarters, ttm-sum, approximate, computed) and every filing used.",
+        "example": {
+          "revenue": {
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "accn": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "method": "reported",
+            "accns": ["0000320193-26-000026"]
+          },
+          "freeCashFlow": {
+            "tag": "NetCashProvidedByUsedInOperatingActivities - PaymentsToAcquirePropertyPlantAndEquipment",
+            "accn": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "method": "computed",
+            "accns": ["0000320193-26-000026"]
+          }
+        }
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Company financials",
+      "transformation": {
+        "fields": [
+          "ticker",
+          "companyName",
+          "periodType",
+          "fiscalYear",
+          "fiscalPeriod",
+          "periodEnd",
+          "revenue",
+          "grossProfit",
+          "operatingIncome",
+          "netIncome",
+          "epsDiluted",
+          "totalAssets",
+          "stockholdersEquity",
+          "operatingCashFlow",
+          "freeCashFlow",
+          "filingUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ticker": {
+            "label": "Ticker",
+            "format": "text"
+          },
+          "companyName": {
+            "label": "Company",
+            "format": "text"
+          },
+          "periodType": {
+            "label": "Period type",
+            "format": "text"
+          },
+          "fiscalYear": {
+            "label": "Fiscal year",
+            "format": "number"
+          },
+          "fiscalPeriod": {
+            "label": "Fiscal period",
+            "format": "text"
+          },
+          "periodEnd": {
+            "label": "Period end",
+            "format": "date"
+          },
+          "revenue": {
+            "label": "Revenue",
+            "format": "number"
+          },
+          "grossProfit": {
+            "label": "Gross profit",
+            "format": "number"
+          },
+          "operatingIncome": {
+            "label": "Operating income",
+            "format": "number"
+          },
+          "netIncome": {
+            "label": "Net income",
+            "format": "number"
+          },
+          "epsDiluted": {
+            "label": "EPS (diluted)",
+            "format": "number"
+          },
+          "totalAssets": {
+            "label": "Total assets",
+            "format": "number"
+          },
+          "stockholdersEquity": {
+            "label": "Stockholders' equity",
+            "format": "number"
+          },
+          "operatingCashFlow": {
+            "label": "Operating cash flow",
+            "format": "number"
+          },
+          "freeCashFlow": {
+            "label": "Free cash flow",
+            "format": "number"
+          },
+          "filingUrl": {
+            "label": "Filing",
+            "format": "link"
+          }
+        }
+      }
+    },
+    "screener": {
+      "title": "Screener",
+      "transformation": {
+        "fields": [
+          "ticker",
+          "companyName",
+          "metric",
+          "value",
+          "unit",
+          "period",
+          "periodEnd",
+          "state",
+          "location",
+          "filingUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ticker": {
+            "label": "Ticker",
+            "format": "text"
+          },
+          "companyName": {
+            "label": "Company",
+            "format": "text"
+          },
+          "metric": {
+            "label": "Metric",
+            "format": "text"
+          },
+          "value": {
+            "label": "Value",
+            "format": "number"
+          },
+          "unit": {
+            "label": "Unit",
+            "format": "text"
+          },
+          "period": {
+            "label": "Calendar period",
+            "format": "text"
+          },
+          "periodEnd": {
+            "label": "Period end",
+            "format": "date"
+          },
+          "state": {
+            "label": "State",
+            "format": "text"
+          },
+          "location": {
+            "label": "Location",
+            "format": "text"
+          },
+          "filingUrl": {
+            "label": "Filing",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

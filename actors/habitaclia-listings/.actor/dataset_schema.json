@@ -1,0 +1,333 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": ["string", "null"],
+        "title": "Listing ID",
+        "description": "Habitaclia listing ID (UUID).",
+        "example": "487f4118-c563-43af-8214-da7154d3dca8"
+      },
+      "reference": {
+        "type": ["string", "null"],
+        "title": "Agency reference",
+        "description": "The agency's own reference for the property.",
+        "example": "5740V"
+      },
+      "title": {
+        "type": ["string", "null"],
+        "title": "Title",
+        "description": "Listing title.",
+        "example": "Piso alto con terraza, excelentes vistas, parking y trastero en Vila Olímpica, Barcelona"
+      },
+      "operation": {
+        "type": ["string", "null"],
+        "title": "Buy or rent",
+        "description": "buy or rent.",
+        "example": "buy"
+      },
+      "kind": {
+        "type": ["string", "null"],
+        "title": "Kind",
+        "description": "secondHand, newBuild or typology (a unit type in a new development).",
+        "example": "secondHand"
+      },
+      "price": {
+        "type": ["number", "null"],
+        "title": "Price (EUR)",
+        "description": "Asking price, or monthly rent, in euro; null when hidden.",
+        "example": 770000
+      },
+      "priceDrop": {
+        "type": ["number", "null"],
+        "title": "Price drop (EUR)",
+        "description": "How much the price was lowered, in euro; null when not reduced.",
+        "example": 15000
+      },
+      "previousPrice": {
+        "type": ["number", "null"],
+        "title": "Previous price (EUR)",
+        "description": "Price before the drop (price + priceDrop).",
+        "example": 785000
+      },
+      "pricePerM2": {
+        "type": ["number", "null"],
+        "title": "Price per m² (EUR)",
+        "description": "Price divided by built surface, rounded.",
+        "example": 7476
+      },
+      "currency": {
+        "type": ["string", "null"],
+        "title": "Currency",
+        "description": "Always EUR.",
+        "example": "EUR"
+      },
+      "surfaceM2": {
+        "type": ["number", "null"],
+        "title": "Surface (m²)",
+        "description": "Built surface in m².",
+        "example": 103
+      },
+      "landAreaM2": {
+        "type": ["number", "null"],
+        "title": "Plot (m²)",
+        "description": "Plot area in m², for houses.",
+        "example": 1066
+      },
+      "rooms": {
+        "type": ["number", "null"],
+        "title": "Bedrooms",
+        "description": "Number of bedrooms (habitaciones).",
+        "example": 3
+      },
+      "bathrooms": {
+        "type": ["number", "null"],
+        "title": "Bathrooms",
+        "description": "Number of bathrooms.",
+        "example": 2
+      },
+      "propertyType": {
+        "type": ["string", "null"],
+        "title": "Property type",
+        "description": "flat or house.",
+        "example": "flat"
+      },
+      "propertySubtype": {
+        "type": ["string", "null"],
+        "title": "Property subtype",
+        "description": "e.g. flat, penthouse, duplex, house, semidetached.",
+        "example": "flat"
+      },
+      "floor": {
+        "type": ["string", "null"],
+        "title": "Floor",
+        "description": "e.g. GROUND_FLOOR, FIRST, SEVENTH, PENTHOUSE.",
+        "example": "SEVENTH"
+      },
+      "condition": {
+        "type": ["string", "null"],
+        "title": "Condition",
+        "description": "e.g. NEW, ALMOST_NEW, RENOVATED, GOOD, PRETTY_GOOD, TO_REFORM.",
+        "example": "ALMOST_NEW"
+      },
+      "constructionYear": {
+        "type": ["number", "null"],
+        "title": "Year built",
+        "description": "Construction year, when given.",
+        "example": 1980
+      },
+      "features": {
+        "type": ["array", "null"],
+        "title": "Features",
+        "description": "Features the property has, e.g. ELEVATOR, TERRACE, PRIVATE_PARKING, AIR_CONDITIONER.",
+        "example": ["ELEVATOR", "PRIVATE_PARKING", "AIR_CONDITIONER"]
+      },
+      "energyConsumption": {
+        "type": ["string", "null"],
+        "title": "Energy rating",
+        "description": "Energy certificate consumption rating, A (best) to G.",
+        "example": "D"
+      },
+      "energyConsumptionValue": {
+        "type": ["number", "null"],
+        "title": "Energy use (kWh/m²·year)",
+        "description": "Energy consumption in kWh/m² per year.",
+        "example": 94
+      },
+      "energyEmissions": {
+        "type": ["string", "null"],
+        "title": "Emissions rating",
+        "description": "Energy certificate CO2 emissions rating, A to G.",
+        "example": "D"
+      },
+      "energyEmissionsValue": {
+        "type": ["number", "null"],
+        "title": "Emissions (kg CO2/m²·year)",
+        "description": "CO2 emissions in kg/m² per year.",
+        "example": 16
+      },
+      "energyCertificateStatus": {
+        "type": ["string", "null"],
+        "title": "Certificate status",
+        "description": "e.g. AVAILABLE or PENDING (in progress).",
+        "example": "AVAILABLE"
+      },
+      "agency": {
+        "type": ["string", "null"],
+        "title": "Agency",
+        "description": "Estate agency (trade name); null for private sellers.",
+        "example": "Walter Haus S.L."
+      },
+      "agencyUrl": {
+        "type": ["string", "null"],
+        "title": "Agency page",
+        "description": "Agency page on Habitaclia.",
+        "example": "https://www.habitaclia.com/inmobiliaria/walter-haus-s-l/"
+      },
+      "privateSeller": {
+        "type": ["boolean", "null"],
+        "title": "Private seller",
+        "description": "true when the listing has no agency.",
+        "example": false
+      },
+      "address": {
+        "type": ["string", "null"],
+        "title": "Address",
+        "description": "Street (and number) as shown; null when the advertiser hides it.",
+        "example": "Avinguda del Bogatell"
+      },
+      "district": {
+        "type": ["string", "null"],
+        "title": "District",
+        "description": "Neighbourhood or district.",
+        "example": "Sant Martí"
+      },
+      "city": {
+        "type": ["string", "null"],
+        "title": "City",
+        "description": "Municipality.",
+        "example": "Barcelona Capital"
+      },
+      "comarca": {
+        "type": ["string", "null"],
+        "title": "Comarca",
+        "description": "Comarca (county).",
+        "example": "Barcelonès"
+      },
+      "province": {
+        "type": ["string", "null"],
+        "title": "Province",
+        "description": "Province.",
+        "example": "Barcelona"
+      },
+      "latitude": {
+        "type": ["number", "null"],
+        "title": "Latitude",
+        "description": "Latitude (approximate when the address is hidden).",
+        "example": 41.39238340019232
+      },
+      "longitude": {
+        "type": ["number", "null"],
+        "title": "Longitude",
+        "description": "Longitude (approximate when the address is hidden).",
+        "example": 2.191090857316226
+      },
+      "imageUrl": {
+        "type": ["string", "null"],
+        "title": "Photo",
+        "description": "Main photo URL.",
+        "example": "https://static.fotocasa.es/images/ads/f378822a-6a07-4c86-be95-fe6c5ae0ed64?rule=original"
+      },
+      "imageCount": {
+        "type": ["number", "null"],
+        "title": "Photos",
+        "description": "Number of photos.",
+        "example": 42
+      },
+      "updatedAt": {
+        "type": ["string", "null"],
+        "title": "Updated",
+        "description": "When the listing was last updated (ISO 8601).",
+        "example": "2026-10-30T09:27:22.2048697+01:00"
+      },
+      "url": {
+        "type": ["string", "null"],
+        "title": "Listing page",
+        "description": "Habitaclia listing page URL.",
+        "example": "https://www.habitaclia.com/comprar/planta-intermedia/avinguda-del-bogatell/sant-marti/barcelona-capital/487f4118-c563-43af-8214-da7154d3dca8/d"
+      },
+      "searchUrl": {
+        "type": ["string", "null"],
+        "title": "Search URL",
+        "description": "Search page the listing was found on.",
+        "example": "https://www.habitaclia.com/comprar/viviendas/barcelona-provincia/barcelona-capital/s"
+      },
+      "scrapedAt": {
+        "type": ["string", "null"],
+        "title": "Scraped at",
+        "description": "When the listing was scraped (ISO 8601 UTC).",
+        "example": "2026-10-30T14:05:46.223Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Listings",
+      "transformation": {
+        "fields": [
+          "title",
+          "price",
+          "priceDrop",
+          "surfaceM2",
+          "rooms",
+          "bathrooms",
+          "energyConsumption",
+          "agency",
+          "district",
+          "city",
+          "url",
+          "imageUrl",
+          "scrapedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "price": {
+            "label": "Price (EUR)",
+            "format": "number"
+          },
+          "priceDrop": {
+            "label": "Price drop (EUR)",
+            "format": "number"
+          },
+          "surfaceM2": {
+            "label": "Surface (m²)",
+            "format": "number"
+          },
+          "rooms": {
+            "label": "Bedrooms",
+            "format": "number"
+          },
+          "bathrooms": {
+            "label": "Bathrooms",
+            "format": "number"
+          },
+          "energyConsumption": {
+            "label": "Energy rating",
+            "format": "text"
+          },
+          "agency": {
+            "label": "Agency",
+            "format": "text"
+          },
+          "district": {
+            "label": "District",
+            "format": "text"
+          },
+          "city": {
+            "label": "City",
+            "format": "text"
+          },
+          "url": {
+            "label": "Listing page",
+            "format": "link"
+          },
+          "imageUrl": {
+            "label": "Photo",
+            "format": "image"
+          },
+          "scrapedAt": {
+            "label": "Scraped at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

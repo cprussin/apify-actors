@@ -1,0 +1,304 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "businessId": {
+        "type": "string",
+        "title": "Business ID",
+        "description": "Booksy business ID.",
+        "example": "395507"
+      },
+      "name": {
+        "type": ["string", "null"],
+        "title": "Business",
+        "description": "Business name.",
+        "example": "Manhattan Barbershop NYC"
+      },
+      "url": {
+        "type": "string",
+        "title": "Booksy page",
+        "description": "Booksy business page (booking page).",
+        "example": "https://booksy.com/en-us/395507_manhattan-barbershop-nyc_barber-shop_30067_new-york-city"
+      },
+      "category": {
+        "type": ["string", "null"],
+        "title": "Category",
+        "description": "Primary Booksy category.",
+        "example": "Barbershop"
+      },
+      "categories": {
+        "type": "array",
+        "title": "Categories",
+        "description": "All Booksy categories of the business.",
+        "example": ["Barbershop"]
+      },
+      "description": {
+        "type": ["string", "null"],
+        "title": "Description",
+        "description": "Business description.",
+        "example": "Among the Best Barber Shops in Chelsea for over 10 years now..."
+      },
+      "address": {
+        "type": ["string", "null"],
+        "title": "Address",
+        "description": "Street address as published.",
+        "example": "238 8th Ave, New York, NY, 10011"
+      },
+      "city": {
+        "type": ["string", "null"],
+        "title": "City",
+        "description": "City.",
+        "example": "New York"
+      },
+      "region": {
+        "type": ["string", "null"],
+        "title": "Region",
+        "description": "State / region (from JSON-LD).",
+        "example": "NY"
+      },
+      "postalCode": {
+        "type": ["string", "null"],
+        "title": "Postal code",
+        "description": "Postal code (from JSON-LD).",
+        "example": "10011"
+      },
+      "country": {
+        "type": ["string", "null"],
+        "title": "Country",
+        "description": "ISO country code.",
+        "example": "US"
+      },
+      "latitude": {
+        "type": ["number", "null"],
+        "title": "Latitude",
+        "description": "Latitude.",
+        "example": 40.7447
+      },
+      "longitude": {
+        "type": ["number", "null"],
+        "title": "Longitude",
+        "description": "Longitude.",
+        "example": -73.9987
+      },
+      "rating": {
+        "type": ["number", "null"],
+        "title": "Rating",
+        "description": "Average review rating, 1-5.",
+        "example": 4.9
+      },
+      "reviewCount": {
+        "type": ["number", "null"],
+        "title": "Reviews",
+        "description": "Number of reviews.",
+        "example": 538
+      },
+      "reviewsPerRating": {
+        "type": ["object", "null"],
+        "title": "Reviews per rating",
+        "description": "Number of reviews per star rating (business pages).",
+        "example": {
+          "1": 8,
+          "2": 4,
+          "3": 1,
+          "4": 6,
+          "5": 519
+        }
+      },
+      "openingHours": {
+        "type": "array",
+        "title": "Opening hours",
+        "description": "Opening hours per weekday: day, open, close.",
+        "example": [
+          {
+            "day": "Monday",
+            "open": "09:00",
+            "close": "19:00"
+          }
+        ]
+      },
+      "services": {
+        "type": ["array", "null"],
+        "title": "Services",
+        "description": "Service menu: name, category, variant, price, priceText, promoPriceText, durationMinutes, description (with Include services on).",
+        "example": [
+          {
+            "name": "Men's Haircut",
+            "category": "Hair",
+            "variant": null,
+            "price": 45,
+            "priceText": "$45.00",
+            "promoPriceText": "$40.05",
+            "durationMinutes": 30,
+            "description": null
+          }
+        ]
+      },
+      "serviceCount": {
+        "type": ["number", "null"],
+        "title": "Service count",
+        "description": "Number of services (with Include services on).",
+        "example": 29
+      },
+      "staff": {
+        "type": "array",
+        "title": "Staff",
+        "description": "Staff members bookable on Booksy: id and name as published.",
+        "example": [
+          {
+            "id": "296875",
+            "name": "Aladin MBS"
+          }
+        ]
+      },
+      "website": {
+        "type": ["string", "null"],
+        "title": "Website",
+        "description": "Business website.",
+        "example": "http://www.mikeandsonhair.com/barbershop/"
+      },
+      "facebookUrl": {
+        "type": ["string", "null"],
+        "title": "Facebook",
+        "description": "Facebook page.",
+        "example": null
+      },
+      "instagramUrl": {
+        "type": ["string", "null"],
+        "title": "Instagram",
+        "description": "Instagram profile.",
+        "example": null
+      },
+      "imageUrl": {
+        "type": ["string", "null"],
+        "title": "Image",
+        "description": "Cover photo.",
+        "example": "https://d2zdpiztbgorvt.cloudfront.net/region1/us/395507/biz_photo/cover.jpeg"
+      },
+      "logoUrl": {
+        "type": ["string", "null"],
+        "title": "Logo",
+        "description": "Logo.",
+        "example": null
+      },
+      "currency": {
+        "type": ["string", "null"],
+        "title": "Currency",
+        "description": "Currency of prices (from JSON-LD).",
+        "example": "USD"
+      },
+      "isPromoted": {
+        "type": ["boolean", "null"],
+        "title": "Promoted",
+        "description": "Paid promotion on Booksy.",
+        "example": true
+      },
+      "isRecommended": {
+        "type": ["boolean", "null"],
+        "title": "Booksy Recommended",
+        "description": "Has the Booksy Recommended badge.",
+        "example": false
+      },
+      "isUnclaimed": {
+        "type": ["boolean", "null"],
+        "title": "Unclaimed",
+        "description": "Unclaimed directory listing (not bookable on Booksy).",
+        "example": false
+      },
+      "acceptsBooksyPay": {
+        "type": ["boolean", "null"],
+        "title": "Booksy Pay",
+        "description": "Accepts Booksy Pay.",
+        "example": false
+      },
+      "acceptsGiftCards": {
+        "type": ["boolean", "null"],
+        "title": "Gift cards",
+        "description": "Accepts Booksy gift cards.",
+        "example": false
+      },
+      "venueName": {
+        "type": ["string", "null"],
+        "title": "Venue",
+        "description": "Venue the business rents a chair in, when listed.",
+        "example": null
+      },
+      "listingUrl": {
+        "type": ["string", "null"],
+        "title": "Listing page",
+        "description": "Category page the business was found on (null for sitemaps and business URLs).",
+        "example": "https://booksy.com/en-us/s/barber-shop/30067_new-york-city"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped at",
+        "description": "When the business was scraped (ISO 8601).",
+        "example": "2026-10-29T15:00:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Businesses",
+      "transformation": {
+        "fields": [
+          "imageUrl",
+          "name",
+          "category",
+          "address",
+          "city",
+          "rating",
+          "reviewCount",
+          "serviceCount",
+          "website",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "imageUrl": {
+            "label": "Image",
+            "format": "image"
+          },
+          "name": {
+            "label": "Business",
+            "format": "text"
+          },
+          "category": {
+            "label": "Category",
+            "format": "text"
+          },
+          "address": {
+            "label": "Address",
+            "format": "text"
+          },
+          "city": {
+            "label": "City",
+            "format": "text"
+          },
+          "rating": {
+            "label": "Rating",
+            "format": "number"
+          },
+          "reviewCount": {
+            "label": "Reviews",
+            "format": "number"
+          },
+          "serviceCount": {
+            "label": "Service count",
+            "format": "number"
+          },
+          "website": {
+            "label": "Website",
+            "format": "link"
+          },
+          "url": {
+            "label": "Booksy page",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

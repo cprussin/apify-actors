@@ -1,0 +1,321 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "storeId": {
+        "type": "string",
+        "title": "Store ID",
+        "description": "Glovo store ID.",
+        "example": "225340"
+      },
+      "name": {
+        "type": ["string", "null"],
+        "title": "Store",
+        "description": "Store or restaurant name.",
+        "example": "Casa Carola"
+      },
+      "slug": {
+        "type": "string",
+        "title": "Slug",
+        "description": "Store slug in Glovo URLs.",
+        "example": "casa-carola-madrid"
+      },
+      "url": {
+        "type": "string",
+        "title": "Store page",
+        "description": "Glovo store page URL.",
+        "example": "https://glovoapp.com/en/es/madrid/stores/casa-carola-madrid"
+      },
+      "city": {
+        "type": ["string", "null"],
+        "title": "City",
+        "description": "City name as Glovo shows it (from category lists).",
+        "example": "Madrid"
+      },
+      "citySlug": {
+        "type": "string",
+        "title": "City slug",
+        "description": "City slug in Glovo URLs.",
+        "example": "madrid"
+      },
+      "cityCode": {
+        "type": ["string", "null"],
+        "title": "City code",
+        "description": "Glovo city code (from the store page).",
+        "example": "MAD"
+      },
+      "countryCode": {
+        "type": "string",
+        "title": "Country",
+        "description": "ISO country code.",
+        "example": "ES"
+      },
+      "category": {
+        "type": ["string", "null"],
+        "title": "Category",
+        "description": "Glovo category the store was listed in.",
+        "example": "Food"
+      },
+      "categoryId": {
+        "type": ["number", "null"],
+        "title": "Category ID",
+        "description": "Glovo category ID (1 food, 4 groceries, 22 shops, ...).",
+        "example": 1
+      },
+      "storeType": {
+        "type": ["string", "null"],
+        "title": "Store type",
+        "description": "Glovo store type (from the store page).",
+        "example": "RESTAURANT"
+      },
+      "cuisine": {
+        "type": ["string", "null"],
+        "title": "Cuisine",
+        "description": "Main cuisine or store type tag.",
+        "example": "Mediterranean"
+      },
+      "cuisines": {
+        "type": "array",
+        "title": "Cuisines",
+        "description": "All cuisine/type tags of the store.",
+        "example": ["Mediterranean"]
+      },
+      "rating": {
+        "type": ["number", "null"],
+        "title": "Rating %",
+        "description": "Share of positive ratings, 0-100.",
+        "example": 98
+      },
+      "ratingText": {
+        "type": ["string", "null"],
+        "title": "Rating",
+        "description": "Rating as shown.",
+        "example": "98%"
+      },
+      "ratingVotes": {
+        "type": ["string", "null"],
+        "title": "Votes",
+        "description": "Number of ratings as shown (rounded by Glovo).",
+        "example": "129"
+      },
+      "isOpen": {
+        "type": ["boolean", "null"],
+        "title": "Open",
+        "description": "Whether the store was open when scraped.",
+        "example": true
+      },
+      "eta": {
+        "type": ["string", "null"],
+        "title": "Delivery time",
+        "description": "Estimated delivery time as shown.",
+        "example": "30-40 min"
+      },
+      "etaMinMinutes": {
+        "type": ["number", "null"],
+        "title": "ETA min (min)",
+        "description": "Lower bound of the delivery estimate, minutes.",
+        "example": 30
+      },
+      "etaMaxMinutes": {
+        "type": ["number", "null"],
+        "title": "ETA max (min)",
+        "description": "Upper bound of the delivery estimate, minutes.",
+        "example": 40
+      },
+      "deliveryFee": {
+        "type": ["number", "null"],
+        "title": "Delivery fee",
+        "description": "Standard delivery fee.",
+        "example": 1.99
+      },
+      "deliveryFeeText": {
+        "type": ["string", "null"],
+        "title": "Delivery fee (shown)",
+        "description": "Standard delivery fee as shown.",
+        "example": "1,99 €"
+      },
+      "deliveryFeeNowText": {
+        "type": ["string", "null"],
+        "title": "Delivery fee now",
+        "description": "Delivery fee after current promotions, as shown (e.g. Free).",
+        "example": "Free"
+      },
+      "serviceFee": {
+        "type": ["number", "null"],
+        "title": "Service fee",
+        "description": "Service fee (from the store page).",
+        "example": 1.99
+      },
+      "currency": {
+        "type": ["string", "null"],
+        "title": "Currency",
+        "description": "Currency of fees and prices.",
+        "example": "EUR"
+      },
+      "promotions": {
+        "type": "array",
+        "title": "Promotions",
+        "description": "Current store promotions.",
+        "example": ["-20% on the whole menu"]
+      },
+      "isNew": {
+        "type": ["boolean", "null"],
+        "title": "New",
+        "description": "Marked as new on Glovo.",
+        "example": false
+      },
+      "isTopRated": {
+        "type": ["boolean", "null"],
+        "title": "Top rated",
+        "description": "Marked as top rated on Glovo.",
+        "example": false
+      },
+      "isSponsored": {
+        "type": ["boolean", "null"],
+        "title": "Sponsored",
+        "description": "Sponsored placement in the list.",
+        "example": false
+      },
+      "imageUrl": {
+        "type": ["string", "null"],
+        "title": "Image",
+        "description": "Store cover image.",
+        "example": "https://glovo.dhmedia.io/image/stores-glovo/stores/e7d87ad8936509159faf8ff17b03199fb2a85adb09ae2bee257ae934b8b4b509"
+      },
+      "logoUrl": {
+        "type": ["string", "null"],
+        "title": "Logo",
+        "description": "Store logo.",
+        "example": "https://glovo.dhmedia.io/image/customer-assets-glovo/store_logos/420f8065153335796cb80a006c3affe8190f63f2be3fdd87f5f839b109c8b2a6"
+      },
+      "menuItemCount": {
+        "type": ["number", "null"],
+        "title": "Menu items",
+        "description": "Number of menu items (with Include menus on).",
+        "example": 26
+      },
+      "menuSections": {
+        "type": ["array", "null"],
+        "title": "Menu sections",
+        "description": "Menu sections in order (with Include menus on).",
+        "example": ["Cocido", "Extras", "Postres"]
+      },
+      "menu": {
+        "type": ["array", "null"],
+        "title": "Menu",
+        "description": "Menu items: productId, name, description, price, currency, priceText, promoPrice, promotion, imageUrl, section (with Include menus on).",
+        "example": [
+          {
+            "productId": "2896203302",
+            "name": "Cocido Completo (x persona)",
+            "description": "Sopa de fideos (500 ml), garbanzos ...",
+            "price": 35,
+            "currency": "EUR",
+            "priceText": "35,00 €",
+            "promoPrice": null,
+            "promotion": null,
+            "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/21cd793ef664afd02f744a85130ce8e227b99ee8f3b1a6492210b2f027ab6275",
+            "section": "Cocido"
+          }
+        ]
+      },
+      "listingUrl": {
+        "type": ["string", "null"],
+        "title": "Listing page",
+        "description": "Category page the store was found on (null for store URLs).",
+        "example": "https://glovoapp.com/en/es/madrid/categories/food_1"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped at",
+        "description": "When the store was scraped (ISO 8601).",
+        "example": "2026-10-29T14:00:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Stores",
+      "transformation": {
+        "fields": [
+          "logoUrl",
+          "name",
+          "cuisine",
+          "rating",
+          "ratingVotes",
+          "eta",
+          "deliveryFee",
+          "currency",
+          "isOpen",
+          "promotions",
+          "menuItemCount",
+          "category",
+          "city",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "logoUrl": {
+            "label": "Logo",
+            "format": "image"
+          },
+          "name": {
+            "label": "Store",
+            "format": "text"
+          },
+          "cuisine": {
+            "label": "Cuisine",
+            "format": "text"
+          },
+          "rating": {
+            "label": "Rating %",
+            "format": "number"
+          },
+          "ratingVotes": {
+            "label": "Votes",
+            "format": "text"
+          },
+          "eta": {
+            "label": "Delivery time",
+            "format": "text"
+          },
+          "deliveryFee": {
+            "label": "Delivery fee",
+            "format": "number"
+          },
+          "currency": {
+            "label": "Currency",
+            "format": "text"
+          },
+          "isOpen": {
+            "label": "Open",
+            "format": "boolean"
+          },
+          "promotions": {
+            "label": "Promotions",
+            "format": "array"
+          },
+          "menuItemCount": {
+            "label": "Menu items",
+            "format": "number"
+          },
+          "category": {
+            "label": "Category",
+            "format": "text"
+          },
+          "city": {
+            "label": "City",
+            "format": "text"
+          },
+          "url": {
+            "label": "Store page",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

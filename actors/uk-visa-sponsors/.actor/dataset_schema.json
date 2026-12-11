@@ -1,0 +1,165 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "changeType": {
+        "type": ["string", "null"],
+        "title": "Change",
+        "description": "Changes mode: added, removed, ratingChanged or routesChanged. Null in Search mode.",
+        "example": "ratingChanged"
+      },
+      "organisationName": {
+        "type": "string",
+        "title": "Organisation",
+        "description": "Organisation name as on the register.",
+        "example": "NETLIGHT CONSULTING LIMITED"
+      },
+      "townCity": {
+        "type": ["string", "null"],
+        "title": "Town/city",
+        "description": "Town or city as on the register.",
+        "example": "SLOUGH"
+      },
+      "county": {
+        "type": ["string", "null"],
+        "title": "County",
+        "description": "County, when given (most sponsors leave it blank).",
+        "example": "BERKSHIRE"
+      },
+      "routes": {
+        "type": "array",
+        "title": "Routes",
+        "description": "Visa routes the sponsor is licensed for. Empty for removed sponsors.",
+        "example": [
+          "Skilled Worker",
+          "Global Business Mobility: Senior or Specialist Worker"
+        ],
+        "items": { "type": "string" }
+      },
+      "ratings": {
+        "type": "array",
+        "title": "Ratings",
+        "description": "Distinct licence ratings: A, B, A (Premium), A (SME+), UK Expansion Worker: Provisional.",
+        "example": ["A", "B"],
+        "items": { "type": "string" }
+      },
+      "workerRating": {
+        "type": ["string", "null"],
+        "title": "Worker rating",
+        "description": "Rating of the Worker licence (several joined with \" / \" when routes differ); null without one.",
+        "example": "A / B"
+      },
+      "temporaryWorkerRating": {
+        "type": ["string", "null"],
+        "title": "Temporary Worker rating",
+        "description": "Rating of the Temporary Worker licence; null without one.",
+        "example": null
+      },
+      "licences": {
+        "type": "array",
+        "title": "Licences",
+        "description": "One entry per route: licenceType (Worker or Temporary Worker), rating and route.",
+        "example": [
+          {
+            "licenceType": "Worker",
+            "rating": "A",
+            "route": "Skilled Worker"
+          },
+          {
+            "licenceType": "Worker",
+            "rating": "B",
+            "route": "Global Business Mobility: Senior or Specialist Worker"
+          }
+        ],
+        "items": { "type": "object" }
+      },
+      "changes": {
+        "type": "array",
+        "title": "Change details",
+        "description": "Changes mode: what changed, e.g. \"Skilled Worker (Worker): A → B\". Empty in Search mode.",
+        "example": [
+          "Global Business Mobility: Senior or Specialist Worker (Worker): A → B"
+        ],
+        "items": { "type": "string" }
+      },
+      "downgraded": {
+        "type": ["boolean", "null"],
+        "title": "Downgraded",
+        "description": "Changes mode: true when a licence went to a B rating. Null in Search mode.",
+        "example": true
+      },
+      "previousRoutes": {
+        "type": ["array", "null"],
+        "title": "Previous routes",
+        "description": "Changes mode: routes on the previous register (null for newly added sponsors and in Search mode).",
+        "example": [
+          "Skilled Worker",
+          "Global Business Mobility: Senior or Specialist Worker"
+        ],
+        "items": { "type": "string" }
+      },
+      "previousRatings": {
+        "type": ["array", "null"],
+        "title": "Previous ratings",
+        "description": "Changes mode: ratings on the previous register.",
+        "example": ["A"],
+        "items": { "type": "string" }
+      },
+      "previousRegisterDate": {
+        "type": ["string", "null"],
+        "title": "Previous register",
+        "description": "Changes mode: date of the register compared against (YYYY-MM-DD).",
+        "example": "2026-11-01"
+      },
+      "registerDate": {
+        "type": ["string", "null"],
+        "title": "Register date",
+        "description": "Date of the register this record comes from (YYYY-MM-DD).",
+        "example": "2026-11-02"
+      },
+      "sourceUrl": {
+        "type": "string",
+        "title": "Source CSV",
+        "description": "The GOV.UK register CSV the record was read from.",
+        "example": "https://assets.publishing.service.gov.uk/media/6ae84bbe713f8880fe54624f/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-11-02.csv"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped at",
+        "description": "When the register was read (ISO 8601 UTC).",
+        "example": "2026-11-02T12:00:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Sponsors",
+      "transformation": {
+        "fields": [
+          "changeType",
+          "organisationName",
+          "townCity",
+          "county",
+          "routes",
+          "ratings",
+          "changes",
+          "registerDate"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "changeType": { "label": "Change", "format": "text" },
+          "organisationName": { "label": "Organisation", "format": "text" },
+          "townCity": { "label": "Town/city", "format": "text" },
+          "county": { "label": "County", "format": "text" },
+          "routes": { "label": "Routes", "format": "array" },
+          "ratings": { "label": "Ratings", "format": "array" },
+          "changes": { "label": "Change details", "format": "array" },
+          "registerDate": { "label": "Register date", "format": "date" }
+        }
+      }
+    }
+  }
+}

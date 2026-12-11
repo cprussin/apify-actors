@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "daft-ie-property",
+  "title": "Daft.ie Property Scraper: Ireland Sale & Rent Listings",
+  "description": "Scrape Daft.ie property for sale and to rent in Ireland by area, price and bedrooms: price, beds, baths, type, floor area, BER, address, county, Eircode, coordinates, agency and agent. No login. $2.50 per 1,000 listings, +$1.50 per 1,000 with details.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "defaultMemoryMbytes": 512,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

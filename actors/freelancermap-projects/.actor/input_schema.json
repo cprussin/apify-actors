@@ -1,0 +1,50 @@
+{
+  "title": "freelancermap Projects input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains",
+      "type": "array",
+      "description": "freelancermap sites to read: <code>de</code> (Germany), <code>at</code> (Austria), <code>ch</code> (Switzerland), <code>com</code> (international, outside DACH). Projects listed on several sites are returned once.",
+      "editor": "stringList",
+      "prefill": ["de", "at", "ch", "com"],
+      "default": ["de", "at", "ch", "com"],
+      "sectionCaption": "What to read"
+    },
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "Optional search terms, e.g. <code>python</code>, <code>SAP FI</code>, <code>Kubernetes</code>. Each keyword is searched on every domain and returns up to 22 of the newest matching projects per domain (freelancermap shows more pages only to logged-in members). Leave empty for all new projects, read from the site's projects sitemap without that limit.",
+      "editor": "stringList"
+    },
+    "maxProjects": {
+      "title": "Max projects per domain",
+      "type": "integer",
+      "description": "Stop after this many projects per domain, newest first. Each project is billed once.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 10,
+      "prefill": 10
+    },
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "<b>All</b>: the newest projects, up to the max. <b>New since last run</b>: only projects this input has not returned before (state is kept in the key-value store \"freelancermap-projects-state\" in your account). Schedule it daily for a new-project feed.",
+      "editor": "select",
+      "enum": ["all", "newSinceLastRun"],
+      "enumTitles": ["All (newest first)", "New since last run"],
+      "default": "all",
+      "prefill": "all"
+    },
+    "includeDetails": {
+      "title": "Open project pages",
+      "type": "boolean",
+      "description": "Read each project's own page for all skills and the exact posted and valid-through dates. Off: search-page data only (about 23x fewer requests). Projects found through the sitemap (no keywords, more than 22 per domain) always open their page.",
+      "default": true,
+      "prefill": true
+    }
+  },
+  "required": ["domains"]
+}

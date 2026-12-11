@@ -1,0 +1,95 @@
+{
+  "cik": "0000320193",
+  "name": "Apple Inc.",
+  "tickers": ["AAPL"],
+  "sic": "3571",
+  "stateOfIncorporation": "CA",
+  "addresses": {
+    "mailing": {
+      "street1": "ONE APPLE PARK WAY",
+      "street2": null,
+      "city": "CUPERTINO",
+      "stateOrCountry": "CA",
+      "zipCode": "95014",
+      "stateOrCountryDescription": "CA",
+      "isForeignLocation": 0,
+      "foreignStateTerritory": null,
+      "country": null,
+      "countryCode": null
+    },
+    "business": {
+      "street1": "ONE APPLE PARK WAY",
+      "street2": null,
+      "city": "CUPERTINO",
+      "stateOrCountry": "CA",
+      "zipCode": "95014",
+      "stateOrCountryDescription": "CA",
+      "isForeignLocation": null,
+      "foreignStateTerritory": null,
+      "country": null,
+      "countryCode": null
+    }
+  },
+  "filings": {
+    "recent": {
+      "accessionNumber": [
+        "0001140361-26-040540",
+        "0001140361-26-040127",
+        "0001140361-26-035325",
+        "0000320193-26-000018",
+        "0000320193-26-000011",
+        "0001140361-26-015711"
+      ],
+      "filingDate": [
+        "2026-10-22",
+        "2026-10-19",
+        "2026-09-01",
+        "2026-07-30",
+        "2026-04-30",
+        "2026-04-20"
+      ],
+      "reportDate": [
+        "2026-10-20",
+        "2026-10-15",
+        "2026-04-17",
+        "2026-07-30",
+        "2026-04-30",
+        "2026-04-17"
+      ],
+      "acceptanceDateTime": [
+        "2026-10-22T22:32:20.000Z",
+        "2026-10-19T22:32:55.000Z",
+        "2026-09-01T20:30:35.000Z",
+        "2026-07-30T20:30:28.000Z",
+        "2026-04-30T20:30:41.000Z",
+        "2026-04-20T21:29:51.000Z"
+      ],
+      "form": ["4", "4", "8-K/A", "8-K", "8-K", "8-K"],
+      "fileNumber": [
+        "",
+        "",
+        "001-36743",
+        "001-36743",
+        "001-36743",
+        "001-36743"
+      ],
+      "items": ["", "", "5.02", "2.02,9.01", "2.02,9.01", "5.02"],
+      "primaryDocument": [
+        "xslF345X06/form4.xml",
+        "xslF345X06/form4.xml",
+        "ef20081427_8ka.htm",
+        "aapl-20260730.htm",
+        "aapl-20260430.htm",
+        "ef20071035_8k.htm"
+      ]
+    },
+    "files": [
+      {
+        "name": "CIK0000320193-submissions-001.json",
+        "filingCount": 1268,
+        "filingFrom": "1994-01-26",
+        "filingTo": "2015-10-01"
+      }
+    ]
+  }
+}

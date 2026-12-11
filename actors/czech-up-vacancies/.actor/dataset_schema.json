@@ -1,0 +1,334 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": ["string", "null"],
+        "title": "Vacancy ID",
+        "description": "Úřad práce portal ID of the vacancy.",
+        "example": "67306806"
+      },
+      "referenceNumber": {
+        "type": ["string", "null"],
+        "title": "Reference number",
+        "description": "Labour Office reference number (referenční číslo).",
+        "example": "35123347794"
+      },
+      "title": {
+        "type": ["string", "null"],
+        "title": "Job title",
+        "description": "Requested profession as entered by the employer (Czech).",
+        "example": "Kadeřníci"
+      },
+      "iscoCode": {
+        "type": ["string", "null"],
+        "title": "CZ-ISCO code",
+        "description": "CZ-ISCO profession code (up to 5 digits).",
+        "example": "5141"
+      },
+      "iscoName": {
+        "type": ["string", "null"],
+        "title": "CZ-ISCO profession",
+        "description": "CZ-ISCO profession name (Czech).",
+        "example": "Kadeřníci"
+      },
+      "salaryFrom": {
+        "type": ["number", "null"],
+        "title": "Salary from",
+        "description": "Lowest salary in CZK, per salaryUnit.",
+        "example": 23000
+      },
+      "salaryTo": {
+        "type": ["number", "null"],
+        "title": "Salary to",
+        "description": "Highest salary in CZK, per salaryUnit, when given.",
+        "example": 30000
+      },
+      "salaryUnit": {
+        "type": ["string", "null"],
+        "title": "Salary unit",
+        "description": "month or hour.",
+        "example": "month"
+      },
+      "salaryCurrency": {
+        "type": "string",
+        "title": "Currency",
+        "description": "Always CZK.",
+        "example": "CZK"
+      },
+      "positions": {
+        "type": ["number", "null"],
+        "title": "Positions",
+        "description": "Number of open positions.",
+        "example": 3
+      },
+      "hoursPerWeek": {
+        "type": ["number", "null"],
+        "title": "Hours per week",
+        "description": "Weekly working hours, when given.",
+        "example": 38.75
+      },
+      "shifts": {
+        "type": ["string", "null"],
+        "title": "Shifts",
+        "description": "Shift pattern (směnnost), Czech label.",
+        "example": "Dvousměnný provoz"
+      },
+      "employmentTypes": {
+        "type": "array",
+        "title": "Employment types",
+        "description": "Employment relationship types (Czech labels).",
+        "example": ["Pracovní poměr - plný úvazek"],
+        "items": {
+          "type": "string"
+        }
+      },
+      "minEducation": {
+        "type": ["string", "null"],
+        "title": "Minimum education",
+        "description": "Minimum required education (Czech label).",
+        "example": "Střední odborné (vyučen)"
+      },
+      "startDate": {
+        "type": ["string", "null"],
+        "title": "Start date",
+        "description": "Earliest start date (YYYY-MM-DD).",
+        "example": "2026-11-15"
+      },
+      "endDate": {
+        "type": ["string", "null"],
+        "title": "End date",
+        "description": "End of a fixed-term job (YYYY-MM-DD), when given.",
+        "example": "2027-06-30"
+      },
+      "employerName": {
+        "type": ["string", "null"],
+        "title": "Employer",
+        "description": "Employer name.",
+        "example": "Spectre Invest s.r.o."
+      },
+      "employerIco": {
+        "type": ["string", "null"],
+        "title": "Employer IČO",
+        "description": "Czech company ID (IČO) of the employer.",
+        "example": "10718966"
+      },
+      "employerWebsite": {
+        "type": ["string", "null"],
+        "title": "Employer website",
+        "description": "Employer website, when given.",
+        "example": "https://www.example.cz/"
+      },
+      "workplaceName": {
+        "type": ["string", "null"],
+        "title": "Workplace",
+        "description": "Workplace name.",
+        "example": "Spectre Invest s.r.o. /Libušská/"
+      },
+      "workplaceType": {
+        "type": ["string", "null"],
+        "title": "Workplace type",
+        "description": "address, municipality, districts, freeText, unspecified or nationwide.",
+        "example": "address"
+      },
+      "street": {
+        "type": ["string", "null"],
+        "title": "Street",
+        "description": "Workplace street and number, when given.",
+        "example": "Libušská 12/189"
+      },
+      "postcode": {
+        "type": ["string", "null"],
+        "title": "Postcode",
+        "description": "Workplace postcode (PSČ).",
+        "example": "14200"
+      },
+      "municipality": {
+        "type": ["string", "null"],
+        "title": "Municipality",
+        "description": "Workplace municipality (obec).",
+        "example": "Praha"
+      },
+      "municipalityCode": {
+        "type": ["string", "null"],
+        "title": "Municipality code",
+        "description": "Czech municipality code (kód obce).",
+        "example": "554782"
+      },
+      "district": {
+        "type": ["string", "null"],
+        "title": "District",
+        "description": "Workplace district (okres).",
+        "example": "území Hlavního města Prahy"
+      },
+      "districts": {
+        "type": "array",
+        "title": "Districts",
+        "description": "All districts, for vacancies posted for several districts.",
+        "example": ["Benešov", "Kladno"],
+        "items": {
+          "type": "string"
+        }
+      },
+      "region": {
+        "type": ["string", "null"],
+        "title": "Region",
+        "description": "Workplace region (kraj); empty when the vacancy spans several regions.",
+        "example": "Hlavní město Praha"
+      },
+      "regionCode": {
+        "type": ["string", "null"],
+        "title": "Region code",
+        "description": "Region (kraj) code.",
+        "example": "19"
+      },
+      "regionNuts3": {
+        "type": ["string", "null"],
+        "title": "Region NUTS 3",
+        "description": "NUTS 3 code of the region.",
+        "example": "CZ010"
+      },
+      "addressText": {
+        "type": ["string", "null"],
+        "title": "Address text",
+        "description": "Free-text workplace address, when given.",
+        "example": "Praha a Středočeský kraj"
+      },
+      "foreignersNonEuAllowed": {
+        "type": ["boolean", "null"],
+        "title": "Open to non-EU",
+        "description": "Open to non-EU nationals.",
+        "example": true
+      },
+      "blueCard": {
+        "type": ["boolean", "null"],
+        "title": "EU Blue Card",
+        "description": "Open to EU Blue Card holders.",
+        "example": false
+      },
+      "employeeCard": {
+        "type": ["boolean", "null"],
+        "title": "Employee card",
+        "description": "Open to employee card (zaměstnanecká karta) holders.",
+        "example": true
+      },
+      "asylumHoldersSuitable": {
+        "type": ["boolean", "null"],
+        "title": "Asylum holders",
+        "description": "Suitable for asylum holders.",
+        "example": false
+      },
+      "isAgency": {
+        "type": ["boolean", "null"],
+        "title": "Agency",
+        "description": "Posted by an employment agency (agentura práce).",
+        "example": false
+      },
+      "publicSector": {
+        "type": ["boolean", "null"],
+        "title": "Public sector",
+        "description": "State administration or local government job.",
+        "example": false
+      },
+      "insertedAt": {
+        "type": ["string", "null"],
+        "title": "Inserted",
+        "description": "Date the vacancy was added (YYYY-MM-DD).",
+        "example": "2026-10-31"
+      },
+      "changedAt": {
+        "type": ["string", "null"],
+        "title": "Changed",
+        "description": "Last change (ISO 8601 UTC).",
+        "example": "2026-11-01T15:40:38.377Z"
+      },
+      "expiresAt": {
+        "type": ["string", "null"],
+        "title": "Expires",
+        "description": "Expiry date (YYYY-MM-DD), when given.",
+        "example": "2026-12-31"
+      },
+      "scrapedAt": {
+        "type": ["string", "null"],
+        "title": "Scraped at",
+        "description": "When the vacancy was read (ISO 8601 UTC).",
+        "example": "2026-11-02T12:00:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Vacancies",
+      "transformation": {
+        "fields": [
+          "title",
+          "iscoCode",
+          "employerName",
+          "employerIco",
+          "municipality",
+          "region",
+          "salaryFrom",
+          "salaryTo",
+          "salaryUnit",
+          "positions",
+          "employeeCard",
+          "changedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Job title",
+            "format": "text"
+          },
+          "iscoCode": {
+            "label": "CZ-ISCO",
+            "format": "text"
+          },
+          "employerName": {
+            "label": "Employer",
+            "format": "text"
+          },
+          "employerIco": {
+            "label": "IČO",
+            "format": "text"
+          },
+          "municipality": {
+            "label": "Municipality",
+            "format": "text"
+          },
+          "region": {
+            "label": "Region",
+            "format": "text"
+          },
+          "salaryFrom": {
+            "label": "Salary from",
+            "format": "number"
+          },
+          "salaryTo": {
+            "label": "Salary to",
+            "format": "number"
+          },
+          "salaryUnit": {
+            "label": "Unit",
+            "format": "text"
+          },
+          "positions": {
+            "label": "Positions",
+            "format": "number"
+          },
+          "employeeCard": {
+            "label": "Employee card",
+            "format": "boolean"
+          },
+          "changedAt": {
+            "label": "Changed",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

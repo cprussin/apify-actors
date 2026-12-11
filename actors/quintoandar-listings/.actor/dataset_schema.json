@@ -1,0 +1,363 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": ["string", "null"],
+        "title": "Listing ID",
+        "description": "QuintoAndar listing (imóvel) ID.",
+        "example": "892807587"
+      },
+      "url": {
+        "type": ["string", "null"],
+        "title": "Listing page",
+        "description": "QuintoAndar listing page URL.",
+        "example": "https://www.quintoandar.com.br/imovel/892807587/alugar/apartamento-3-quartos-paraisopolis-sao-paulo"
+      },
+      "businessType": {
+        "type": ["string", "null"],
+        "title": "Business",
+        "description": "rent or buy: which search the listing came from.",
+        "example": "rent"
+      },
+      "propertyType": {
+        "type": ["string", "null"],
+        "title": "Property type",
+        "description": "Property type as shown by QuintoAndar, e.g. Apartamento, Casa, Casa em condomínio, Kitnet/Studio.",
+        "example": "Apartamento"
+      },
+      "rent": {
+        "type": ["number", "null"],
+        "title": "Rent (BRL)",
+        "description": "Monthly rent in reais; null if not for rent.",
+        "example": 5000
+      },
+      "condoFee": {
+        "type": ["number", "null"],
+        "title": "Condo fee (BRL)",
+        "description": "Monthly condominium fee in reais (needs Include listing details).",
+        "example": 2000
+      },
+      "iptu": {
+        "type": ["number", "null"],
+        "title": "IPTU (BRL)",
+        "description": "Monthly IPTU (property tax) in reais (needs Include listing details).",
+        "example": 567
+      },
+      "condoIptu": {
+        "type": ["number", "null"],
+        "title": "Condo + IPTU (BRL)",
+        "description": "Monthly condo fee plus IPTU in reais.",
+        "example": 2567
+      },
+      "totalCost": {
+        "type": ["number", "null"],
+        "title": "Total monthly cost (BRL)",
+        "description": "QuintoAndar's monthly total: rent (if offered) plus condo fee, IPTU, fire insurance and service fee.",
+        "example": 7760
+      },
+      "salePrice": {
+        "type": ["number", "null"],
+        "title": "Sale price (BRL)",
+        "description": "Sale price in reais; null if not for sale.",
+        "example": 650000
+      },
+      "currency": {
+        "type": ["string", "null"],
+        "title": "Currency",
+        "description": "Always BRL.",
+        "example": "BRL"
+      },
+      "area": {
+        "type": ["number", "null"],
+        "title": "Area (m²)",
+        "description": "Usable area in square metres.",
+        "example": 145
+      },
+      "bedrooms": {
+        "type": ["number", "null"],
+        "title": "Bedrooms",
+        "description": "Number of bedrooms (quartos).",
+        "example": 3
+      },
+      "suites": {
+        "type": ["number", "null"],
+        "title": "Suites",
+        "description": "Bedrooms with a private bathroom (needs Include listing details).",
+        "example": 3
+      },
+      "bathrooms": {
+        "type": ["number", "null"],
+        "title": "Bathrooms",
+        "description": "Number of bathrooms.",
+        "example": 3
+      },
+      "parkingSpots": {
+        "type": ["number", "null"],
+        "title": "Parking spots",
+        "description": "Number of parking spaces.",
+        "example": 3
+      },
+      "floorMin": {
+        "type": ["number", "null"],
+        "title": "Floor from",
+        "description": "Lowest floor of the floor range QuintoAndar shows (needs Include listing details).",
+        "example": 4
+      },
+      "floorMax": {
+        "type": ["number", "null"],
+        "title": "Floor to",
+        "description": "Highest floor of the floor range (needs Include listing details).",
+        "example": 7
+      },
+      "furnished": {
+        "type": ["boolean", "null"],
+        "title": "Furnished",
+        "description": "Whether the property is furnished.",
+        "example": false
+      },
+      "acceptsPets": {
+        "type": ["boolean", "null"],
+        "title": "Pets allowed",
+        "description": "Whether pets are allowed (needs Include listing details).",
+        "example": true
+      },
+      "nearSubway": {
+        "type": ["boolean", "null"],
+        "title": "Near subway",
+        "description": "Whether QuintoAndar marks it as near a metro station (needs Include listing details).",
+        "example": false
+      },
+      "street": {
+        "type": ["string", "null"],
+        "title": "Street",
+        "description": "Street name (QuintoAndar doesn't publish the house number).",
+        "example": "Rua Manoel Antônio Pinto"
+      },
+      "neighbourhood": {
+        "type": ["string", "null"],
+        "title": "Neighbourhood",
+        "description": "Neighbourhood (bairro).",
+        "example": "Paraisópolis"
+      },
+      "region": {
+        "type": ["string", "null"],
+        "title": "Region",
+        "description": "QuintoAndar region name.",
+        "example": "Portal do Morumbi"
+      },
+      "city": {
+        "type": ["string", "null"],
+        "title": "City",
+        "description": "City.",
+        "example": "São Paulo"
+      },
+      "state": {
+        "type": ["string", "null"],
+        "title": "State",
+        "description": "State code, e.g. SP (needs Include listing details).",
+        "example": "SP"
+      },
+      "zipCode": {
+        "type": ["string", "null"],
+        "title": "CEP",
+        "description": "Postal code (needs Include listing details).",
+        "example": "05663-020"
+      },
+      "latitude": {
+        "type": ["number", "null"],
+        "title": "Latitude",
+        "description": "Approximate latitude (needs Include listing details).",
+        "example": -23.6134331
+      },
+      "longitude": {
+        "type": ["number", "null"],
+        "title": "Longitude",
+        "description": "Approximate longitude (needs Include listing details).",
+        "example": -46.7316731
+      },
+      "condominiumName": {
+        "type": ["string", "null"],
+        "title": "Building",
+        "description": "Condominium / building name (needs Include listing details).",
+        "example": "Edifício casa Grande"
+      },
+      "constructionYear": {
+        "type": ["number", "null"],
+        "title": "Built",
+        "description": "Construction year (needs Include listing details).",
+        "example": 1989
+      },
+      "amenities": {
+        "type": ["array", "null"],
+        "title": "Amenities",
+        "description": "Property amenities QuintoAndar marks as present, as keys, e.g. VARANDA, AR_CONDICIONADO.",
+        "example": [
+          "VARANDA",
+          "AR_CONDICIONADO",
+          "PODE_TER_ANIMAIS_DE_ESTIMACAO"
+        ]
+      },
+      "installations": {
+        "type": ["array", "null"],
+        "title": "Building amenities",
+        "description": "Building/condominium facilities marked as present, e.g. PISCINA, ACADEMIA, PORTARIA_24H.",
+        "example": ["PISCINA", "ACADEMIA", "PORTARIA_24H"]
+      },
+      "shortDescription": {
+        "type": ["string", "null"],
+        "title": "Summary",
+        "description": "One-line listing summary (Portuguese).",
+        "example": "Aluguel: apartamento em Paraisópolis com 3 quartos, varanda e aceita pets."
+      },
+      "description": {
+        "type": ["string", "null"],
+        "title": "Description",
+        "description": "Listing description (Portuguese; needs Include listing details).",
+        "example": "Este espaçoso apartamento localizado em Paraisópolis, São Paulo, oferece uma excelente oportunidade para quem busca conforto e comodidades. Com 145 metros quadrados, o imóvel possui três dormitórios, proporcionando espaço suficiente para famílias ou aqueles que desejam um escritório em casa. O apart..."
+      },
+      "imageUrl": {
+        "type": ["string", "null"],
+        "title": "Photo",
+        "description": "Main photo URL.",
+        "example": "https://www.quintoandar.com.br/img/xlg/892807587-700.2911391985862DSC0095.jpg"
+      },
+      "images": {
+        "type": ["array", "null"],
+        "title": "Photos",
+        "description": "All photo URLs.",
+        "example": [
+          "https://www.quintoandar.com.br/img/xlg/892807587-700.2911391985862DSC0095.jpg",
+          "https://www.quintoandar.com.br/img/xlg/892807587-266.62591673303416DSC0096.jpg",
+          "https://www.quintoandar.com.br/img/xlg/892807587-518.5841639899311DSC0097.jpg"
+        ]
+      },
+      "forRent": {
+        "type": ["boolean", "null"],
+        "title": "For rent",
+        "description": "Whether the property is offered for rent.",
+        "example": true
+      },
+      "forSale": {
+        "type": ["boolean", "null"],
+        "title": "For sale",
+        "description": "Whether the property is offered for sale.",
+        "example": true
+      },
+      "publishedAt": {
+        "type": ["string", "null"],
+        "title": "Published",
+        "description": "When the listing was last published (ISO 8601; needs Include listing details).",
+        "example": "2026-03-05T17:16:14Z"
+      },
+      "firstPublishedAt": {
+        "type": ["string", "null"],
+        "title": "First published",
+        "description": "When the listing was first published (ISO 8601; needs Include listing details).",
+        "example": "2017-08-23T02:01:26Z"
+      },
+      "searchUrl": {
+        "type": ["string", "null"],
+        "title": "Search URL",
+        "description": "Search page the listing was found on (null for listing URLs).",
+        "example": "https://www.quintoandar.com.br/alugar/imovel/sao-paulo-sp-brasil"
+      },
+      "scrapedAt": {
+        "type": ["string", "null"],
+        "title": "Scraped at",
+        "description": "When the listing was scraped (ISO 8601 UTC).",
+        "example": "2026-10-29T15:00:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Listings",
+      "transformation": {
+        "fields": [
+          "propertyType",
+          "rent",
+          "condoFee",
+          "iptu",
+          "totalCost",
+          "salePrice",
+          "area",
+          "bedrooms",
+          "bathrooms",
+          "parkingSpots",
+          "neighbourhood",
+          "city",
+          "url",
+          "imageUrl",
+          "scrapedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "propertyType": {
+            "label": "Property type",
+            "format": "text"
+          },
+          "rent": {
+            "label": "Rent (BRL)",
+            "format": "number"
+          },
+          "condoFee": {
+            "label": "Condo fee (BRL)",
+            "format": "number"
+          },
+          "iptu": {
+            "label": "IPTU (BRL)",
+            "format": "number"
+          },
+          "totalCost": {
+            "label": "Total monthly cost (BRL)",
+            "format": "number"
+          },
+          "salePrice": {
+            "label": "Sale price (BRL)",
+            "format": "number"
+          },
+          "area": {
+            "label": "Area (m²)",
+            "format": "number"
+          },
+          "bedrooms": {
+            "label": "Bedrooms",
+            "format": "number"
+          },
+          "bathrooms": {
+            "label": "Bathrooms",
+            "format": "number"
+          },
+          "parkingSpots": {
+            "label": "Parking spots",
+            "format": "number"
+          },
+          "neighbourhood": {
+            "label": "Neighbourhood",
+            "format": "text"
+          },
+          "city": {
+            "label": "City",
+            "format": "text"
+          },
+          "url": {
+            "label": "Listing page",
+            "format": "link"
+          },
+          "imageUrl": {
+            "label": "Photo",
+            "format": "image"
+          },
+          "scrapedAt": {
+            "label": "Scraped at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "czech-up-vacancies",
+  "title": "Czech Jobs: Úřad práce Vacancies (MPSV Open Data)",
+  "description": "Czech job vacancies from Úřad práce ČR (MPSV open data): CZ-ISCO profession, salary range, positions, shifts, education, employer + IČO, workplace municipality/region, foreigner, employee-card and Blue Card flags. Filter by region, profession, salary, keyword, change date. $1.50 per 1,000.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "defaultMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

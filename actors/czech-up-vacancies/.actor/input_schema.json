@@ -1,0 +1,93 @@
+{
+  "title": "Czech Úřad práce Vacancies input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "regions": {
+      "title": "Regions (kraje)",
+      "type": "array",
+      "description": "Czech regions of the workplace. Leave empty for the whole Czech Republic.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "19",
+          "27",
+          "35",
+          "43",
+          "51",
+          "60",
+          "78",
+          "86",
+          "94",
+          "108",
+          "116",
+          "124",
+          "132",
+          "141"
+        ],
+        "enumTitles": [
+          "Hlavní město Praha (Prague)",
+          "Středočeský kraj (Central Bohemia)",
+          "Jihočeský kraj (South Bohemia)",
+          "Plzeňský kraj (Plzeň)",
+          "Karlovarský kraj (Karlovy Vary)",
+          "Ústecký kraj (Ústí nad Labem)",
+          "Liberecký kraj (Liberec)",
+          "Královéhradecký kraj (Hradec Králové)",
+          "Pardubický kraj (Pardubice)",
+          "Kraj Vysočina (Vysočina)",
+          "Jihomoravský kraj (South Moravia, Brno)",
+          "Olomoucký kraj (Olomouc)",
+          "Moravskoslezský kraj (Moravia-Silesia, Ostrava)",
+          "Zlínský kraj (Zlín)"
+        ]
+      },
+      "sectionCaption": "Filters"
+    },
+    "iscoCodes": {
+      "title": "Professions (CZ-ISCO codes)",
+      "type": "array",
+      "description": "CZ-ISCO profession codes or prefixes, e.g. <code>5141</code> (hairdressers), <code>8322</code> (car drivers), <code>93</code> (all labourers), <code>2</code> (all professionals). Leave empty for all professions.",
+      "editor": "stringList"
+    },
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "Keep vacancies whose job title, profession name, employer or workplace contains any of these words, e.g. <code>svářeč</code>, <code>řidič</code>, <code>Škoda</code> (case and accents ignored).",
+      "editor": "stringList"
+    },
+    "minSalary": {
+      "title": "Minimum salary (CZK per month)",
+      "type": "integer",
+      "description": "Keep vacancies whose top salary is at least this many CZK per month. Hourly wages are converted with the weekly hours (40 if not given). Vacancies without a salary are skipped.",
+      "editor": "number",
+      "minimum": 0
+    },
+    "changedSince": {
+      "title": "Changed since",
+      "type": "string",
+      "description": "Only vacancies added or changed on or after this date (Czech time), e.g. <code>2026-11-01</code>, or a relative time like <code>2 days</code> or <code>12 hours</code>. Use it in a scheduled task for a daily delta feed.",
+      "editor": "textfield",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2}([T ]\\d{2}:\\d{2}(:\\d{2})?)?|\\d+(\\.\\d+)? ?(h|hours?|d|days?|w|weeks?))?$"
+    },
+    "foreignerEligibleOnly": {
+      "title": "Only vacancies open to foreigners",
+      "type": "boolean",
+      "description": "Keep only vacancies open to non-EU nationals or to employee-card or EU Blue Card holders.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Max vacancies",
+      "type": "integer",
+      "description": "Stop after this many vacancies (most recently changed first). Each vacancy is billed once.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 50000,
+      "default": 1000,
+      "prefill": 20,
+      "sectionCaption": "Output"
+    }
+  }
+}

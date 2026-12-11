@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "nonprofit-990-explorer",
+  "title": "Nonprofit 990 Explorer: IRS Form 990 Charity Data by EIN",
+  "description": "Search US nonprofits and charities by name, state, category or 501(c) type, or look up EINs. Returns address, NTEE category, exempt status and IRS Form 990 financials: revenue, expenses, assets, officer pay, filing history and PDFs. $3 per 1,000 organizations.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "defaultMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

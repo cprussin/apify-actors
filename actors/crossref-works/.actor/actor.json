@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "crossref-works",
+  "title": "Crossref Works: Scholarly Metadata, DOIs and Retractions",
+  "description": "Scholarly article metadata from Crossref: DOI, title, authors with ORCID and ROR, journal, ISSN, publisher, dates, citation counts, funders, licences, full-text links. Filter by query, ISSN, member, type, date; daily new-works and retraction feeds. $1 per 1,000 works.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "defaultMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

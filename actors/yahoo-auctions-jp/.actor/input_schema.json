@@ -1,0 +1,66 @@
+{
+  "title": "Yahoo! Auctions Japan Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keyword": {
+      "title": "Keyword",
+      "type": "string",
+      "description": "Search keyword, in Japanese or English, e.g. <code>nintendo switch</code>, <code>ポケモンカード</code> or <code>seiko 5</code>. Optional when a category is set.",
+      "editor": "textfield",
+      "prefill": "nintendo switch",
+      "sectionCaption": "What to search"
+    },
+    "category": {
+      "title": "Category",
+      "type": "string",
+      "description": "Optional Yahoo! Auctions category ID or category page URL, e.g. <code>2084315794</code> or <code>https://auctions.yahoo.co.jp/category/list/2084315794/</code>. Leave empty to search all categories.",
+      "editor": "textfield"
+    },
+    "minPrice": {
+      "title": "Min price (JPY)",
+      "type": "integer",
+      "description": "Only auctions whose current price is at least this many yen.",
+      "editor": "number",
+      "minimum": 0
+    },
+    "maxPrice": {
+      "title": "Max price (JPY)",
+      "type": "integer",
+      "description": "Only auctions whose current price is at most this many yen.",
+      "editor": "number",
+      "minimum": 0
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Stop after this many listings. Each listing is billed as one item. Yahoo returns 50 listings per search page.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 20,
+      "prefill": 20,
+      "sectionCaption": "Limits"
+    },
+    "includeDetails": {
+      "title": "Include item details",
+      "type": "boolean",
+      "description": "Open each auction page for the seller name, seller rating count and location, start price, quantity, brand, all images and the description text (one extra request per item, same price). Off: search data only (prices, bids, end time, condition, seller ID and rating, main image).",
+      "editor": "checkbox",
+      "default": false
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "description": "Apify Proxy (datacenter is enough). The actor switches to a new IP whenever a request is blocked or fails, and falls back to direct requests if the proxy keeps failing.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "sectionCaption": "Advanced"
+    }
+  }
+}

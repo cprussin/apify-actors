@@ -1,0 +1,190 @@
+{
+  "odpis": {
+    "rodzaj": "Aktualny",
+    "naglowekA": {
+      "rejestr": "RejP",
+      "numerKRS": "0001276160",
+      "dataCzasOdpisu": "01.11.2026 14:07:56",
+      "stanZDnia": "30.10.2026",
+      "dataRejestracjiWKRS": "29.10.2026",
+      "numerOstatniegoWpisu": 3,
+      "dataOstatniegoWpisu": "30.10.2026",
+      "sygnaturaAktSprawyDotyczacejOstatniegoWpisu": "WR.VI NS-REJ.KRS/37504/26/647/REGON",
+      "stanPozycji": 1
+    },
+    "dane": {
+      "dzial1": {
+        "danePodmiotu": {
+          "formaPrawna": "SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+          "identyfikatory": {
+            "regon": "54606154000000",
+            "nip": "8982339619"
+          },
+          "nazwa": "PRIVATE WINE AGENCY SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+          "daneOWczesniejszejRejestracji": {},
+          "czyProwadziDzialalnoscZInnymiPodmiotami": false,
+          "czyPosiadaStatusOPP": false
+        },
+        "siedzibaIAdres": {
+          "siedziba": {
+            "kraj": "POLSKA",
+            "wojewodztwo": "DOLNOŚLĄSKIE",
+            "powiat": "WROCŁAW",
+            "gmina": "WROCŁAW",
+            "miejscowosc": "WROCŁAW"
+          },
+          "adres": {
+            "ulica": "UL. KSIĘCIA WITOLDA",
+            "nrDomu": "49",
+            "nrLokalu": "15",
+            "miejscowosc": "WROCŁAW",
+            "kodPocztowy": "50-202",
+            "poczta": "WROCŁAW",
+            "kraj": "POLSKA"
+          }
+        },
+        "umowaStatut": {
+          "informacjaOZawarciuZmianieUmowyStatutu": [
+            {
+              "zawarcieZmianaUmowyStatutu": "30.09.2026 R., ZASTĘPCA NOTARIALNY SEBESTIAN PRZYBYLAK, ZASTĘPCA NOTARIUSZ SIMONY KRUKOWSKIEJ, KANCELARIA NOTARIALNA WE WROCŁAWIU, REP. A NR 5028/2026"
+            }
+          ]
+        },
+        "pozostaleInformacje": {
+          "czasNaJakiUtworzonyZostalPodmiot": "NIEOZNACZONY",
+          "informacjaOLiczbieUdzialow": "WIĘKSZĄ LICZBĘ UDZIAŁÓW"
+        },
+        "wspolnicySpzoo": [
+          {
+            "nazwisko": {
+              "nazwiskoICzlon": "T******"
+            },
+            "imiona": {
+              "imie": "A********"
+            },
+            "identyfikator": {
+              "dataUrodzenia": "26.01.1974"
+            },
+            "posiadaneUdzialy": "10 UDZIAŁÓW O ŁĄCZNEJ WARTOŚCI 3.000 ZŁ",
+            "czyPosiadaCaloscUdzialow": false
+          },
+          {
+            "nazwisko": {
+              "nazwiskoICzlon": "A*******"
+            },
+            "imiona": {
+              "imie": "V**********"
+            },
+            "identyfikator": {
+              "dataUrodzenia": "01.01.1990"
+            },
+            "posiadaneUdzialy": "10 UDZIAŁÓW O ŁĄCZNEJ WARTOŚCI 3.000 ZŁ",
+            "czyPosiadaCaloscUdzialow": false
+          }
+        ],
+        "kapital": {
+          "wysokoscKapitaluZakladowego": {
+            "wartosc": "6000,00",
+            "waluta": "PLN"
+          },
+          "wniesioneAporty": {}
+        }
+      },
+      "dzial2": {
+        "reprezentacja": {
+          "nazwaOrganu": "ZARZĄD",
+          "sposobReprezentacji": "W PRZYPADKU ZARZĄDU JEDNOOSOBOWEGO DO REPREZENTOWANIA SPÓŁKI UPRAWNIONY JEST JEDYNY CZŁONEK ZARZĄDU SAMODZIELNIE. W PRZYPADKU ZARZĄDU WIELOOSOBOWEGO DO REPREZENTOWANIA SPÓŁKI UPRAWNIONY JEST KAŻDY Z CZŁONKÓW SAMODZIELNIE.",
+          "sklad": [
+            {
+              "nazwisko": {
+                "nazwiskoICzlon": "A*******"
+              },
+              "imiona": {
+                "imie": "V**********"
+              },
+              "identyfikator": {
+                "dataUrodzenia": "01.01.1990"
+              },
+              "funkcjaWOrganie": "PREZES ZARZĄDU",
+              "czyZawieszona": false
+            }
+          ]
+        }
+      },
+      "dzial3": {
+        "przedmiotDzialalnosci": {
+          "przedmiotPrzewazajacejDzialalnosci": [
+            {
+              "opis": "SPRZEDAŻ HURTOWA NAPOJÓW ALKOHOLOWYCH",
+              "kodDzial": "46",
+              "kodKlasa": "34",
+              "kodPodklasa": "A"
+            }
+          ],
+          "przedmiotPozostalejDzialalnosci": [
+            {
+              "opis": "SPRZEDAŻ DETALICZNA NAPOJÓW ALKOHOLOWYCH I BEZALKOHOLOWYCH",
+              "kodDzial": "47",
+              "kodKlasa": "25",
+              "kodPodklasa": "Z"
+            },
+            {
+              "opis": "POŚREDNICTWO W SPRZEDAŻY DETALICZNEJ WYSPECJALIZOWANEJ",
+              "kodDzial": "47",
+              "kodKlasa": "92",
+              "kodPodklasa": "Z"
+            },
+            {
+              "opis": "DORADZTWO W ZAKRESIE PROWADZENIA DZIAŁALNOŚCI GOSPODARCZEJ I POZOSTAŁE DORADZTWO W ZAKRESIE ZARZĄDZANIA",
+              "kodDzial": "70",
+              "kodKlasa": "20",
+              "kodPodklasa": "Z"
+            },
+            {
+              "opis": "WSZELKA POZOSTAŁA DZIAŁALNOŚĆ PROFESJONALNA, NAUKOWA I TECHNICZNA, GDZIE INDZIEJ NIESKLASYFIKOWANA",
+              "kodDzial": "74",
+              "kodKlasa": "99",
+              "kodPodklasa": "Z"
+            },
+            {
+              "opis": "MAGAZYNOWANIE I PRZECHOWYWANIE POZOSTAŁYCH TOWARÓW",
+              "kodDzial": "52",
+              "kodKlasa": "10",
+              "kodPodklasa": "B"
+            },
+            {
+              "opis": "POZOSTAŁE POZASZKOLNE FORMY EDUKACJI, GDZIE INDZIEJ NIESKLASYFIKOWANE",
+              "kodDzial": "85",
+              "kodKlasa": "59",
+              "kodPodklasa": "D"
+            },
+            {
+              "opis": "DZIAŁALNOŚĆ ZWIĄZANA Z ORGANIZACJĄ TARGÓW, WYSTAW I KONGRESÓW",
+              "kodDzial": "82",
+              "kodKlasa": "30",
+              "kodPodklasa": "Z"
+            },
+            {
+              "opis": "DZIAŁALNOŚĆ ORGANIZATORÓW TURYSTYKI",
+              "kodDzial": "79",
+              "kodKlasa": "12",
+              "kodPodklasa": "Z"
+            },
+            {
+              "opis": "DZIAŁALNOŚĆ W ZAKRESIE PROJEKTOWANIA WNĘTRZ",
+              "kodDzial": "74",
+              "kodKlasa": "13",
+              "kodPodklasa": "Z"
+            }
+          ]
+        },
+        "informacjaODniuKonczacymRokObrotowy": {
+          "dzienKonczacyPierwszyRokObrotowy": "31.12.2027"
+        }
+      },
+      "dzial4": {},
+      "dzial5": {},
+      "dzial6": {}
+    }
+  }
+}

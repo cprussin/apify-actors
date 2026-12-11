@@ -1,0 +1,161 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "brand": {
+        "type": "string",
+        "title": "Brand",
+        "description": "Şikayetvar brand slug (first part of the brand page URL).",
+        "example": "turkcell"
+      },
+      "brandName": {
+        "type": ["string", "null"],
+        "title": "Brand name",
+        "description": "Brand name as shown on Şikayetvar.",
+        "example": "Turkcell"
+      },
+      "complaintUrl": {
+        "type": "string",
+        "title": "Complaint URL",
+        "description": "Complaint page on sikayetvar.com.",
+        "example": "https://www.sikayetvar.com/turkcell/turkcell-faturalarinda-cift-odeme-ve-iade-talebi"
+      },
+      "title": {
+        "type": ["string", "null"],
+        "title": "Title",
+        "description": "Complaint title.",
+        "example": "Turkcell Faturalarında Çift Ödeme Ve İade Talebi"
+      },
+      "text": {
+        "type": ["string", "null"],
+        "title": "Text",
+        "description": "Full complaint text (with Open complaint pages on), otherwise the listing snippet. The complainant's name, e-mails and phone numbers are masked.",
+        "example": "Turkcell faturamı iki kez ödedim ve iade talep ediyorum..."
+      },
+      "textComplete": {
+        "type": "boolean",
+        "title": "Full text",
+        "description": "true when text is the full complaint; false when it is the listing snippet.",
+        "example": true
+      },
+      "date": {
+        "type": ["string", "null"],
+        "title": "Date",
+        "description": "Publication date (ISO 8601, Turkey time offset).",
+        "example": "2026-11-08T14:39:50+03:00"
+      },
+      "views": {
+        "type": ["number", "null"],
+        "title": "Views",
+        "description": "View count shown by Şikayetvar.",
+        "example": 328
+      },
+      "resolved": {
+        "type": "boolean",
+        "title": "Resolved",
+        "description": "Marked \"Çözüldü\" (resolved) by the complainant.",
+        "example": false
+      },
+      "satisfactionRating": {
+        "type": ["number", "null"],
+        "title": "Satisfaction",
+        "description": "Stars (1–5) the complainant gave the brand's handling, when given.",
+        "example": 5
+      },
+      "tags": {
+        "type": "array",
+        "title": "Topics",
+        "description": "Topic tags Şikayetvar assigned (listing card).",
+        "example": ["Taahhüt"]
+      },
+      "brandReply": {
+        "type": ["string", "null"],
+        "title": "Brand reply",
+        "description": "The brand's first reply (complaint pages only).",
+        "example": "Değerli Müşterimiz, talebinizle ilgili inceleme yaparak en kısa sürede size bilgi vereceğiz."
+      },
+      "brandReplyDate": {
+        "type": ["string", "null"],
+        "title": "Reply date",
+        "description": "Date of the brand's first reply.",
+        "example": "2026-08-31T00:50:54+03:00"
+      },
+      "replyTimeMinutes": {
+        "type": ["number", "null"],
+        "title": "Reply time (min)",
+        "description": "Minutes from the complaint being written to the brand's first reply.",
+        "example": 2
+      },
+      "brandReplyCount": {
+        "type": ["number", "null"],
+        "title": "Brand replies",
+        "description": "Number of brand replies (complaint pages only).",
+        "example": 2
+      },
+      "brandReplies": {
+        "type": ["array", "null"],
+        "title": "All brand replies",
+        "description": "Every brand reply, oldest first, as { text, date } (complaint pages only).",
+        "example": [
+          {
+            "text": "Değerli Müşterimiz, talebinizle ilgili inceleme yaparak en kısa sürede size bilgi vereceğiz.",
+            "date": "2026-08-31T00:50:54+03:00"
+          }
+        ]
+      },
+      "brandRating": {
+        "type": ["number", "null"],
+        "title": "Brand rating",
+        "description": "Şikayetvar brand satisfaction score (AggregateRating, 0–100); null for brands without one.",
+        "example": 32
+      },
+      "brandRatingCount": {
+        "type": ["number", "null"],
+        "title": "Rating count",
+        "description": "Number of ratings behind brandRating.",
+        "example": 12652
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped at",
+        "description": "When the complaint was read (ISO 8601 UTC).",
+        "example": "2026-11-08T12:00:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Complaints",
+      "transformation": {
+        "fields": [
+          "date",
+          "brandName",
+          "title",
+          "text",
+          "views",
+          "resolved",
+          "brandReply",
+          "replyTimeMinutes",
+          "brandRating",
+          "complaintUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "date": { "label": "Date", "format": "text" },
+          "brandName": { "label": "Brand", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "text": { "label": "Text", "format": "text" },
+          "views": { "label": "Views", "format": "number" },
+          "resolved": { "label": "Resolved", "format": "boolean" },
+          "brandReply": { "label": "Brand reply", "format": "text" },
+          "replyTimeMinutes": { "label": "Reply (min)", "format": "number" },
+          "brandRating": { "label": "Brand rating", "format": "number" },
+          "complaintUrl": { "label": "URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

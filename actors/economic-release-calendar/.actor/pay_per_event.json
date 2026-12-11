@@ -1,0 +1,18 @@
+{
+  "release-event": {
+    "eventTitle": "Release event",
+    "eventDescription": "One scheduled economic release (indicator, agency, reference period, date and time) written to the dataset.",
+    "eventPriceUsd": 0.003,
+    "isPrimaryEvent": true
+  },
+  "change-alert": {
+    "eventTitle": "Change alert",
+    "eventDescription": "One added, removed, rescheduled or status-changed release since the previous run, written to the dataset (changes mode).",
+    "eventPriceUsd": 0.01
+  },
+  "apify-actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Synthetic start event (covers the first 5 s of compute).",
+    "eventPriceUsd": 5e-5
+  }
+}

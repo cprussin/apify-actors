@@ -1,0 +1,91 @@
+{
+  "title": "Glovo Stores & Menus Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "city": {
+      "title": "City",
+      "type": "string",
+      "description": "Glovo city slug, as in glovoapp.com/en/es/<b>madrid</b>/: <code>madrid</code>, <code>barcelona</code>, <code>milano</code>, <code>roma</code>, <code>lisboa</code>, <code>porto</code>, <code>warszawa</code>, <code>bucuresti</code>, <code>casablanca</code>, <code>nairobi</code> ...",
+      "editor": "textfield",
+      "prefill": "madrid",
+      "default": "madrid",
+      "sectionCaption": "Where"
+    },
+    "countryCode": {
+      "title": "Country code",
+      "type": "string",
+      "description": "Two-letter country code of the city, as in glovoapp.com/en/<b>es</b>/madrid/: <code>es</code>, <code>it</code>, <code>pt</code>, <code>pl</code>, <code>ro</code>, <code>ma</code>, <code>ke</code>, <code>ua</code>, <code>ge</code> ...",
+      "editor": "textfield",
+      "prefill": "es",
+      "default": "es",
+      "pattern": "^[A-Za-z]{2}$"
+    },
+    "lang": {
+      "title": "Language",
+      "type": "string",
+      "description": "Language of the pages (category names, cuisines, fee labels). Menus are always in the store's own language.",
+      "editor": "select",
+      "enum": ["en", "es", "it", "pt", "pl", "ro", "fr", "ca", "uk"],
+      "enumTitles": [
+        "English",
+        "Spanish",
+        "Italian",
+        "Portuguese",
+        "Polish",
+        "Romanian",
+        "French",
+        "Catalan",
+        "Ukrainian"
+      ],
+      "default": "en"
+    },
+    "categories": {
+      "title": "Categories",
+      "type": "array",
+      "description": "Glovo categories to list: <code>food</code>, <code>groceries</code>, <code>shops</code>, <code>pharmacy</code>, a slug such as <code>food_1</code>, or a category URL (a <code>?type=pizza_34701</code> cuisine filter is kept). Empty: every category of the city.",
+      "editor": "stringList",
+      "prefill": ["food"],
+      "sectionCaption": "What"
+    },
+    "storeUrls": {
+      "title": "Store URLs",
+      "type": "array",
+      "description": "Optional Glovo store pages, e.g. <code>https://glovoapp.com/es/es/madrid/stores/casa-carola-madrid</code>. Scraped before the categories.",
+      "editor": "stringList"
+    },
+    "includeMenu": {
+      "title": "Include menus",
+      "type": "boolean",
+      "description": "Open each store's page for its menu: product name, description, price, currency, promotion, image and section. One extra request per store; menu items are billed per item. Off: store cards only.",
+      "default": true
+    },
+    "includeCuisineFilters": {
+      "title": "Go past 50 stores per category",
+      "type": "boolean",
+      "description": "Glovo shows at most 50 stores per list. When a category has more, also list it by each cuisine/type filter (pizza, sushi, burgers, ...) to reach more stores.",
+      "default": true
+    },
+    "maxStores": {
+      "title": "Max stores",
+      "type": "integer",
+      "description": "Stop after this many stores in total. Each store is billed as one store event.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 10,
+      "prefill": 5,
+      "sectionCaption": "Limits"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "description": "Not needed: Glovo answers direct requests. With Apify Proxy, the actor falls back to direct requests if the proxy keeps failing.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": false
+      },
+      "sectionCaption": "Advanced"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "title": "German Business Directory Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "categories": {
+      "title": "Categories",
+      "type": "array",
+      "description": "Business categories in German, as the directories name them: <code>Friseur</code>, <code>Zahnarzt</code>, <code>Rechtsanwalt</code>, <code>Steuerberater</code>, <code>Restaurant</code>, <code>Autowerkstatt</code>, ... Every category is searched in every city.",
+      "editor": "stringList",
+      "prefill": ["Friseur"],
+      "sectionCaption": "What to search"
+    },
+    "cities": {
+      "title": "Cities",
+      "type": "array",
+      "description": "German cities, e.g. <code>Berlin</code>, <code>München</code>, <code>Hamburg</code>, <code>Frankfurt am Main</code>. Districts work too on Gelbe Seiten (<code>Berlin Bezirk Spandau</code>) and Das Örtliche (<code>Berlin-Spandau</code>).",
+      "editor": "stringList",
+      "prefill": ["Berlin"]
+    },
+    "sources": {
+      "title": "Directories",
+      "type": "array",
+      "description": "Which directories to search.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["gelbeseiten", "dasoertliche"],
+        "enumTitles": ["Gelbe Seiten", "Das Örtliche"]
+      },
+      "default": ["gelbeseiten", "dasoertliche"]
+    },
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "Optional directory pages: Gelbe Seiten city pages (<code>https://www.gelbeseiten.de/branchen/friseur/berlin</code>) or entries (<code>https://www.gelbeseiten.de/gsbiz/&lt;id&gt;</code>), Das Örtliche topic pages (<code>https://www.dasoertliche.de/Themen/Friseur/Berlin.html</code>) or entries.",
+      "editor": "stringList"
+    },
+    "maxItemsPerSearch": {
+      "title": "Max rows per search",
+      "type": "integer",
+      "description": "Stop each category + city + directory search after this many businesses. Gelbe Seiten city pages list up to 50 businesses; Das Örtliche paginates through all of them.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 10,
+      "prefill": 10,
+      "sectionCaption": "Limits"
+    },
+    "maxItems": {
+      "title": "Max rows in total",
+      "type": "integer",
+      "description": "Stop after this many businesses across all searches. Each row is billed once.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 100
+    },
+    "includeDetails": {
+      "title": "Include detail pages",
+      "type": "boolean",
+      "description": "Open each business's directory entry for opening hours, email, website, keywords, full description and (Gelbe Seiten) coordinates. One extra request per business, billed as a detailed row.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "description": "Apify Proxy (datacenter is enough). The actor switches IP when a request is blocked and falls back to direct requests if the proxy keeps failing.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "sectionCaption": "Advanced"
+    }
+  }
+}

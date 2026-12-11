@@ -1,0 +1,196 @@
+{
+  "title": "SEC XBRL Fundamentals",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "<b>Company</b>: normalized financial statements (about 35 metrics) for each company and fiscal year, quarter or TTM period. <b>Screener</b>: one metric for every SEC filer in one calendar period, with value and state filters.",
+      "editor": "select",
+      "enum": ["company", "screener"],
+      "enumTitles": [
+        "Company financials (per period)",
+        "Screener (one metric, every filer)"
+      ],
+      "default": "company",
+      "prefill": "company"
+    },
+    "companies": {
+      "title": "Companies",
+      "type": "array",
+      "description": "Company mode: stock tickers (AAPL, BRK-B), SEC CIK numbers (320193) or registered company names (Apple Inc.).",
+      "editor": "stringList",
+      "prefill": ["AAPL", "MSFT"],
+      "sectionCaption": "Company mode"
+    },
+    "periodTypes": {
+      "title": "Periods",
+      "type": "array",
+      "description": "Annual (fiscal years from 10-K), quarterly (Q1-Q4; Q4 and cash-flow quarters derived from year-to-date figures) and/or TTM (trailing twelve months at each quarter end).",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["annual", "quarterly", "ttm"],
+        "enumTitles": ["Annual (fiscal year)", "Quarterly (Q1-Q4)", "TTM"]
+      },
+      "default": ["annual"],
+      "prefill": ["annual"]
+    },
+    "fromYear": {
+      "title": "From fiscal year",
+      "type": "integer",
+      "description": "Only periods in this fiscal year or later. Empty = all years SEC has (XBRL data starts 2009-2011).",
+      "editor": "number",
+      "minimum": 2000,
+      "maximum": 2100,
+      "prefill": 2022
+    },
+    "toYear": {
+      "title": "To fiscal year",
+      "type": "integer",
+      "description": "Only periods up to this fiscal year. Empty = latest.",
+      "editor": "number",
+      "minimum": 2000,
+      "maximum": 2100
+    },
+    "metric": {
+      "title": "Metric",
+      "type": "string",
+      "description": "Screener mode: the metric to list for every filer. All synonym XBRL tags are queried and merged (one row per company).",
+      "editor": "select",
+      "enum": [
+        "revenue",
+        "costOfRevenue",
+        "grossProfit",
+        "researchAndDevelopment",
+        "sellingGeneralAdministrative",
+        "operatingExpenses",
+        "operatingIncome",
+        "interestExpense",
+        "pretaxIncome",
+        "incomeTaxExpense",
+        "netIncome",
+        "epsBasic",
+        "epsDiluted",
+        "weightedSharesBasic",
+        "weightedSharesDiluted",
+        "dividendsPerShare",
+        "cash",
+        "shortTermInvestments",
+        "accountsReceivable",
+        "inventory",
+        "currentAssets",
+        "totalAssets",
+        "currentLiabilities",
+        "totalLiabilities",
+        "stockholdersEquity",
+        "longTermDebt",
+        "shortTermDebt",
+        "sharesOutstanding",
+        "operatingCashFlow",
+        "capitalExpenditures",
+        "depreciationAmortization",
+        "stockBasedCompensation",
+        "dividendsPaid",
+        "shareRepurchases"
+      ],
+      "enumTitles": [
+        "Revenue",
+        "Cost of revenue",
+        "Gross profit",
+        "R&D expense",
+        "SG&A expense",
+        "Operating expenses",
+        "Operating income",
+        "Interest expense",
+        "Pretax income",
+        "Income tax expense",
+        "Net income",
+        "EPS (basic)",
+        "EPS (diluted)",
+        "Weighted shares (basic)",
+        "Weighted shares (diluted)",
+        "Dividends per share",
+        "Cash and equivalents (balance sheet)",
+        "Short-term investments (balance sheet)",
+        "Accounts receivable (balance sheet)",
+        "Inventory (balance sheet)",
+        "Current assets (balance sheet)",
+        "Total assets (balance sheet)",
+        "Current liabilities (balance sheet)",
+        "Total liabilities (balance sheet)",
+        "Stockholders' equity (balance sheet)",
+        "Long-term debt, noncurrent (balance sheet)",
+        "Short-term debt (balance sheet)",
+        "Shares outstanding (balance sheet)",
+        "Operating cash flow",
+        "Capital expenditures",
+        "Depreciation and amortization",
+        "Stock-based compensation",
+        "Dividends paid",
+        "Share repurchases"
+      ],
+      "default": "revenue",
+      "sectionCaption": "Screener mode"
+    },
+    "period": {
+      "title": "Calendar period",
+      "type": "string",
+      "description": "Screener mode: CY2024 (calendar year), CY2024Q2 (calendar quarter) or CY2024Q4I (balance sheet at the quarter end). Fiscal years are aligned to the nearest calendar period by the SEC. Empty = last calendar year.",
+      "editor": "textfield"
+    },
+    "minValue": {
+      "title": "Minimum value",
+      "type": "string",
+      "description": "Screener mode: only filers with a value at or above this, e.g. 1000000000 for $1B revenue or 2.5 for EPS.",
+      "editor": "textfield"
+    },
+    "maxValue": {
+      "title": "Maximum value",
+      "type": "string",
+      "description": "Screener mode: only filers with a value at or below this.",
+      "editor": "textfield"
+    },
+    "states": {
+      "title": "States",
+      "type": "array",
+      "description": "Screener mode: only filers whose business address is in these US states (two-letter codes such as CA, NY). Empty = every filer, including non-US.",
+      "editor": "stringList"
+    },
+    "sortBy": {
+      "title": "Sort by",
+      "type": "string",
+      "description": "Screener mode: order of the rows (and which ones are kept when 'Max results' cuts the list).",
+      "editor": "select",
+      "enum": ["valueDesc", "valueAsc", "name"],
+      "enumTitles": ["Value, largest first", "Value, smallest first", "Name"],
+      "default": "valueDesc"
+    },
+    "customTag": {
+      "title": "Custom us-gaap tag",
+      "type": "string",
+      "description": "Screener mode, advanced: any us-gaap XBRL tag (e.g. Goodwill, AdvertisingExpense) instead of a metric. Use a period ending in I (CY2024Q4I) for balance-sheet tags.",
+      "editor": "textfield"
+    },
+    "customUnit": {
+      "title": "Custom tag unit",
+      "type": "string",
+      "description": "Unit of the custom tag: USD, USD/shares, shares or pure.",
+      "editor": "textfield",
+      "default": "USD"
+    },
+    "maxItems": {
+      "title": "Max results",
+      "type": "integer",
+      "description": "Maximum records to return: company periods in company mode, filers in screener mode. Each record is billed as one event.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 100,
+      "prefill": 10,
+      "sectionCaption": "Output"
+    }
+  },
+  "required": []
+}

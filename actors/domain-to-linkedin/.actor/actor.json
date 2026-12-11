@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "domain-to-linkedin",
+  "title": "Domain to LinkedIn Company URL Finder (Site-Verified)",
+  "description": "Find the LinkedIn company page for any website, verified on the company's own site: anchors and JSON-LD sameAs from the home, about and contact pages, plus X, Facebook, Instagram, YouTube, GitHub and TikTok. No LinkedIn or search requests. $3 per 1,000 found.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "defaultMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

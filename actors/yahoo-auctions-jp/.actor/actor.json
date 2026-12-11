@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "yahoo-auctions-jp",
+  "title": "Yahoo! Auctions Japan Scraper: Prices, Bids & End Times",
+  "description": "Scrape live Yahoo! Auctions Japan listings by keyword, category and price range: current and buy-now price in JPY, bids, watchers, end time, condition, seller and images, plus optional item details. No login. $3 per 1,000 items.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "defaultMemoryMbytes": 512,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

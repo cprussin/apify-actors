@@ -1,0 +1,90 @@
+{
+  "title": "Daft.ie Property Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "areas": {
+      "title": "Areas",
+      "type": "array",
+      "description": "Daft.ie area slugs, as in daft.ie/property-for-sale/<b>dublin</b>: a county (<code>dublin</code>, <code>cork</code>, <code>galway</code>), a city (<code>cork-city</code>) or a town/district (<code>shankill-dublin</code>, <code>dublin-8-dublin</code>). Use <code>ireland</code> for the whole country.",
+      "editor": "stringList",
+      "prefill": ["dublin"],
+      "sectionCaption": "What to search"
+    },
+    "searchType": {
+      "title": "For sale or to rent",
+      "type": "string",
+      "description": "Residential property for sale or to rent.",
+      "editor": "select",
+      "enum": ["sale", "rent"],
+      "enumTitles": ["For sale", "To rent"],
+      "default": "sale"
+    },
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "Optional Daft.ie search pages with their own filters, e.g. <code>https://www.daft.ie/property-for-rent/cork/houses?rentalPrice_to=2000</code>, or listing pages, e.g. <code>https://www.daft.ie/for-sale/some-address/6678479</code>. The filters below don't apply to start URLs.",
+      "editor": "stringList"
+    },
+    "minPrice": {
+      "title": "Min price (EUR)",
+      "type": "integer",
+      "description": "Minimum asking price (sale) or monthly rent (rent).",
+      "editor": "number",
+      "minimum": 0,
+      "sectionCaption": "Filters"
+    },
+    "maxPrice": {
+      "title": "Max price (EUR)",
+      "type": "integer",
+      "description": "Maximum asking price (sale) or monthly rent (rent).",
+      "editor": "number",
+      "minimum": 0
+    },
+    "minBeds": {
+      "title": "Min bedrooms",
+      "type": "integer",
+      "description": "Minimum number of bedrooms.",
+      "editor": "number",
+      "minimum": 0
+    },
+    "maxBeds": {
+      "title": "Max bedrooms",
+      "type": "integer",
+      "description": "Maximum number of bedrooms.",
+      "editor": "number",
+      "minimum": 0
+    },
+    "maxItems": {
+      "title": "Max listings",
+      "type": "integer",
+      "description": "Stop after this many listings in total, across all searches. Each listing is billed as one listing.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 20,
+      "prefill": 20,
+      "sectionCaption": "Limits"
+    },
+    "includeDetails": {
+      "title": "Include listing details",
+      "type": "boolean",
+      "description": "Open each listing page for the full description, feature list, first-published date, view count and all photos (one extra request and one listing-details event per listing). Off: search data only, which already has price, rooms, type, floor area, BER, address, coordinates and agency.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "description": "Apify Proxy (datacenter is enough). The actor switches to a new IP whenever a request is blocked or fails, and falls back to direct requests if the proxy keeps failing.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "sectionCaption": "Advanced"
+    }
+  }
+}

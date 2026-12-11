@@ -1,0 +1,349 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "venueId": {
+        "type": ["string", "null"],
+        "title": "Venue ID",
+        "description": "Wolt venue ID.",
+        "example": "68c00aa0a0176418d55abf5b"
+      },
+      "slug": {
+        "type": ["string", "null"],
+        "title": "Slug",
+        "description": "Venue slug in the URL.",
+        "example": "sushinroll"
+      },
+      "name": {
+        "type": ["string", "null"],
+        "title": "Name",
+        "description": "Venue name.",
+        "example": "SushiNRoll"
+      },
+      "url": {
+        "type": ["string", "null"],
+        "title": "Venue page",
+        "description": "Wolt venue page.",
+        "example": "https://wolt.com/en/fin/helsinki/restaurant/sushinroll"
+      },
+      "venueType": {
+        "type": ["string", "null"],
+        "title": "Venue type",
+        "description": "restaurant or venue (store).",
+        "example": "restaurant"
+      },
+      "productLine": {
+        "type": ["string", "null"],
+        "title": "Product line",
+        "description": "Wolt product line: restaurant, grocery, retail, ...",
+        "example": "restaurant"
+      },
+      "brandName": {
+        "type": ["string", "null"],
+        "title": "Brand",
+        "description": "Brand or chain name, when the venue belongs to one.",
+        "example": "McDonald's"
+      },
+      "description": {
+        "type": ["string", "null"],
+        "title": "Description",
+        "description": "Venue description.",
+        "example": "Tuoretta, terveellistä ja hauskaa"
+      },
+      "shortDescription": {
+        "type": ["string", "null"],
+        "title": "Tagline",
+        "description": "Short venue description.",
+        "example": "Sushi & rolls"
+      },
+      "address": {
+        "type": ["string", "null"],
+        "title": "Address",
+        "description": "Street address.",
+        "example": "Kapteeninkatu 7"
+      },
+      "postalCode": {
+        "type": ["string", "null"],
+        "title": "Postal code",
+        "description": "Postal code.",
+        "example": "00140"
+      },
+      "city": {
+        "type": ["string", "null"],
+        "title": "City",
+        "description": "City.",
+        "example": "Helsinki"
+      },
+      "country": {
+        "type": ["string", "null"],
+        "title": "Country",
+        "description": "Country (ISO alpha-3).",
+        "example": "FIN"
+      },
+      "countryCode": {
+        "type": ["string", "null"],
+        "title": "Country slug",
+        "description": "Country code in the Wolt URL.",
+        "example": "fin"
+      },
+      "citySlug": {
+        "type": ["string", "null"],
+        "title": "City slug",
+        "description": "City slug in the Wolt URL.",
+        "example": "helsinki"
+      },
+      "latitude": {
+        "type": ["number", "null"],
+        "title": "Latitude",
+        "description": "Latitude.",
+        "example": 60.1571768
+      },
+      "longitude": {
+        "type": ["number", "null"],
+        "title": "Longitude",
+        "description": "Longitude.",
+        "example": 24.9455299
+      },
+      "phone": {
+        "type": ["string", "null"],
+        "title": "Phone",
+        "description": "Venue phone number.",
+        "example": "+358406733071"
+      },
+      "website": {
+        "type": ["string", "null"],
+        "title": "Website",
+        "description": "Venue website.",
+        "example": "http://sushiandroll.com/"
+      },
+      "rating": {
+        "type": ["number", "null"],
+        "title": "Rating",
+        "description": "Wolt rating score (1-10).",
+        "example": 9.4
+      },
+      "ratingCount": {
+        "type": ["number", "null"],
+        "title": "Ratings",
+        "description": "Number of ratings (Wolt rounds it, e.g. 100 = 100+).",
+        "example": 100
+      },
+      "priceRange": {
+        "type": ["string", "null"],
+        "title": "Price range",
+        "description": "Price level, e.g. €€.",
+        "example": "€€"
+      },
+      "cuisines": {
+        "type": ["array", "null"],
+        "title": "Cuisines",
+        "description": "Food tags.",
+        "example": ["fish", "japanese", "sushi", "asian"]
+      },
+      "categories": {
+        "type": ["array", "null"],
+        "title": "Categories",
+        "description": "Wolt categories.",
+        "example": ["Sushi", "Japanese"]
+      },
+      "currency": {
+        "type": ["string", "null"],
+        "title": "Currency",
+        "description": "Currency of prices and fees.",
+        "example": "EUR"
+      },
+      "deliveryBasePrice": {
+        "type": ["number", "null"],
+        "title": "Base delivery fee",
+        "description": "Base delivery fee (the fee grows with distance).",
+        "example": 1.49
+      },
+      "orderMinimum": {
+        "type": ["number", "null"],
+        "title": "Order minimum",
+        "description": "Minimum order value before a small-order fee.",
+        "example": 10
+      },
+      "serviceFeeDescription": {
+        "type": ["string", "null"],
+        "title": "Service fee",
+        "description": "Service fee rules, when shown.",
+        "example": "The service fee is 6% of item subtotal, minimum HUF199 and maximum HUF499."
+      },
+      "deliveryMethods": {
+        "type": ["array", "null"],
+        "title": "Delivery methods",
+        "description": "homedelivery, takeaway, eatin.",
+        "example": ["homedelivery", "takeaway"]
+      },
+      "openingHours": {
+        "type": ["array", "null"],
+        "title": "Opening hours",
+        "description": "Opening hours per weekday.",
+        "example": ["Mo 11:00-19:45", "Tu 11:00-19:45"]
+      },
+      "timezone": {
+        "type": ["string", "null"],
+        "title": "Time zone",
+        "description": "Venue time zone.",
+        "example": "Europe/Helsinki"
+      },
+      "imageUrl": {
+        "type": ["string", "null"],
+        "title": "Image",
+        "description": "Venue image.",
+        "example": "https://imageproxy.wolt.com/assets/68c3e3b3c199e410be342f12"
+      },
+      "logoUrl": {
+        "type": ["string", "null"],
+        "title": "Logo",
+        "description": "Brand logo.",
+        "example": "https://imageproxy.wolt.com/assets/logo"
+      },
+      "menuLanguage": {
+        "type": ["string", "null"],
+        "title": "Menu language",
+        "description": "Language of the menu texts.",
+        "example": "fi"
+      },
+      "menuComplete": {
+        "type": ["boolean", "null"],
+        "title": "Full menu",
+        "description": "False for large stores whose page shows only highlighted items.",
+        "example": true
+      },
+      "menuItemCount": {
+        "type": ["number", "null"],
+        "title": "Menu items",
+        "description": "Number of menu items on the venue page.",
+        "example": 81
+      },
+      "menuSections": {
+        "type": ["array", "null"],
+        "title": "Menu sections",
+        "description": "Menu section names.",
+        "example": ["Chopsticks & soy", "Maki"]
+      },
+      "menu": {
+        "type": ["array", "null"],
+        "title": "Menu",
+        "description": "Menu items: itemId, name, description, price, originalPrice, currency, section, imageUrl, dietaryPreferences, isAvailable (only with Include menus).",
+        "example": [
+          {
+            "itemId": "0021c6e63371e4b1ce071f0a",
+            "name": "Extra Inkivääri",
+            "description": null,
+            "price": 0.6,
+            "originalPrice": null,
+            "currency": "EUR",
+            "section": "Extras",
+            "imageUrl": null,
+            "dietaryPreferences": [],
+            "isAvailable": true
+          }
+        ]
+      },
+      "scrapedAt": {
+        "type": ["string", "null"],
+        "title": "Scraped at",
+        "description": "When the venue was scraped (ISO 8601 UTC).",
+        "example": "2026-10-29T00:00:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Venues",
+      "transformation": {
+        "fields": [
+          "name",
+          "productLine",
+          "address",
+          "postalCode",
+          "city",
+          "rating",
+          "ratingCount",
+          "priceRange",
+          "cuisines",
+          "currency",
+          "deliveryBasePrice",
+          "orderMinimum",
+          "menuItemCount",
+          "url",
+          "imageUrl",
+          "scrapedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "name": {
+            "label": "Name",
+            "format": "text"
+          },
+          "productLine": {
+            "label": "Product line",
+            "format": "text"
+          },
+          "address": {
+            "label": "Address",
+            "format": "text"
+          },
+          "postalCode": {
+            "label": "Postal code",
+            "format": "text"
+          },
+          "city": {
+            "label": "City",
+            "format": "text"
+          },
+          "rating": {
+            "label": "Rating",
+            "format": "number"
+          },
+          "ratingCount": {
+            "label": "Ratings",
+            "format": "number"
+          },
+          "priceRange": {
+            "label": "Price range",
+            "format": "text"
+          },
+          "cuisines": {
+            "label": "Cuisines",
+            "format": "array"
+          },
+          "currency": {
+            "label": "Currency",
+            "format": "text"
+          },
+          "deliveryBasePrice": {
+            "label": "Base delivery fee",
+            "format": "number"
+          },
+          "orderMinimum": {
+            "label": "Order minimum",
+            "format": "number"
+          },
+          "menuItemCount": {
+            "label": "Menu items",
+            "format": "number"
+          },
+          "url": {
+            "label": "Venue page",
+            "format": "link"
+          },
+          "imageUrl": {
+            "label": "Image",
+            "format": "image"
+          },
+          "scrapedAt": {
+            "label": "Scraped at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

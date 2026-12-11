@@ -1,0 +1,103 @@
+{
+  "title": "Booksy Businesses Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "country": {
+      "title": "Country",
+      "type": "string",
+      "description": "Booksy country.",
+      "editor": "select",
+      "enum": [
+        "us",
+        "gb",
+        "ie",
+        "ca",
+        "au",
+        "za",
+        "pl",
+        "es",
+        "mx",
+        "ar",
+        "cl",
+        "co",
+        "br",
+        "pt",
+        "fr"
+      ],
+      "enumTitles": [
+        "United States",
+        "United Kingdom",
+        "Ireland",
+        "Canada",
+        "Australia",
+        "South Africa",
+        "Poland",
+        "Spain",
+        "Mexico",
+        "Argentina",
+        "Chile",
+        "Colombia",
+        "Brazil",
+        "Portugal",
+        "France"
+      ],
+      "default": "us",
+      "prefill": "us",
+      "sectionCaption": "What to scrape"
+    },
+    "category": {
+      "title": "Category",
+      "type": "string",
+      "description": "Booksy category slug, as in booksy.com/en-us/s/<b>barber-shop</b>: <code>barber-shop</code>, <code>hair-salon</code>, <code>nail-salon</code>, <code>skin-care</code>, <code>eyebrows-lashes</code>, <code>massage</code>, <code>tattoo-shops</code>, ... (slugs are in the country's language, e.g. <code>salon-de-unas</code> in Spain). Empty: all categories.",
+      "editor": "textfield",
+      "prefill": "barber-shop"
+    },
+    "city": {
+      "title": "City",
+      "type": "string",
+      "description": "City slug as in Booksy URLs: <code>new-york-city</code>, <code>chicago</code>, <code>london</code>, <code>warszawa</code>, <code>madrid</code>, or with its id: <code>30067_new-york-city</code>. Empty: the whole country.",
+      "editor": "textfield",
+      "prefill": "new-york-city"
+    },
+    "businessUrls": {
+      "title": "Booksy URLs",
+      "type": "array",
+      "description": "Optional business pages (<code>https://booksy.com/en-us/395507_manhattan-barbershop-nyc_barber-shop_30067_new-york-city</code>) or category pages (<code>https://booksy.com/en-us/s/nail-salon/18279_palatine</code>).",
+      "editor": "stringList"
+    },
+    "includeServices": {
+      "title": "Include services, staff and hours",
+      "type": "boolean",
+      "description": "Open each business page for the full service menu (name, price, duration), staff names and opening hours. Off: list data only (address, geo, rating, top 3 services), 20 businesses per request.",
+      "default": true
+    },
+    "includeUnclaimed": {
+      "title": "Include unclaimed listings",
+      "type": "boolean",
+      "description": "Also return unclaimed directory listings (businesses not on Booksy yet: name, address, geo, website, no services or reviews).",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Max businesses",
+      "type": "integer",
+      "description": "Stop after this many businesses in total. Each business is billed as one event.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 20,
+      "prefill": 10,
+      "sectionCaption": "Limits"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "description": "Not needed: Booksy answers direct requests. With Apify Proxy, the actor falls back to direct requests if the proxy keeps failing.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": false
+      },
+      "sectionCaption": "Advanced"
+    }
+  }
+}

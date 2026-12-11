@@ -1,0 +1,152 @@
+{
+  "obce": {
+    "polozky": [
+      {
+        "id": "Obec/554782",
+        "kod": "554782",
+        "nazev": {
+          "cs": "Praha"
+        },
+        "okres": "Okres/9999"
+      },
+      {
+        "id": "Obec/541656",
+        "kod": "541656",
+        "nazev": {
+          "cs": "Rakovník"
+        },
+        "okres": "Okres/3212"
+      },
+      {
+        "id": "Obec/562335",
+        "kod": "562335",
+        "nazev": {
+          "cs": "Děčín"
+        },
+        "okres": "Okres/3502"
+      }
+    ]
+  },
+  "okresy": {
+    "polozky": [
+      {
+        "id": "Okres/9999",
+        "kod": "9999",
+        "nazev": {
+          "cs": "území Hlavního města Prahy"
+        },
+        "kodLau": "CZ0100",
+        "kraj": "Kraj/19"
+      },
+      {
+        "id": "Okres/3212",
+        "kod": "3212",
+        "nazev": {
+          "cs": "Rakovník"
+        },
+        "kodLau": "CZ020C",
+        "kraj": "Kraj/27"
+      },
+      {
+        "id": "Okres/3502",
+        "kod": "3502",
+        "nazev": {
+          "cs": "Děčín"
+        },
+        "kodLau": "CZ0421",
+        "kraj": "Kraj/60"
+      },
+      {
+        "id": "Okres/3602",
+        "kod": "3602",
+        "nazev": {
+          "cs": "Hradec Králové"
+        },
+        "kodLau": "CZ0521",
+        "kraj": "Kraj/86"
+      },
+      {
+        "id": "Okres/3604",
+        "kod": "3604",
+        "nazev": {
+          "cs": "Jičín"
+        },
+        "kodLau": "CZ0522",
+        "kraj": "Kraj/86"
+      },
+      {
+        "id": "Okres/3605",
+        "kod": "3605",
+        "nazev": {
+          "cs": "Náchod"
+        },
+        "kodLau": "CZ0523",
+        "kraj": "Kraj/86"
+      },
+      {
+        "id": "Okres/3607",
+        "kod": "3607",
+        "nazev": {
+          "cs": "Rychnov nad Kněžnou"
+        },
+        "kodLau": "CZ0524",
+        "kraj": "Kraj/86"
+      },
+      {
+        "id": "Okres/3610",
+        "kod": "3610",
+        "nazev": {
+          "cs": "Trutnov"
+        },
+        "kodLau": "CZ0525",
+        "kraj": "Kraj/86"
+      }
+    ]
+  },
+  "cz-isco": {
+    "polozky": [
+      {
+        "id": "CzIsco/4110",
+        "kod": "4110",
+        "nazev": {
+          "cs": "Všeobecní administrativní pracovníci"
+        }
+      },
+      {
+        "id": "CzIsco/5141",
+        "kod": "5141",
+        "nazev": {
+          "cs": "Kadeřníci"
+        }
+      },
+      {
+        "id": "CzIsco/52237",
+        "kod": "52237",
+        "nazev": {
+          "cs": "Prodavači stavebnin a příbuzného materiálu"
+        }
+      },
+      {
+        "id": "CzIsco/7112",
+        "kod": "7112",
+        "nazev": {
+          "cs": "Zedníci, kamnáři, dlaždiči a montéři suchých staveb"
+        }
+      },
+      {
+        "id": "CzIsco/8189",
+        "kod": "8189",
+        "nazev": {
+          "cs": "Obsluha stacionárních strojů a zařízení jinde neuvedená"
+        }
+      },
+      {
+        "id": "CzIsco/93291",
+        "kod": "93291",
+        "nazev": {
+          "cs": "Manipulační dělníci ve výrobě"
+        }
+      }
+    ]
+  }
+}

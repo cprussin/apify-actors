@@ -1,0 +1,168 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "number",
+        "title": "Project ID",
+        "description": "freelancermap project ID (the same on every domain; used for de-duplication).",
+        "example": 3070854
+      },
+      "title": {
+        "type": ["string", "null"],
+        "title": "Title",
+        "description": "Project title.",
+        "example": "Cloud Native Platform Architect (Kubernetes, Istio, GitOps, Observability)"
+      },
+      "clientOrAgency": {
+        "type": ["string", "null"],
+        "title": "Client or agency",
+        "description": "Company or agency that posted the project; null for private posters (no personal names are returned).",
+        "example": "QUINCEY GmbH"
+      },
+      "postedAt": {
+        "type": ["string", "null"],
+        "title": "Posted",
+        "description": "When the project was posted (ISO 8601).",
+        "example": "2026-11-10T00:10:30+01:00"
+      },
+      "validThrough": {
+        "type": ["string", "null"],
+        "title": "Valid through",
+        "description": "When the listing expires (ISO 8601).",
+        "example": "2027-05-10T00:10:30+02:00"
+      },
+      "workplace": {
+        "type": ["string", "null"],
+        "title": "Remote / onsite",
+        "description": "remote (100% remote), hybrid (partly remote) or onsite (0% remote).",
+        "example": "hybrid"
+      },
+      "remoteInPercent": {
+        "type": ["number", "null"],
+        "title": "Remote %",
+        "description": "Share of remote work stated by the poster (0–100).",
+        "example": 80
+      },
+      "location": {
+        "type": ["string", "null"],
+        "title": "Location",
+        "description": "City or region of the project; null when not specified.",
+        "example": "Bayern"
+      },
+      "locations": {
+        "type": "array",
+        "title": "All locations",
+        "description": "Every city or region listed for the project.",
+        "example": ["Leverkusen", "Nordrhein-Westfalen"]
+      },
+      "country": {
+        "type": ["string", "null"],
+        "title": "Country",
+        "description": "ISO 3166-1 alpha-2 country code of the project.",
+        "example": "DE"
+      },
+      "countryName": {
+        "type": ["string", "null"],
+        "title": "Country name",
+        "description": "Country name in the domain's language.",
+        "example": "Deutschland"
+      },
+      "skills": {
+        "type": "array",
+        "title": "Skills",
+        "description": "Skills tagged by freelancermap (all of them with Open project pages on).",
+        "example": ["Kubernetes", "GitOps", "Grafana", "Terraform"]
+      },
+      "description": {
+        "type": ["string", "null"],
+        "title": "Description",
+        "description": "Project description as plain text. Contact names, e-mail addresses and phone numbers are masked.",
+        "example": "Für unseren Kunden suchen wir einen Senior Architekt Cloud Native Platform (m/w/d)\n\nStart: Asap\nLaufzeit: 6 Monate + Verlängerungsoption..."
+      },
+      "contractType": {
+        "type": ["string", "null"],
+        "title": "Contract type",
+        "description": "contracting (freelance), employee_leasing (agency contract / ANÜ) or permanent.",
+        "example": "contracting"
+      },
+      "industry": {
+        "type": ["string", "null"],
+        "title": "Industry",
+        "description": "Industry of the end client, in the domain's language.",
+        "example": "Hochschulen und Behörden und Verbände"
+      },
+      "start": {
+        "type": ["string", "null"],
+        "title": "Start",
+        "description": "Start as given (e.g. \"ab sofort\", \"ASAP\") or YYYY-MM.",
+        "example": "ab sofort"
+      },
+      "durationMonths": {
+        "type": ["number", "null"],
+        "title": "Duration (months)",
+        "description": "Planned duration in months.",
+        "example": 6
+      },
+      "url": {
+        "type": "string",
+        "title": "URL",
+        "description": "Project page.",
+        "example": "https://www.freelancermap.de/projekt/cloud-native-platform-architect-kubernetes-istio-gitops-observability-i-id-288-i-quincey"
+      },
+      "domain": {
+        "type": "string",
+        "title": "Domain",
+        "description": "freelancermap site the project was found on.",
+        "example": "freelancermap.de"
+      },
+      "detailsIncluded": {
+        "type": "boolean",
+        "title": "Project page read",
+        "description": "true when the project page was read; false for search-page data only.",
+        "example": true
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped at",
+        "description": "When the project was read (ISO 8601 UTC).",
+        "example": "2026-11-10T12:00:00.000Z"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Projects",
+      "transformation": {
+        "fields": [
+          "postedAt",
+          "title",
+          "clientOrAgency",
+          "workplace",
+          "location",
+          "country",
+          "skills",
+          "validThrough",
+          "domain",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "postedAt": { "label": "Posted", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "clientOrAgency": { "label": "Client / agency", "format": "text" },
+          "workplace": { "label": "Remote", "format": "text" },
+          "location": { "label": "Location", "format": "text" },
+          "country": { "label": "Country", "format": "text" },
+          "skills": { "label": "Skills", "format": "array" },
+          "validThrough": { "label": "Valid through", "format": "text" },
+          "domain": { "label": "Domain", "format": "text" },
+          "url": { "label": "URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

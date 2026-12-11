@@ -1,0 +1,312 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "accessionNumber": {
+        "type": "string",
+        "title": "Accession number",
+        "description": "Unique EDGAR filing ID.",
+        "example": "0001140361-26-040127"
+      },
+      "formType": {
+        "type": "string",
+        "title": "Form",
+        "description": "4 (new) or 4/A (amendment).",
+        "example": "4"
+      },
+      "isAmendment": {
+        "type": "boolean",
+        "title": "Amendment",
+        "description": "True for a Form 4/A correcting an earlier filing.",
+        "example": false
+      },
+      "filingDate": {
+        "type": ["string", "null"],
+        "title": "Filed",
+        "description": "Date EDGAR accepted the filing (YYYY-MM-DD).",
+        "example": "2026-10-19"
+      },
+      "periodOfReport": {
+        "type": ["string", "null"],
+        "title": "Trade date",
+        "description": "Date of the earliest transaction reported.",
+        "example": "2026-10-15"
+      },
+      "dateOfOriginalSubmission": {
+        "type": ["string", "null"],
+        "title": "Original filed",
+        "description": "For amendments: when the original Form 4 was filed.",
+        "example": null
+      },
+      "issuerCik": {
+        "type": ["string", "null"],
+        "title": "Issuer CIK",
+        "description": "SEC Central Index Key of the company (no leading zeros).",
+        "example": "320193"
+      },
+      "issuerName": {
+        "type": ["string", "null"],
+        "title": "Company",
+        "description": "Company whose securities were traded.",
+        "example": "Apple Inc."
+      },
+      "issuerTicker": {
+        "type": ["string", "null"],
+        "title": "Ticker",
+        "description": "Trading symbol reported in the filing.",
+        "example": "AAPL"
+      },
+      "insiderName": {
+        "type": ["string", "null"],
+        "title": "Insider",
+        "description": "Reporting person (first one when several file jointly).",
+        "example": "Borders Ben"
+      },
+      "insiderCik": {
+        "type": ["string", "null"],
+        "title": "Insider CIK",
+        "description": "CIK of the reporting person.",
+        "example": "2100523"
+      },
+      "insiderRoles": {
+        "type": "array",
+        "title": "Roles",
+        "description": "Relationship to the company: director, officer, tenPercentOwner, other.",
+        "example": ["officer"]
+      },
+      "officerTitle": {
+        "type": ["string", "null"],
+        "title": "Title",
+        "description": "Officer title, e.g. CEO or CFO.",
+        "example": "Principal Accounting Officer"
+      },
+      "reportingOwners": {
+        "type": "array",
+        "title": "Reporting owners",
+        "description": "Every reporting person with CIK, name, roles, title and address.",
+        "example": [
+          {
+            "cik": "2100523",
+            "name": "Borders Ben",
+            "roles": ["officer"],
+            "officerTitle": "Principal Accounting Officer",
+            "otherRelationship": null,
+            "address": {
+              "street": "ONE APPLE PARK WAY",
+              "street2": null,
+              "city": "CUPERTINO",
+              "state": "CA",
+              "zip": "95014"
+            }
+          }
+        ]
+      },
+      "rule10b51": {
+        "type": ["boolean", "null"],
+        "title": "10b5-1 plan",
+        "description": "Checkbox: trades made under a Rule 10b5-1 trading plan.",
+        "example": true
+      },
+      "primaryCode": {
+        "type": ["string", "null"],
+        "title": "Code",
+        "description": "Main transaction code: P or S if present, else the first code.",
+        "example": "S"
+      },
+      "sharesPurchased": {
+        "type": "number",
+        "title": "Shares bought",
+        "description": "Shares bought on the open market (code P).",
+        "example": 0
+      },
+      "purchaseValue": {
+        "type": "number",
+        "title": "Bought ($)",
+        "description": "Dollar value of code-P purchases (shares x price).",
+        "example": 0
+      },
+      "sharesSold": {
+        "type": "number",
+        "title": "Shares sold",
+        "description": "Shares sold on the open market (code S).",
+        "example": 1280
+      },
+      "saleValue": {
+        "type": "number",
+        "title": "Sold ($)",
+        "description": "Dollar value of code-S sales (shares x price).",
+        "example": 442107.54
+      },
+      "netShares": {
+        "type": "number",
+        "title": "Net shares",
+        "description": "Non-derivative shares acquired minus disposed, all codes.",
+        "example": -449
+      },
+      "transactionCount": {
+        "type": "number",
+        "title": "Transactions",
+        "description": "Number of transactions reported.",
+        "example": 11
+      },
+      "transactions": {
+        "type": "array",
+        "title": "Transaction list",
+        "description": "Each transaction: table (nonDerivative or derivative), security, date, code, shares, price, value, acquired (A) or disposed (D), shares owned after, direct (D) or indirect (I), option terms, footnote IDs.",
+        "example": [
+          {
+            "table": "nonDerivative",
+            "securityTitle": "Common Stock",
+            "transactionDate": "2026-10-16",
+            "deemedExecutionDate": null,
+            "transactionCode": "S",
+            "transactionDescription": "Open market or private sale",
+            "equitySwapInvolved": false,
+            "shares": 969,
+            "pricePerShare": 345.74,
+            "value": 335022.06,
+            "acquiredDisposed": "D",
+            "sharesOwnedAfter": 38368,
+            "directOrIndirect": "D",
+            "natureOfOwnership": null,
+            "conversionOrExercisePrice": null,
+            "exerciseDate": null,
+            "expirationDate": null,
+            "underlyingSecurityTitle": null,
+            "underlyingShares": null,
+            "footnoteIds": ["F4", "F7"]
+          }
+        ]
+      },
+      "holdings": {
+        "type": "array",
+        "title": "Holdings",
+        "description": "Positions reported without a transaction (e.g. shares held by a trust).",
+        "example": []
+      },
+      "footnotes": {
+        "type": "object",
+        "title": "Footnotes",
+        "description": "Footnote text by ID (F1, F2...), referenced from transactions.",
+        "example": {
+          "F4": "This transaction was made pursuant to a Rule 10b5-1 trading plan adopted by the reporting person on February 6, 2026."
+        }
+      },
+      "remarks": {
+        "type": ["string", "null"],
+        "title": "Remarks",
+        "description": "Free-text remarks.",
+        "example": null
+      },
+      "signatureName": {
+        "type": ["string", "null"],
+        "title": "Signed by",
+        "description": "Signature on the filing.",
+        "example": "/s/ Sam Whittington, Attorney-in-Fact for Ben Borders"
+      },
+      "signatureDate": {
+        "type": ["string", "null"],
+        "title": "Signed",
+        "description": "Signature date.",
+        "example": "2026-10-19"
+      },
+      "filingUrl": {
+        "type": "string",
+        "title": "Filing",
+        "description": "EDGAR filing index page.",
+        "example": "https://www.sec.gov/Archives/edgar/data/320193/000114036126040127/0001140361-26-040127-index.htm"
+      },
+      "xmlUrl": {
+        "type": "string",
+        "title": "XML",
+        "description": "Original Form 4 XML document.",
+        "example": "https://www.sec.gov/Archives/edgar/data/320193/000114036126040127/form4.xml"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Form 4 insider trades",
+      "transformation": {
+        "fields": [
+          "filingDate",
+          "issuerTicker",
+          "issuerName",
+          "insiderName",
+          "officerTitle",
+          "insiderRoles",
+          "primaryCode",
+          "sharesPurchased",
+          "purchaseValue",
+          "sharesSold",
+          "saleValue",
+          "periodOfReport",
+          "formType",
+          "filingUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "filingDate": {
+            "label": "Filed",
+            "format": "date"
+          },
+          "issuerTicker": {
+            "label": "Ticker",
+            "format": "text"
+          },
+          "issuerName": {
+            "label": "Company",
+            "format": "text"
+          },
+          "insiderName": {
+            "label": "Insider",
+            "format": "text"
+          },
+          "officerTitle": {
+            "label": "Title",
+            "format": "text"
+          },
+          "insiderRoles": {
+            "label": "Roles",
+            "format": "array"
+          },
+          "primaryCode": {
+            "label": "Code",
+            "format": "text"
+          },
+          "sharesPurchased": {
+            "label": "Shares bought",
+            "format": "number"
+          },
+          "purchaseValue": {
+            "label": "Bought ($)",
+            "format": "number"
+          },
+          "sharesSold": {
+            "label": "Shares sold",
+            "format": "number"
+          },
+          "saleValue": {
+            "label": "Sold ($)",
+            "format": "number"
+          },
+          "periodOfReport": {
+            "label": "Trade date",
+            "format": "date"
+          },
+          "formType": {
+            "label": "Form",
+            "format": "text"
+          },
+          "filingUrl": {
+            "label": "Filing",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}
